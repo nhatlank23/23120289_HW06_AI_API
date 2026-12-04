@@ -9,4 +9,6 @@
 | D05 | Thực hiện WP1 | Cài Newman local và smoke trên instance cô lập. Ước lượng của các WP sau vẫn là đề xuất |
 | D06 | Chờ sinh viên xác nhận | Thu metadata và export nguyên văn output chat khi cần đóng phụ lục audit, và dùng lịch Moodle xác định hạn |
 
-WP0: sinh viên xác nhận đã review và cho phép sang WP1 trong prompt HW06-WP1-001. WP1: chờ review. JSON canonical, Excel xuất một chiều và skills repo-scoped là quyết định triển khai WP1.
+WP0: sinh viên xác nhận đã review và cho phép sang WP1 trong prompt HW06-WP1-001. WP1: đã được sinh viên xác nhận phê duyệt trong prompt HW06-WP2.1-001. JSON canonical, Excel xuất một chiều và skills repo-scoped là quyết định triển khai WP1.
+
+WP2.1 giữ PUT /api/users/me, baseline generation chờ sinh viên review. Oracle còn thiếu và nguồn fixture token hết hạn chưa được xác nhận.

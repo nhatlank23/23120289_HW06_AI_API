@@ -13,3 +13,5 @@
 | R09 | Cấu hình CI và hai run cần chứng cứ thật | Dự trù lưu artifacts/log/link mỗi run, giữ phần chạy thật tách smoke | Mở |
 | R10 | Một số phụ thuộc npm chuyển tiếp có cảnh báo deprecated | Khóa phiên bản và dùng framework trong local coursework | Mở |
 | R11 | Report thật có thể chứa thông tin xác thực hoặc dữ liệu nhạy cảm | Raw reports và env có giá trị được ignore; rà nội dung trước khi chia sẻ | Mở |
+| R12 | FR-04 không quy định status/schema và atomicity khi phone sai | Giữ status null, oracle trạng thái theo FR, đánh dấu G1–G6 trước audit | Chờ review WP2.1 |
+| R13 | Chưa xác minh nguồn JWT demo hết hạn | FR04-036 giữ NOT_RUN và phụ thuộc fixture được cấp hợp lệ | Mở |

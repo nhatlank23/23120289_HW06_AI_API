@@ -15,8 +15,12 @@
 
 Ca kiểm thử chính thức, collection, Newman run, bug execution, CI/CD và generator thuộc các WP sau.
 
-## WP1 — REVIEW_REQUIRED · CONDITIONAL GO
+## WP1 — APPROVED
 
-Sáu skill đã được app-server phát hiện. Canonical JSON, Excel, Postman demo và Newman HTML/JSON đã kiểm chứng. Một request thật có header MSSV được server ghi nhận. 0 ca chính thức. Gate A–D cho WP2–WP4 đều PENDING. WP2–WP7 chưa bắt đầu.
+Sáu skill đã được app-server phát hiện. Canonical JSON, Excel, Postman demo và Newman HTML/JSON đã kiểm chứng. Một request thật có header MSSV được server ghi nhận. 0 ca chính thức. Sinh viên xác nhận đã phê duyệt WP1 trong prompt HW06-WP2.1-001.
 
 Xem docs/wp1/final-report.md và ai-audit/wp1.md.
+
+## WP2.1 — REVIEW_REQUIRED · CONDITIONAL GO
+
+FR-04 giữ PUT /api/users/me, 36 bản nháp AI_GENERATED, PENDING / NOT_RUN. Contract và baseline chờ review Gate A/B, Gate C/D PENDING. WP2.2 và các FR khác chưa bắt đầu. Xem docs/wp2.1/coverage.md và ai-audit/wp2.1.md.
