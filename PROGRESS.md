@@ -62,3 +62,6 @@ TECHNICAL_COMPLETED — WAITING_FOR_STUDENT. Một bug được tái hiện; chu
 
 ### WP4.1
 CONDITIONAL GO. 36 ca baseline, 11 CSV fixture; 7 phép chiếu sang JSON kiểm tra độc lập.
+
+### WP4.2
+CONDITIONAL GO. 10 VALID và 26 INCOMPLETE do AI đề xuất.

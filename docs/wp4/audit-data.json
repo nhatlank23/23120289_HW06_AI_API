@@ -1,0 +1,1004 @@
+{
+  "reviews": [
+    {
+      "caseId": "FR16-001",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Import a single valid row from a CSV harness projection.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-002",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Import two valid rows in one batch.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-003",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Import a positive integer price of one; do not assume a documented minimum currency unit.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-004",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Import a harness-decoded description containing a comma; file parser itself remains separate.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-005",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Verify a normal Vietnamese name survives JSON batch persistence.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-006",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Single row with empty name must not enter catalog.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-007",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Numeric price zero is outside the strictly positive domain.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-008",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. A numeric negative price is outside the strictly positive domain.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-009",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Valid row precedes empty-name row; all-or-nothing protects prior successful row.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-010",
+      "status": "VALID",
+      "reason": "FR-16 directly supports the scoped state oracle. Empty-name row precedes valid row, testing another processing order.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "correction": "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-011",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for A positive fractional price explores the unspecified precision/scale.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-PRECISION",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-012",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Absent name field versus empty string.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-REQUIRED",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-013",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Explicit null name versus missing field.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-014",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Whitespace-only name, trimming policy not specified.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-015",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for JSON number provided in name, coercion not specified.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-016",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Missing price field",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-017",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Explicit null price",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-018",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Numeric string price; conversion not specified",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-019",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Text price; do not assume type coercion",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-020",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Boolean price",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-021",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Missing category; default not specified",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-022",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Category reference absent in seed; FR-15 relation to import awaits clarification",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-023",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for String category ID; coercion unspecified",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-024",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Description required/default remains unspecified",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-025",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Description nullability",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-026",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Image field absent; default remains unspecified",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-027",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Extra row field and reporting behavior",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-028",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Empty products array; no normative response code.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-029",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Body object without products array.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-030",
+      "status": "INCOMPLETE",
+      "reason": "API leaves policy unresolved for Two equal synthetic rows in one batch; duplicate policy unspecified.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-DEDUP",
+      "correction": "Run as observation only; preserve measured before/after without presumed status or shape.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-031",
+      "status": "INCOMPLETE",
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER",
+      "correction": "Retain file fixture and UI scope. No backend HTTP verdict for this case.",
+      "coverage": "CSV layer boundary",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-032",
+      "status": "INCOMPLETE",
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER",
+      "correction": "Retain file fixture and UI scope. No backend HTTP verdict for this case.",
+      "coverage": "CSV layer boundary",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-033",
+      "status": "INCOMPLETE",
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER",
+      "correction": "Retain file fixture and UI scope. No backend HTTP verdict for this case.",
+      "coverage": "CSV layer boundary",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-034",
+      "status": "INCOMPLETE",
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER",
+      "correction": "Retain file fixture and UI scope. No backend HTTP verdict for this case.",
+      "coverage": "CSV layer boundary",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-035",
+      "status": "INCOMPLETE",
+      "reason": "No-token no-write follows from SEC-02, but exact HTTP and response signal are unspecified.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-AUTH",
+      "correction": "Observe response and catalog snapshot only.",
+      "coverage": "SECURITY",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR16-036",
+      "status": "INCOMPLETE",
+      "reason": "Admin role is a real obligation in FR-12/SEC-03. This diagnostic is defensive static review; it has no runtime verdict in this package.",
+      "requirement": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-ROLE-STATIC",
+      "correction": "Record static evidence for admin role gate. Keep runtime case held, without treating middleware presence as evidence of correct role enforcement.",
+      "coverage": "SEC-03 static review",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    }
+  ],
+  "correctionHistory": [
+    {
+      "caseId": "FR16-001",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Import a single valid row from a CSV harness projection.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-002",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Import two valid rows in one batch.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-003",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Import a positive integer price of one; do not assume a documented minimum currency unit.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-004",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Import a harness-decoded description containing a comma; file parser itself remains separate.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-005",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Verify a normal Vietnamese name survives JSON batch persistence.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-006",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Single row with empty name must not enter catalog.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-007",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Numeric price zero is outside the strictly positive domain.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-008",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. A numeric negative price is outside the strictly positive domain.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-009",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Valid row precedes empty-name row; all-or-nothing protects prior successful row.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-010",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Verify catalog before the case. Compare entire catalog before/after for invalid batches or check all expected rows and preserved baseline for valid batches."
+      ],
+      "reason": "FR-16 directly supports the scoped state oracle. Empty-name row precedes valid row, testing another processing order.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+    },
+    {
+      "caseId": "FR16-011",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for A positive fractional price explores the unspecified precision/scale.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-PRECISION"
+    },
+    {
+      "caseId": "FR16-012",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Absent name field versus empty string.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-REQUIRED"
+    },
+    {
+      "caseId": "FR16-013",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Explicit null name versus missing field.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE"
+    },
+    {
+      "caseId": "FR16-014",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Whitespace-only name, trimming policy not specified.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE"
+    },
+    {
+      "caseId": "FR16-015",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for JSON number provided in name, coercion not specified.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-TYPE"
+    },
+    {
+      "caseId": "FR16-016",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Missing price field",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-017",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Explicit null price",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-018",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Numeric string price; conversion not specified",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-019",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Text price; do not assume type coercion",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-020",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Boolean price",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-021",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Missing category; default not specified",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-022",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Category reference absent in seed; FR-15 relation to import awaits clarification",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-023",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for String category ID; coercion unspecified",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-024",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Description required/default remains unspecified",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-025",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Description nullability",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-026",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Image field absent; default remains unspecified",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-027",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Extra row field and reporting behavior",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-028",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Empty products array; no normative response code.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-029",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Body object without products array.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-INPUT"
+    },
+    {
+      "caseId": "FR16-030",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run as observation only; preserve measured before/after without presumed status or shape."
+      ],
+      "reason": "API leaves policy unresolved for Two equal synthetic rows in one batch; duplicate policy unspecified.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-DEDUP"
+    },
+    {
+      "caseId": "FR16-031",
+      "field": "steps",
+      "original": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend."
+      ],
+      "corrected": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend.",
+        "Retain file fixture and UI scope. No backend HTTP verdict for this case."
+      ],
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER"
+    },
+    {
+      "caseId": "FR16-032",
+      "field": "steps",
+      "original": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend."
+      ],
+      "corrected": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend.",
+        "Retain file fixture and UI scope. No backend HTTP verdict for this case."
+      ],
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER"
+    },
+    {
+      "caseId": "FR16-033",
+      "field": "steps",
+      "original": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend."
+      ],
+      "corrected": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend.",
+        "Retain file fixture and UI scope. No backend HTTP verdict for this case."
+      ],
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER"
+    },
+    {
+      "caseId": "FR16-034",
+      "field": "steps",
+      "original": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend."
+      ],
+      "corrected": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend.",
+        "Retain file fixture and UI scope. No backend HTTP verdict for this case."
+      ],
+      "reason": "File-format case is real but JSON endpoint does not receive an upload.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-CSV-LAYER"
+    },
+    {
+      "caseId": "FR16-035",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Observe response and catalog snapshot only."
+      ],
+      "reason": "No-token no-write follows from SEC-02, but exact HTTP and response signal are unspecified.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-AUTH"
+    },
+    {
+      "caseId": "FR16-036",
+      "field": "steps",
+      "original": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend."
+      ],
+      "corrected": [
+        "Review the source scope and referenced fixture in the checkout.",
+        "Do not submit this file-only or static condition to the JSON backend.",
+        "Record static evidence for admin role gate. Keep runtime case held, without treating middleware presence as evidence of correct role enforcement."
+      ],
+      "reason": "Admin role is a real obligation in FR-12/SEC-03. This diagnostic is defensive static review; it has no runtime verdict in this package.",
+      "evidence": "api_specification.md §§6,6.3 and §3.1; README.md §6 FR-16 and FR-12; §9 SEC-02/03/05; G-IMPORT-ROLE-STATIC"
+    }
+  ]
+}

@@ -34,3 +34,5 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP3.5 Issue local draft; chờ quyền đăng và review sinh viên.
 
 - WP4.1 Chỉ chọn POST /api/admin/import-products cho backend.
+
+- WP4.2 Không đưa RBAC static review vào verdict runtime.
