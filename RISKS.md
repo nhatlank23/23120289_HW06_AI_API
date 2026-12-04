@@ -17,3 +17,5 @@
 | R13 | Chưa xác minh nguồn JWT demo hết hạn | FR04-036 giữ NOT_RUN và phụ thuộc fixture được cấp hợp lệ | Mở |
 | R14 | Ca khảo sát hoặc auth thiếu tín hiệu từ chối có thể sinh false pass | Tách loại oracle, yêu cầu read-back hợp lệ và phê duyệt tín hiệu phản hồi | WP2.2 mở |
 | R15 | Setup/cleanup thất bại có thể nhiễm trạng thái giữa ca | Instance riêng, baseline trước ca và teardown kể cả khi lỗi; chưa chạy trong WP2.2 | Mở |
+| R16 | Có thể nhầm việc chuyển bước với duyệt toàn bộ ca | Giữ trống quyết định theo từng ID; chờ 5 ca do sinh viên tự thiết kế | WP2.3 chờ sinh viên |
+| R17 | Mục tiêu schema chưa có nguồn hợp đồng PUT và fixture hết hạn chưa có provenance | Giữ schema quan sát riêng và FR04-036 ngoài danh sách thực thi | Chờ nguồn |

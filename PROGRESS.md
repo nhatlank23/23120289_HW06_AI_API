@@ -23,8 +23,12 @@ Xem docs/wp1/final-report.md và ai-audit/wp1.md.
 
 ## WP2.1 — REVIEW_REQUIRED · CONDITIONAL GO
 
-FR-04 giữ PUT /api/users/me, 36 bản nháp AI_GENERATED, PENDING / NOT_RUN. Contract và baseline chờ review Gate A/B, Gate C/D PENDING. WP2.2 và các FR khác chưa bắt đầu. Xem docs/wp2.1/coverage.md và ai-audit/wp2.1.md.
+FR-04 giữ PUT /api/users/me, 36 bản nháp AI_GENERATED, PENDING / NOT_RUN. Contract và baseline chờ review Gate A/B, Gate C/D PENDING. Baseline đã được dùng để thực hiện WP2.2 và chuẩn bị WP2.3. Xem docs/wp2.1/coverage.md và ai-audit/wp2.1.md.
 
 ## WP2.2 — REVIEW_REQUIRED · CONDITIONAL GO
 
-AI review độc lập 36 ca FR-04: 13 VALID, 0 INVALID, 23 INCOMPLETE. Candidate và Human Audit workbook đã chuẩn bị; toàn bộ Human Audit PENDING. WP2.3 và thực thi chưa bắt đầu. Xem docs/wp2.2/audit-report.md.
+AI review độc lập 36 ca FR-04: 13 VALID, 0 INVALID, 23 INCOMPLETE. Candidate và Human Audit workbook đã chuẩn bị; toàn bộ Human Audit PENDING. Sinh viên cho phép chuyển sang chuẩn bị WP2.3; Human Audit từng ca còn PENDING. Xem docs/wp2.2/audit-report.md.
+
+## WP2.3 — WAITING_FOR_STUDENT · CONDITIONAL GO (chuẩn bị)
+
+Đã chuẩn bị oracle resolution cho 23 ca, 36 hàng quyết định để trống, worksheet Human Extension và kế hoạch WP2.4. FR04-036 bị chặn do fixture. Kết thúc giai đoạn chuẩn bị, chưa hoàn thành WP2.3. Chờ sinh viên điền Human Audit và cung cấp ít nhất 5 ca tự thiết kế. WP2.4 chưa bắt đầu.

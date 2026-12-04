@@ -12,3 +12,5 @@
 WP0: sinh viên xác nhận đã review và cho phép sang WP1 trong prompt HW06-WP1-001. WP1: đã được sinh viên xác nhận phê duyệt trong prompt HW06-WP2.1-001. JSON canonical, Excel xuất một chiều và skills repo-scoped là quyết định triển khai WP1.
 
 WP2.1 giữ PUT /api/users/me, baseline generation chờ sinh viên review. Oracle còn thiếu và nguồn fixture token hết hạn chưa được xác nhận.
+
+D07 — Người dùng đồng ý chuyển sang chuẩn bị WP2.3 trong HW06-WP2.3-001. Quyết định audit theo từng ca, oracle phản hồi, nguồn fixture và Human Extension vẫn chờ sinh viên.
