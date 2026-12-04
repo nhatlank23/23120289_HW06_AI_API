@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "HW06 FRAMEWORK_VALIDATION",
+    "description": "Read-only demo against the local EShop catalog.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = '23120289';",
+          "pm.request.headers.upsert({key: 'X-Student-Id', value: studentId});",
+          "console.log('X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Framework validation",
+      "item": [
+        {
+          "name": "DEMO-001 · Catalog health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('JSON catalog array', () => {",
+                  "  const catalogSchema = { type: 'array', minItems: 1, items: {",
+                  "    type: 'object', required: ['id', 'name', 'price'],",
+                  "    properties: { id: {type: 'integer'}, name: {type: 'string'}, price: {type: 'number'} }",
+                  "  }};",
+                  "  pm.response.to.have.jsonSchema(catalogSchema);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+
+> hw06-api-testing@0.1.0 validate
+> node scripts/validate.cjs
+
+Validated 6 skill entries and their links, canonical demo and Postman demo scripts.
+
+> hw06-api-testing@0.1.0 excel
+> node scripts/export-excel.cjs tests/framework/demo-cases.json evidence/wp1/DEMO-test-cases.xlsx
+
+Exported 1 case(s) to evidence/wp1/DEMO-test-cases.xlsx
+Excel round-trip verified
+Official Postman Collection v2.1 schema validated
+Negative checks verified for duplicate ID, API scope, and unresolved status
+ai-audit-logger Skill is valid!
+api-spec-analyzer Skill is valid!
+api-test-executor Skill is valid!
+api-test-generator Skill is valid!
+api-test-reviewer Skill is valid!
+postman-test-builder Skill is valid!

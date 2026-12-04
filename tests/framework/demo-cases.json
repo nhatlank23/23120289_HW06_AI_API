@@ -1,0 +1,49 @@
+[
+  {
+    "id": "DEMO-001",
+    "frId": "DEMO",
+    "endpoint": "/api/products",
+    "method": "GET",
+    "techniques": [
+      "FRAMEWORK_VALIDATION"
+    ],
+    "conditionId": "FW-SMOKE",
+    "objective": "Check public catalog reachability and JSON array shape.",
+    "references": [
+      {
+        "kind": "FRAMEWORK_VALIDATION",
+        "source": "docs/wp1/framework.md"
+      }
+    ],
+    "preconditions": [
+      "Isolated seeded local EShop"
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Send the smoke request",
+      "Check HTTP status and JSON array shape"
+    ],
+    "expected": {
+      "httpStatus": 200,
+      "response": "JSON array",
+      "state": null
+    },
+    "priority": "HIGH",
+    "origin": "DEMO",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]

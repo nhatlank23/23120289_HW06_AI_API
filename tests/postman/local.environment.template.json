@@ -1,0 +1,11 @@
+{
+  "name": "HW06 Local Template",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

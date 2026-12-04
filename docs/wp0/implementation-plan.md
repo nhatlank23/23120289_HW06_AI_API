@@ -14,3 +14,7 @@
 | WP7 — Review và nộp | WP2–6, RTM, deadline Moodle | Đối chiếu mọi mục, review audit, viết critique, tự chấm, tạo ZIP và kiểm tra link | Đủ mục §14, commit log, ZIP, README | Sinh viên duyệt điểm tự chấm, xác nhận quyền công khai repo và tự nộp Moodle | 1.5 |
 
 Trong WP2–4 dùng commit riêng cho từng bước generate, audit, extend, execute. Bằng chứng cần quy về MSSV và hostname thực. Đề xuất giờ và pipeline vẫn chờ sinh viên duyệt.
+
+## Cập nhật WP1 — 04/12/2026 ICT
+
+WP0 được phép chuyển tiếp. WP1 có framework và evidence, trạng thái REVIEW_REQUIRED. Sau phê duyệt WP1, WP2 khởi đầu bằng Gate A cho PUT /api/users/me. Xem [protocol](../wp1/review-gates.md) và [báo cáo WP1](../wp1/final-report.md).

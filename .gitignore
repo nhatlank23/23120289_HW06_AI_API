@@ -16,3 +16,6 @@
 /ai-audit/private/
 /evidence/raw/
 ~$*
+/.wp1-*/
+/ai-audit/*-prompt.txt
+/2026.HW06.API Testing_En.pdf

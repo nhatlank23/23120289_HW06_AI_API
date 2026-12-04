@@ -1,0 +1,70 @@
+{
+  "kind": "FRAMEWORK_VALIDATION",
+  "startedAt": "2026-12-04T16:33:27.970Z",
+  "finishedAt": "2026-12-04T16:33:47.624Z",
+  "newman": "6.2.3",
+  "reporter": "1.23.1",
+  "collection": "tests\\postman\\demo\\smoke.postman_collection.json",
+  "environment": "tests\\postman\\local.environment.template.json",
+  "data": null,
+  "newmanExitCode": 0,
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "htmlPresent": true,
+  "allHeadersVerified": true,
+  "headers": [
+    {
+      "item": "DEMO-001 · Catalog health",
+      "status": 200,
+      "studentIdPresent": true
+    }
+  ],
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  }
+}

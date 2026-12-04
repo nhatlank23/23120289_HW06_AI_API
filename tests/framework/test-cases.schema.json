@@ -1,0 +1,486 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HW06 canonical test cases",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "frId",
+      "endpoint",
+      "method",
+      "techniques",
+      "conditionId",
+      "objective",
+      "references",
+      "preconditions",
+      "request",
+      "steps",
+      "expected",
+      "priority",
+      "origin",
+      "audit",
+      "execution"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+      },
+      "frId": {
+        "enum": [
+          "FR-04",
+          "FR-07",
+          "FR-16",
+          "DEMO"
+        ]
+      },
+      "endpoint": {
+        "type": "string",
+        "pattern": "^/api/"
+      },
+      "method": {
+        "enum": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "techniques": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "DOMAIN",
+            "STATE_TRANSITION",
+            "SECURITY",
+            "SCHEMA",
+            "FRAMEWORK_VALIDATION"
+          ]
+        }
+      },
+      "conditionId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objective": {
+        "type": "string",
+        "minLength": 1
+      },
+      "references": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "SPEC_DEFINED",
+                "CODE_OBSERVED",
+                "ASSUMPTION",
+                "UNKNOWN",
+                "OWNER_DECISION",
+                "FRAMEWORK_VALIDATION"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "preconditions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "request": {
+        "type": "object",
+        "required": [
+          "headers",
+          "path",
+          "query",
+          "body"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "path": {
+            "type": "object"
+          },
+          "query": {
+            "type": "object"
+          },
+          "body": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "none"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "mode",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "json"
+                  },
+                  "value": {}
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "mode",
+                  "fileRef",
+                  "fileField"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "const": "multipart"
+                  },
+                  "fileRef": {
+                    "type": "string",
+                    "pattern": "^tests/data/"
+                  },
+                  "fileField": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fields": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "expected": {
+        "type": "object",
+        "required": [
+          "httpStatus",
+          "response",
+          "state"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "httpStatus": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 100,
+            "maximum": 599
+          },
+          "response": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schemaRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unknownReason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "httpStatus": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unknownReason"
+              ]
+            }
+          }
+        ]
+      },
+      "priority": {
+        "enum": [
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ]
+      },
+      "origin": {
+        "enum": [
+          "AI_GENERATED",
+          "AI_SUGGESTED",
+          "HUMAN_ADDED",
+          "DEMO"
+        ]
+      },
+      "audit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "PENDING",
+              "VALID",
+              "INVALID",
+              "INCOMPLETE"
+            ]
+          },
+          "reasoning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*(?:Z|[+-]\\d\\d:\\d\\d)$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "VALID",
+                    "INVALID",
+                    "INCOMPLETE"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reasoning",
+                "reviewer",
+                "reviewedAt"
+              ]
+            }
+          }
+        ]
+      },
+      "execution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "SKIPPED"
+            ]
+          },
+          "actualResult": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "bugRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "FAIL"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "actualResult",
+                "evidenceRefs"
+              ],
+              "properties": {
+                "evidenceRefs": {
+                  "minItems": 1,
+                  "type": "array"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "frId": {
+              "const": "FR-04"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "method": {
+              "const": "PUT"
+            },
+            "endpoint": {
+              "const": "/api/users/me"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "frId": {
+              "const": "FR-07"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "method": {
+              "const": "POST"
+            },
+            "endpoint": {
+              "const": "/api/cart"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "frId": {
+              "const": "FR-16"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "method": {
+              "const": "POST"
+            },
+            "endpoint": {
+              "const": "/api/admin/import-products"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "origin": {
+              "const": "DEMO"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "frId": {
+              "const": "DEMO"
+            },
+            "techniques": {
+              "const": [
+                "FRAMEWORK_VALIDATION"
+              ]
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "frId": {
+              "enum": [
+                "FR-04",
+                "FR-07",
+                "FR-16"
+              ]
+            },
+            "techniques": {
+              "not": {
+                "contains": {
+                  "const": "FRAMEWORK_VALIDATION"
+                },
+                "type": "array"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

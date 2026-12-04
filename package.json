@@ -1,0 +1,17 @@
+{
+  "name": "hw06-api-testing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate.cjs",
+    "smoke": "node scripts/run-newman.cjs --demo",
+    "report": "node scripts/run-newman.cjs",
+    "excel": "node scripts/export-excel.cjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "exceljs": "4.4.0",
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
