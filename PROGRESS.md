@@ -65,3 +65,6 @@ CONDITIONAL GO. 36 ca baseline, 11 CSV fixture; 7 phép chiếu sang JSON kiểm
 
 ### WP4.2
 CONDITIONAL GO. 10 VALID và 26 INCOMPLETE do AI đề xuất.
+
+### WP4.3
+CONDITIONAL GO. Chuẩn bị worksheet và năm hướng mở rộng; Human Audit vẫn PENDING.

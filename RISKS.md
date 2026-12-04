@@ -31,3 +31,4 @@
 | WP3.5 | Thiếu ảnh Postman Desktop và Human Extension do sinh viên thiết kế. |
 | WP4.1 | CSV parser, đuôi file và multipart thuộc lớp khác. |
 | WP4.2 | Status/schema POST, độ chính xác giá, danh mục và dedup chưa đầy đủ. |
+| WP4.3 | Không dùng kết quả khảo sát để chấm ca thiếu oracle. |
