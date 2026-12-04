@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-04T23:20:15.7578712+07:00",
+  "url": "http://127.0.0.1:3000/api/products",
+  "method": "GET",
+  "student_id": "23120289",
+  "curl_exit": 0,
+  "pid": 21384,
+  "status": 200,
+  "is_array": true,
+  "product_count": 5,
+  "first_item_fields": [
+    "id",
+    "name",
+    "price",
+    "description",
+    "imageUrl",
+    "category_id"
+  ]
+}
