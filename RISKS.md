@@ -27,3 +27,4 @@
 | WP3.1 | Hợp đồng HTTP/schema và kiểm tra số lượng backend chưa đủ, giữ UNKNOWN. |
 | WP3.2 | Ca thêm lần ba phụ thuộc trạng thái gộp trước đó. |
 | WP3.3 | Ca thiếu oracle chỉ khảo sát; fixture dao động được tách riêng. |
+| WP3.4 | FR07-007 thiếu trạng thái gộp trước đó; không tạo verdict. |

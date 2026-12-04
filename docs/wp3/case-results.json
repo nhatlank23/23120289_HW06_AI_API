@@ -1,0 +1,817 @@
+[
+  {
+    "caseId": "FR07-001",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-001 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-002",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-002 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 2
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-003",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-003 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 2 to equal 1"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp3/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR07-004",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-004 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 2 to equal 1"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 2
+        },
+        {
+          "id": 1,
+          "quantity": 3
+        }
+      ]
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp3/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR07-005",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-005 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-006",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-006 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 3 to equal 2"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "quantity": 1
+        },
+        {
+          "id": 1,
+          "quantity": 2
+        }
+      ]
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp3/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR07-007",
+    "category": "BLOCKED",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  },
+  {
+    "caseId": "FR07-008",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-008 · readback B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: readable B",
+          "failed": false
+        },
+        {
+          "name": "FR-07 independent B unchanged",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-009",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-009 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": []
+    }
+  },
+  {
+    "caseId": "FR07-010",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-010 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": []
+    }
+  },
+  {
+    "caseId": "FR07-011",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-011 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 0
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-012",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-012 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": -1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-013",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-013 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-014",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-014 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-015",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-015 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": null
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-016",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-016 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": "2"
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-017",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-017 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": true
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-018",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-018 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1000
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-019",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-019 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-020",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-020 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": null,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-021",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-021 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 99999,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-022",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-022 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": "1",
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-023",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-023 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1.25,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-024",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-024 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 0,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-025",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-025 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-026",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-026 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-027",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-027 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-028",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-028 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-029",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-029 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-030",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-030 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-031",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-031 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-032",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-032 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-033",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-033 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-034",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-034 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {}
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-035",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-035 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {}
+      ]
+    }
+  },
+  {
+    "caseId": "FR07-036",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp3/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR07-036 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  }
+]

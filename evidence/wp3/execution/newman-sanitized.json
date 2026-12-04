@@ -1,0 +1,2573 @@
+{
+  "format": "Sanitized projection of actual Newman report, no environment or credential material",
+  "hostname": "127.0.0.1:3000",
+  "preflightRequests": 1,
+  "startedAt": "2026-12-04T17:33:08.986Z",
+  "finishedAt": "2026-12-04T17:33:38.929Z",
+  "newmanExitCode": 1,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 382,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 136,
+      "pending": 0,
+      "failed": 3
+    },
+    "testScripts": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 191,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "FR07-003 · readback A",
+      "name": "AssertionError",
+      "test": "FR-07 cart state",
+      "message": "expected 2 to equal 1"
+    },
+    {
+      "item": "FR07-004 · readback A",
+      "name": "AssertionError",
+      "test": "FR-07 cart state",
+      "message": "expected 2 to equal 1"
+    },
+    {
+      "item": "FR07-006 · readback A",
+      "name": "AssertionError",
+      "test": "FR-07 cart state",
+      "message": "expected 3 to equal 2"
+    }
+  ],
+  "executions": [
+    {
+      "item": "SETUP · catalog seed",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: catalog IDs and prices",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 5,
+        "generated": [],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR07-001 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-001 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-001 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-001 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-001 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-002 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-002 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-002 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-002 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-002 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "item": "FR07-003 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-003 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-003 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-003 · seed A 1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-003 · snapshot A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify seeded A",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-003 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-003 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 2 to equal 1"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-004 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-004 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-004 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-004 · seed A 1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-004 · snapshot A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify seeded A",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "item": "FR07-004 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-004 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 2 to equal 1"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 2
+        },
+        {
+          "id": 1,
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "item": "FR07-005 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-005 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-005 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-005 · seed A 1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-005 · snapshot A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify seeded A",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-005 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-005 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-006 · seed A 1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · seed A 2",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · snapshot A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify seeded A",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-006 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-006 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": true,
+          "message": "expected 3 to equal 2"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "quantity": 1
+        },
+        {
+          "id": 1,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-008 · register B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register B",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · login B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login B",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · baseline B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: independent empty B",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-008 · seed B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seed B",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · snapshot B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: seeded B",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-008 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-008 · readback B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: readable B",
+          "failed": false
+        },
+        {
+          "name": "FR-07 independent B unchanged",
+          "failed": false
+        }
+      ],
+      "rows": [
+        {
+          "id": 2,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-009 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-009 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-009 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-009 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 401,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-009 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": []
+    },
+    {
+      "item": "FR07-010 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-010 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-010 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-010 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 403,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-010 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": []
+    },
+    {
+      "item": "FR07-011 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-011 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-011 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-011 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-011 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "item": "FR07-012 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-012 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-012 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-012 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-012 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": -1
+        }
+      ]
+    },
+    {
+      "item": "FR07-013 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-013 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-013 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-013 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-013 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1.5
+        }
+      ]
+    },
+    {
+      "item": "FR07-014 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-014 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-014 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-014 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-014 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-015 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-015 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-015 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-015 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-015 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "item": "FR07-016 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-016 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-016 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-016 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-016 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": "2"
+        }
+      ]
+    },
+    {
+      "item": "FR07-017 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-017 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-017 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-017 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-017 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": true
+        }
+      ]
+    },
+    {
+      "item": "FR07-018 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-018 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-018 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-018 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-018 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1000
+        }
+      ]
+    },
+    {
+      "item": "FR07-019 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-019 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-019 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-019 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-019 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-020 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-020 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-020 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-020 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-020 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": null,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-021 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-021 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-021 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-021 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-021 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 99999,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-022 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-022 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-022 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-022 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-022 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": "1",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-023 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-023 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-023 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-023 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-023 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1.25,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-024 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-024 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-024 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-024 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-024 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 0,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-025 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-025 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-025 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-025 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-025 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-026 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-026 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-026 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-026 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-026 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-027 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-027 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-027 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-027 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-027 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-028 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-028 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-028 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-028 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-028 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-029 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-029 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-029 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-029 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-029 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-030 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-030 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-030 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-030 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-030 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-031 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-031 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-031 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-031 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-031 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-032 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-032 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-032 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-032 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-032 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-033 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-033 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-033 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-033 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-033 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "item": "FR07-034 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-034 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-034 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-034 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-034 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {}
+      ]
+    },
+    {
+      "item": "FR07-035 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-035 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-035 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-035 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-035 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {}
+      ]
+    },
+    {
+      "item": "FR07-036 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-036 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR07-036 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false
+        }
+      ],
+      "rows": []
+    },
+    {
+      "item": "FR07-036 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR07-036 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "rows": [
+        {
+          "id": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

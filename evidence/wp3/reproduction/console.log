@@ -1,0 +1,229 @@
+newman
+
+HW06 FR-07 Pre-Human Review
+
+□ SETUP
+└ SETUP · catalog seed
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 224ms]
+  √  fixture: catalog IDs and prices
+
+□ FR07-003
+└ FR07-003 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 284ms]
+  √  fixture: register A
+
+└ FR07-003 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 96ms]
+  √  fixture: login A
+
+└ FR07-003 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 38ms]
+  √  fixture: empty cart A
+
+└ FR07-003 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 21ms]
+  √  fixture: seed A
+
+└ FR07-003 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 60ms]
+  √  fixture: verify seeded A
+
+└ FR07-003 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 37ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-003 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 401B, 29ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1},{"id":1,"qua
+  │ ntity":1}],"status":200}'
+  └
+  √  fixture: usable read-back
+  1. FR-07 cart state
+
+□ FR07-004
+└ FR07-004 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 91ms]
+  √  fixture: register A
+
+└ FR07-004 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 60ms]
+  √  fixture: login A
+
+└ FR07-004 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 34ms]
+  √  fixture: empty cart A
+
+└ FR07-004 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 35ms]
+  √  fixture: seed A
+
+└ FR07-004 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 29ms]
+  √  fixture: verify seeded A
+
+└ FR07-004 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 32ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-004 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 401B, 19ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":2},{"id":1,"qua
+  │ ntity":3}],"status":200}'
+  └
+  √  fixture: usable read-back
+  2. FR-07 cart state
+
+□ FR07-006
+└ FR07-006 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 93ms]
+  √  fixture: register A
+
+└ FR07-006 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 28ms]
+  √  fixture: login A
+
+└ FR07-006 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 20ms]
+  √  fixture: empty cart A
+
+└ FR07-006 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 34ms]
+  √  fixture: seed A
+
+└ FR07-006 · seed A 2
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 32ms]
+  √  fixture: seed A
+
+└ FR07-006 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 408B, 31ms]
+  √  fixture: verify seeded A
+
+└ FR07-006 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 17ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-006 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 474B, 30ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1},{"id":2,"qua
+  │ ntity":1},{"id":1,"quantity":2}],"status":200}'
+  └
+  √  fixture: usable read-back
+  3. FR-07 cart state
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                23 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                23 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                23 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                23 │                 3 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 4.7s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 3.43kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 59ms [min: 17ms, max: 284ms, s.d.: 64ms] │
+└─────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                    [39m
+[90m    [39m[90m                [39m[90m                                           [39m
+ 1.  AssertionError  FR-07 cart state                          
+                     expected 2 to equal 1                     
+                     at assertion:1 in test-script             
+                     inside "FR07-003 / FR07-003 · readback A" 
+[90m    [39m[90m                [39m[90m                                           [39m
+ 2.  AssertionError  FR-07 cart state                          
+                     expected 2 to equal 1                     
+                     at assertion:1 in test-script             
+                     inside "FR07-004 / FR07-004 · readback A" 
+[90m    [39m[90m                [39m[90m                                           [39m
+ 3.  AssertionError  FR-07 cart state                          
+                     expected 3 to equal 2                     
+                     at assertion:1 in test-script             
+                     inside "FR07-006 / FR07-006 · readback A" 
