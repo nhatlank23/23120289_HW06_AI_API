@@ -1,0 +1,448 @@
+{
+  "format": "Sanitized projection of actual Newman report, no environment or credential material",
+  "hostname": "127.0.0.1:3000",
+  "preflightRequests": 1,
+  "startedAt": "2026-12-04T17:38:35.763Z",
+  "finishedAt": "2026-12-04T17:38:46.346Z",
+  "newmanExitCode": 1,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 28,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 14,
+      "pending": 0,
+      "failed": 4
+    },
+    "testScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "FR16-007 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "item": "FR16-008 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(6) ] to deeply equal [ { id: 1, …(5) }, …(5) ]"
+    },
+    {
+      "item": "FR16-009 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(7) ] to deeply equal [ { id: 1, …(5) }, …(6) ]"
+    },
+    {
+      "item": "FR16-010 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(8) ] to deeply equal [ { id: 1, …(5) }, …(7) ]"
+    }
+  ],
+  "executions": [
+    {
+      "item": "SETUP · admin login",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: ordinary seeded admin login",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "SETUP · category fixture",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: category 1 in seed",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR16-007 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 5,
+        "generated": [],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-007 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-007 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "catalog": {
+        "count": 6,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-008 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 6,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-008 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-008 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(6) ] to deeply equal [ { id: 1, …(5) }, …(5) ]"
+        }
+      ],
+      "catalog": {
+        "count": 7,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-009 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 7,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-009 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": [
+          "Hàng 3: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-009 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(7) ] to deeply equal [ { id: 1, …(5) }, …(6) ]"
+        }
+      ],
+      "catalog": {
+        "count": 8,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-010 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 8,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-010 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": [
+          "Hàng 2: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-010 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(8) ] to deeply equal [ { id: 1, …(5) }, …(7) ]"
+        }
+      ],
+      "catalog": {
+        "count": 9,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  ]
+}

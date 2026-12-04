@@ -1,0 +1,6745 @@
+{
+  "format": "Sanitized projection of actual Newman report, no environment or credential material",
+  "hostname": "127.0.0.1:3000",
+  "preflightRequests": 1,
+  "startedAt": "2026-12-04T17:38:01.969Z",
+  "finishedAt": "2026-12-04T17:38:21.324Z",
+  "newmanExitCode": 1,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 190,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 74,
+      "pending": 0,
+      "failed": 4
+    },
+    "testScripts": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 95,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "FR16-007 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(11) ] to deeply equal [ { id: 1, …(5) }, …(10) ]"
+    },
+    {
+      "item": "FR16-008 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(12) ] to deeply equal [ { id: 1, …(5) }, …(11) ]"
+    },
+    {
+      "item": "FR16-009 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(13) ] to deeply equal [ { id: 1, …(5) }, …(12) ]"
+    },
+    {
+      "item": "FR16-010 · catalog after",
+      "name": "AssertionError",
+      "test": "FR-16 invalid batch must leave full catalog unchanged",
+      "message": "expected [ { id: 1, …(5) }, …(14) ] to deeply equal [ { id: 1, …(5) }, …(13) ]"
+    }
+  ],
+  "executions": [
+    {
+      "item": "SETUP · admin login",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: ordinary seeded admin login",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "SETUP · category fixture",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: category 1 in seed",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "item": "FR16-001 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 5,
+        "generated": [],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-001 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-001 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 6,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-002 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 6,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-002 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 2,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-002 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 8,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-003 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 8,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-003 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-003 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 9,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-004 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 9,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-004 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-004 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 10,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-005 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 10,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-005 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-005 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-006 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-006 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 0,
+        "errors": [
+          "Hàng 2: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-006 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-007 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-007 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-007 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(11) ] to deeply equal [ { id: 1, …(5) }, …(10) ]"
+        }
+      ],
+      "catalog": {
+        "count": 12,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-008 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 12,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-008 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-008 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(12) ] to deeply equal [ { id: 1, …(5) }, …(11) ]"
+        }
+      ],
+      "catalog": {
+        "count": 13,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-009 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 13,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-009 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": [
+          "Hàng 3: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-009 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(13) ] to deeply equal [ { id: 1, …(5) }, …(12) ]"
+        }
+      ],
+      "catalog": {
+        "count": 14,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-010 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 14,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-010 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": [
+          "Hàng 2: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-010 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(14) ] to deeply equal [ { id: 1, …(5) }, …(13) ]"
+        }
+      ],
+      "catalog": {
+        "count": 15,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-011 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 15,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-011 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-011 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-012 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-012 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 0,
+        "errors": [
+          "Hàng 2: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-012 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-013 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-013 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 0,
+        "errors": [
+          "Hàng 2: Thiếu tên sản phẩm"
+        ]
+      }
+    },
+    {
+      "item": "FR16-013 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-014 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-014 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-014 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 17,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-015 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 17,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-015 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-015 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 18,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-016 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 18,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-016 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-016 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 19,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-017 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 19,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-017 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-017 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 20,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-018 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 20,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-018 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-018 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 21,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-019 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 21,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-019 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-019 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 22,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-020 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 22,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-020 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-020 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 23,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-021 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 23,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-021 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-021 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 24,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-022 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 24,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-022 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-022 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 25,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-023 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 25,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-023 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-023 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 26,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-024 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 26,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-024 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-024 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 27,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-025 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 27,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-025 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-025 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 28,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-026 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 28,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-026 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-026 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 29,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-027 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 29,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-027 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 1,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-027 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-028 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-028 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 400,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "error"
+        ]
+      }
+    },
+    {
+      "item": "FR16-028 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-029 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-029 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 400,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "error"
+        ]
+      }
+    },
+    {
+      "item": "FR16-029 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-030 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-030 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "message",
+          "inserted",
+          "errors"
+        ],
+        "inserted": 2,
+        "errors": []
+      }
+    },
+    {
+      "item": "FR16-030 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 32,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 31,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 32,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-035 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 32,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 31,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 32,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    {
+      "item": "FR16-035 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 401,
+      "studentId": "23120289",
+      "assertions": [],
+      "importMetadata": {
+        "keys": [
+          "error"
+        ]
+      }
+    },
+    {
+      "item": "FR16-035 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 32,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 31,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 32,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  ]
+}

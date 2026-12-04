@@ -1,0 +1,3410 @@
+[
+  {
+    "caseId": "FR16-001",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-001 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 6,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-002",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-002 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 8,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-003",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-003 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 9,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-004",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-004 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 10,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-005",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-005 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-006",
+    "category": "PASS",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-006 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 11,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-007",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-007 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(11) ] to deeply equal [ { id: 1, …(5) }, …(10) ]"
+        }
+      ],
+      "catalog": {
+        "count": 12,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp4/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR16-008",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-008 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(12) ] to deeply equal [ { id: 1, …(5) }, …(11) ]"
+        }
+      ],
+      "catalog": {
+        "count": 13,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp4/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR16-009",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-009 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(13) ] to deeply equal [ { id: 1, …(5) }, …(12) ]"
+        }
+      ],
+      "catalog": {
+        "count": 14,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp4/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR16-010",
+    "category": "FAIL",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-010 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "message": "expected [ { id: 1, …(5) }, …(14) ] to deeply equal [ { id: 1, …(5) }, …(13) ]"
+        }
+      ],
+      "catalog": {
+        "count": 15,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    },
+    "reproduced": true,
+    "reproductionEvidence": "evidence/wp4/reproduction/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR16-011",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-011 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-012",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-012 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-013",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-013 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 16,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-014",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-014 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 17,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-015",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-015 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 18,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-016",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-016 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 19,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-017",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-017 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 20,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-018",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-018 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 21,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-019",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-019 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 22,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-020",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-020 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 23,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-021",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-021 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 24,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-022",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-022 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 25,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-023",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-023 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 26,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-024",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-024 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 27,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-025",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-025 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 28,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-026",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-026 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 29,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-027",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-027 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-028",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-028 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-029",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-029 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 30,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-030",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-030 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 32,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 31,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 32,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-031",
+    "category": "NOT_RUN",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  },
+  {
+    "caseId": "FR16-032",
+    "category": "NOT_RUN",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  },
+  {
+    "caseId": "FR16-033",
+    "category": "NOT_RUN",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  },
+  {
+    "caseId": "FR16-034",
+    "category": "NOT_RUN",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  },
+  {
+    "caseId": "FR16-035",
+    "category": "EXPLORATORY",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true,
+    "evidence": "evidence/wp4/execution/newman-sanitized.json",
+    "readBack": {
+      "item": "FR16-035 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false
+        }
+      ],
+      "catalog": {
+        "count": 32,
+        "generated": [
+          {
+            "id": 6,
+            "name": "FR16-001-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 7,
+            "name": "FR16-002-A",
+            "price": 2000,
+            "category_id": 1
+          },
+          {
+            "id": 8,
+            "name": "FR16-002-B",
+            "price": 4000,
+            "category_id": 1
+          },
+          {
+            "id": 9,
+            "name": "FR16-003-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 10,
+            "name": "FR16-004-01",
+            "price": 3500,
+            "category_id": 1
+          },
+          {
+            "id": 11,
+            "name": "FR16-005-Sổ tay Tiếng Việt",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 12,
+            "name": "FR16-007-01",
+            "price": 0,
+            "category_id": 1
+          },
+          {
+            "id": 13,
+            "name": "FR16-008-01",
+            "price": -1,
+            "category_id": 1
+          },
+          {
+            "id": 14,
+            "name": "FR16-009-01",
+            "price": 3300,
+            "category_id": 1
+          },
+          {
+            "id": 15,
+            "name": "FR16-010-01",
+            "price": 3700,
+            "category_id": 1
+          },
+          {
+            "id": 16,
+            "name": "FR16-011-01",
+            "price": 0.01,
+            "category_id": 1
+          },
+          {
+            "id": 19,
+            "name": "FR16-016-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 20,
+            "name": "FR16-017-01",
+            "price": null,
+            "category_id": 1
+          },
+          {
+            "id": 21,
+            "name": "FR16-018-01",
+            "price": 1700,
+            "category_id": 1
+          },
+          {
+            "id": 22,
+            "name": "FR16-019-01",
+            "price": "sample",
+            "category_id": 1
+          },
+          {
+            "id": 23,
+            "name": "FR16-020-01",
+            "price": 1,
+            "category_id": 1
+          },
+          {
+            "id": 24,
+            "name": "FR16-021-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 25,
+            "name": "FR16-022-01",
+            "price": 1000,
+            "category_id": 99999
+          },
+          {
+            "id": 26,
+            "name": "FR16-023-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 27,
+            "name": "FR16-024-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 28,
+            "name": "FR16-025-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 29,
+            "name": "FR16-026-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 30,
+            "name": "FR16-027-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 31,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          },
+          {
+            "id": 32,
+            "name": "FR16-030-01",
+            "price": 1000,
+            "category_id": 1
+          }
+        ],
+        "emptyNames": []
+      }
+    }
+  },
+  {
+    "caseId": "FR16-036",
+    "category": "BLOCKED",
+    "humanAudit": "PENDING",
+    "technicalBeforeHumanReview": true
+  }
+]

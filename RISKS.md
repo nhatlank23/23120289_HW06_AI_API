@@ -32,3 +32,4 @@
 | WP4.1 | CSV parser, đuôi file và multipart thuộc lớp khác. |
 | WP4.2 | Status/schema POST, độ chính xác giá, danh mục và dedup chưa đầy đủ. |
 | WP4.3 | Không dùng kết quả khảo sát để chấm ca thiếu oracle. |
+| WP4.4 | Không suy diễn HTTP/schema và rollback được đo qua catalog, không từ output report. |

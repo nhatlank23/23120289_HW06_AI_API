@@ -1,0 +1,2924 @@
+{
+  "info": {
+    "name": "HW06 FR-16 Pre-Human Review",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "(() => {",
+          "pm.request.headers.upsert({key:'X-Student-Id',value:'23120289'});console.log('X-Student-Id: '+pm.request.headers.get('X-Student-Id'));",
+          "})();"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "SETUP",
+      "item": [
+        {
+          "name": "SETUP · admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code===200 && result && result.user && result.user.role==='admin' && typeof result.token==='string');pm.test(\"fixture: ordinary seeded admin login\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready)pm.collectionVariables.set('tokenA',result.token);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · category fixture",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code===200 && Array.isArray(result) && result.some(row=>row.id===1));pm.test(\"fixture: category 1 in seed\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-001",
+      "item": [
+        {
+          "name": "FR16-001 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-001 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-001-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-001 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 valid rows persist without modifying baseline',()=>{pm.expect(clean.filter(r=>oldIds.has(r.id))).to.deep.equal(previous);pm.expect(extra.length).to.equal(1);for(const row of [{\"name\":\"FR16-001-01\",\"price\":1000,\"description\":\"Synthetic HW06 fixture\",\"imageUrl\":\"\",\"category_id\":1}]){pm.expect(extra.some(r=>r.name===row.name && r.price===row.price && r.category_id===row.category_id && r.description===row.description && r.imageUrl===row.imageUrl)).to.be.true;}});}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-002",
+      "item": [
+        {
+          "name": "FR16-002 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-002 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-002-A\",\n      \"price\": 2000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"FR16-002-B\",\n      \"price\": 4000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-002 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 valid rows persist without modifying baseline',()=>{pm.expect(clean.filter(r=>oldIds.has(r.id))).to.deep.equal(previous);pm.expect(extra.length).to.equal(2);for(const row of [{\"name\":\"FR16-002-A\",\"price\":2000,\"description\":\"Synthetic HW06 fixture\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"FR16-002-B\",\"price\":4000,\"description\":\"Synthetic HW06 fixture\",\"imageUrl\":\"\",\"category_id\":1}]){pm.expect(extra.some(r=>r.name===row.name && r.price===row.price && r.category_id===row.category_id && r.description===row.description && r.imageUrl===row.imageUrl)).to.be.true;}});}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-003",
+      "item": [
+        {
+          "name": "FR16-003 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-003 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-003-01\",\n      \"price\": 1,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-003 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 valid rows persist without modifying baseline',()=>{pm.expect(clean.filter(r=>oldIds.has(r.id))).to.deep.equal(previous);pm.expect(extra.length).to.equal(1);for(const row of [{\"name\":\"FR16-003-01\",\"price\":1,\"description\":\"Synthetic HW06 fixture\",\"imageUrl\":\"\",\"category_id\":1}]){pm.expect(extra.some(r=>r.name===row.name && r.price===row.price && r.category_id===row.category_id && r.description===row.description && r.imageUrl===row.imageUrl)).to.be.true;}});}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-004",
+      "item": [
+        {
+          "name": "FR16-004 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-004 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-004-01\",\n      \"price\": 3500,\n      \"description\": \"Notebook, blue\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-004 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 valid rows persist without modifying baseline',()=>{pm.expect(clean.filter(r=>oldIds.has(r.id))).to.deep.equal(previous);pm.expect(extra.length).to.equal(1);for(const row of [{\"name\":\"FR16-004-01\",\"price\":3500,\"description\":\"Notebook, blue\",\"imageUrl\":\"\",\"category_id\":1}]){pm.expect(extra.some(r=>r.name===row.name && r.price===row.price && r.category_id===row.category_id && r.description===row.description && r.imageUrl===row.imageUrl)).to.be.true;}});}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-005",
+      "item": [
+        {
+          "name": "FR16-005 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-005 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-005-Sổ tay Tiếng Việt\",\n      \"price\": 3700,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-005 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 valid rows persist without modifying baseline',()=>{pm.expect(clean.filter(r=>oldIds.has(r.id))).to.deep.equal(previous);pm.expect(extra.length).to.equal(1);for(const row of [{\"name\":\"FR16-005-Sổ tay Tiếng Việt\",\"price\":3700,\"description\":\"Synthetic HW06 fixture\",\"imageUrl\":\"\",\"category_id\":1}]){pm.expect(extra.some(r=>r.name===row.name && r.price===row.price && r.category_id===row.category_id && r.description===row.description && r.imageUrl===row.imageUrl)).to.be.true;}});}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-006",
+      "item": [
+        {
+          "name": "FR16-006 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-006 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"\",\n      \"price\": 1500,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-006 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 invalid batch must leave full catalog unchanged',()=>pm.expect(clean).to.deep.equal(previous));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-007",
+      "item": [
+        {
+          "name": "FR16-007 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-007 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-007-01\",\n      \"price\": 0,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-007 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 invalid batch must leave full catalog unchanged',()=>pm.expect(clean).to.deep.equal(previous));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-008",
+      "item": [
+        {
+          "name": "FR16-008 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-008 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-008-01\",\n      \"price\": -1,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-008 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 invalid batch must leave full catalog unchanged',()=>pm.expect(clean).to.deep.equal(previous));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-009",
+      "item": [
+        {
+          "name": "FR16-009 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-009 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-009-01\",\n      \"price\": 3300,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"\",\n      \"price\": 1200,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-009 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 invalid batch must leave full catalog unchanged',()=>pm.expect(clean).to.deep.equal(previous));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-010",
+      "item": [
+        {
+          "name": "FR16-010 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-010 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"\",\n      \"price\": 1800,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"FR16-010-01\",\n      \"price\": 3700,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-010 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));pm.test('FR-16 invalid batch must leave full catalog unchanged',()=>pm.expect(clean).to.deep.equal(previous));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-011",
+      "item": [
+        {
+          "name": "FR16-011 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-011 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-011-01\",\n      \"price\": 0.01,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-011 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-012",
+      "item": [
+        {
+          "name": "FR16-012 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-012 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"price\": 1500,\n      \"description\": \"Synthetic\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-012 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-013",
+      "item": [
+        {
+          "name": "FR16-013 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-013 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": null,\n      \"price\": 1500,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-013 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-014",
+      "item": [
+        {
+          "name": "FR16-014 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-014 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"   \",\n      \"price\": 1500,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-014 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-015",
+      "item": [
+        {
+          "name": "FR16-015 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-015 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": 16,\n      \"price\": 1500,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-015 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-016",
+      "item": [
+        {
+          "name": "FR16-016 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-016 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-016-01\",\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-016 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-017",
+      "item": [
+        {
+          "name": "FR16-017 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-017 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-017-01\",\n      \"price\": null,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-017 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-018",
+      "item": [
+        {
+          "name": "FR16-018 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-018 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-018-01\",\n      \"price\": \"1700\",\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-018 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-019",
+      "item": [
+        {
+          "name": "FR16-019 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-019 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-019-01\",\n      \"price\": \"sample\",\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-019 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-020",
+      "item": [
+        {
+          "name": "FR16-020 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-020 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-020-01\",\n      \"price\": true,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-020 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-021",
+      "item": [
+        {
+          "name": "FR16-021 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-021 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-021-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-021 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-022",
+      "item": [
+        {
+          "name": "FR16-022 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-022 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-022-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 99999\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-022 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-023",
+      "item": [
+        {
+          "name": "FR16-023 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-023 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-023-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": \"1\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-023 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-024",
+      "item": [
+        {
+          "name": "FR16-024 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-024 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-024-01\",\n      \"price\": 1000,\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-024 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-025",
+      "item": [
+        {
+          "name": "FR16-025 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-025 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-025-01\",\n      \"price\": 1000,\n      \"description\": null,\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-025 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-026",
+      "item": [
+        {
+          "name": "FR16-026 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-026 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-026-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-026 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-027",
+      "item": [
+        {
+          "name": "FR16-027 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-027 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-027-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1,\n      \"note\": \"sample metadata\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-027 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-028",
+      "item": [
+        {
+          "name": "FR16-028 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-028 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-028 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-029",
+      "item": [
+        {
+          "name": "FR16-029 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-029 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-029 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-030",
+      "item": [
+        {
+          "name": "FR16-030 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-030 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-030-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"FR16-030-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-030 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR16-035",
+      "item": [
+        {
+          "name": "FR16-035 · catalog before",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);pm.collectionVariables.set('catalogBefore',JSON.stringify(clean));console.log('HW06_CATALOG_BEFORE '+JSON.stringify({count:clean.length}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-035 · DUT",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/admin/import-products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"products\": [\n    {\n      \"name\": \"FR16-035-01\",\n      \"price\": 1000,\n      \"description\": \"Synthetic HW06 fixture\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}console.log('HW06_IMPORT_RESULT '+JSON.stringify({status:pm.response.code,keys:result&&typeof result==='object'?Object.keys(result):[],inserted:result?.inserted,errors:result?.errors}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR16-035 · catalog after",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let result; try { result=pm.response.json(); } catch {}const ready=Boolean(pm.response.code>=200 && pm.response.code<300 && Array.isArray(result) && result.every(r=>r && Number.isInteger(r.id)));pm.test(\"fixture: available catalog snapshot\",()=>pm.expect(ready).to.be.true);if(!ready)pm.execution.setNextRequest(null);if(ready){const canon=r=>({id:r.id,name:r.name,price:r.price,category_id:r.category_id,description:r.description,imageUrl:r.imageUrl});const clean=result.map(canon).sort((a,b)=>a.id-b.id);const previous=JSON.parse(pm.collectionVariables.get('catalogBefore'));const oldIds=new Set(previous.map(r=>r.id));const extra=clean.filter(r=>!oldIds.has(r.id));console.log('HW06_CATALOG_DELTA '+JSON.stringify({before:previous.length,after:clean.length,extra:extra.map(r=>({name:r.name,price:r.price,category_id:r.category_id}))}));}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

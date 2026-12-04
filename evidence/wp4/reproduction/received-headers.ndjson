@@ -1,0 +1,15 @@
+{"receivedAt":"2026-12-04T17:38:35.604Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.188Z","method":"POST","path":"/api/login","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.371Z","method":"GET","path":"/api/categories","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.511Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.678Z","method":"POST","path":"/api/admin/import-products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.787Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:44.928Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.038Z","method":"POST","path":"/api/admin/import-products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.210Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.330Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.433Z","method":"POST","path":"/api/admin/import-products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.571Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.661Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.787Z","method":"POST","path":"/api/admin/import-products","studentId":"23120289"}
+{"receivedAt":"2026-12-04T17:38:45.925Z","method":"GET","path":"/api/products","studentId":"23120289"}

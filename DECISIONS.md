@@ -38,3 +38,5 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP4.2 Không đưa RBAC static review vào verdict runtime.
 
 - WP4.3 Dùng snapshot catalog trước/sau, chạy kỹ thuật trước Human Review.
+
+- WP4.4 Run chỉ dùng Admin seed thông thường và request auth vắng để quan sát.

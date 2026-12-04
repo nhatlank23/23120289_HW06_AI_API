@@ -1,0 +1,194 @@
+newman
+
+HW06 FR-16 Pre-Human Review
+
+□ SETUP
+└ SETUP · admin login
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 86ms]
+  √  fixture: ordinary seeded admin login
+
+└ SETUP · category fixture
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 358B, 28ms]
+  √  fixture: category 1 in seed
+
+□ FR16-007
+└ FR16-007 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 17ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":5}'
+  └
+
+└ FR16-007 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 40ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-007 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.35kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":5,"after":6,"extra":[{"n
+  │ ame":"FR16-007-01","price":0,"category_id":1}]}'
+  └
+  1. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-008
+└ FR16-008 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.35kB, 39ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":6}'
+  └
+
+└ FR16-008 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 51ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-008 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.46kB, 23ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":6,"after":7,"extra":[{"n
+  │ ame":"FR16-008-01","price":-1,"category_id":1}]}'
+  └
+  2. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-009
+└ FR16-009 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.46kB, 12ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":7}'
+  └
+
+└ FR16-009 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 62ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":["Hàng 3: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-009 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.57kB, 16ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":7,"after":8,"extra":[{"n
+  │ ame":"FR16-009-01","price":3300,"category_id":1}]}'
+  └
+  3. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-010
+└ FR16-010 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.57kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":8}'
+  └
+
+└ FR16-010 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 67ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":["Hàng 2: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-010 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.68kB, 20ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":8,"after":9,"extra":[{"n
+  │ ame":"FR16-010-01","price":3700,"category_id":1}]}'
+  └
+  4. FR-16 invalid batch must leave full catalog unchanged
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                14 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                14 │                4 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1911ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.41kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 35ms [min: 12ms, max: 86ms, s.d.: 22ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                       [39m
+[90m    [39m[90m                [39m[90m                                                                              [39m
+ 1.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                        
+                     expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ] 
+                     at assertion:1 in test-script                                                
+                     inside "FR16-007 / FR16-007 · catalog after"                                 
+[90m    [39m[90m                [39m[90m                                                                              [39m
+ 2.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                        
+                     expected [ { id: 1, …(5) }, …(6) ] to deeply equal [ { id: 1, …(5) }, …(5) ] 
+                     at assertion:1 in test-script                                                
+                     inside "FR16-008 / FR16-008 · catalog after"                                 
+[90m    [39m[90m                [39m[90m                                                                              [39m
+ 3.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                        
+                     expected [ { id: 1, …(5) }, …(7) ] to deeply equal [ { id: 1, …(5) }, …(6) ] 
+                     at assertion:1 in test-script                                                
+                     inside "FR16-009 / FR16-009 · catalog after"                                 
+[90m    [39m[90m                [39m[90m                                                                              [39m
+ 4.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                        
+                     expected [ { id: 1, …(5) }, …(8) ] to deeply equal [ { id: 1, …(5) }, …(7) ] 
+                     at assertion:1 in test-script                                                
+                     inside "FR16-010 / FR16-010 · catalog after"                                 

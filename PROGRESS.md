@@ -68,3 +68,6 @@ CONDITIONAL GO. 10 VALID và 26 INCOMPLETE do AI đề xuất.
 
 ### WP4.3
 CONDITIONAL GO. Chuẩn bị worksheet và năm hướng mở rộng; Human Audit vẫn PENDING.
+
+### WP4.4
+CONDITIONAL GO trước Human Review: 6 PASS, 4 FAIL, 21 EXPLORATORY, 1 BLOCKED, 4 NOT_RUN.
