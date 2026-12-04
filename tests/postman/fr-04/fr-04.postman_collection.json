@@ -1,0 +1,3238 @@
+{
+  "info": {
+    "name": "HW06 FR-04 · Human-validated state checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Isolated EShop only. 13 student-confirmed cases. SETUP and CLEANUP are supporting requests. DUT status is observed; state assertions use FR-04."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key: 'X-Student-Id', value: '23120289'});",
+          "console.log('X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "SETUP · independent fixture accounts",
+      "item": [
+        {
+          "name": "SETUP · register A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: registration A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · login A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const id = data.user && data.user.id;",
+                  "const token = data.token;",
+                  "const ready = ok && Number.isInteger(id) && id >= 1 && typeof token === 'string' && token.length > 0;",
+                  "pm.test('fixture: login A', () => pm.expect(ready).to.be.true);",
+                  "if (!ready) pm.execution.setNextRequest(null);",
+                  "else { pm.collectionVariables.set('tokenA', token); pm.collectionVariables.set('idA', String(id)); }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · initialize A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: initialize A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · verify A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(null);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"SETUP\", phase: \"verify A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(null);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · register B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ B\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: registration B\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · login B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const id = data.user && data.user.id;",
+                  "const token = data.token;",
+                  "const ready = ok && Number.isInteger(id) && id >= 1 && typeof token === 'string' && token.length > 0;",
+                  "pm.test('fixture: login B', () => pm.expect(ready).to.be.true);",
+                  "if (!ready) pm.execution.setNextRequest(null);",
+                  "else { pm.collectionVariables.set('tokenB', token); pm.collectionVariables.set('idB', String(id)); }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · initialize B",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ B\",\n  \"shipping_address\": \"5 Đường Mẫu\",\n  \"phone\": \"0961234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: initialize B\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · verify B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "const separate = pm.collectionVariables.get('idA') !== pm.collectionVariables.get('idB');",
+                  "pm.test('fixture: independent principals', () => pm.expect(separate).to.be.true);",
+                  "if (!separate) pm.execution.setNextRequest(null);",
+                  "pm.test(\"fixture: verify B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(null);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"SETUP\", phase: \"verify B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(null);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-001",
+      "item": [
+        {
+          "name": "FR04-001 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-001 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-001\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-001 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"091234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: 9 chữ số, ngay dưới cận dưới. | GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-001\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-001 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"091234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-001\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "pm.test('FR-04: invalid phone was not stored verbatim', () => pm.expect(snapshot.phone).not.to.equal(\"091234567\"));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-002",
+      "item": [
+        {
+          "name": "FR04-002 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-002 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-002\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-002 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: đúng cận dưới 10 chữ số. | Hồ sơ A phản ánh name=\"Nguyễn Minh An\", shipping_address=\"12 Đường Mẫu, Quận 3\", phone=\"0912345678\"."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-002\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-002 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"0912345678\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-002\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-003",
+      "item": [
+        {
+          "name": "FR04-003 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-003 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-003\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-003 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"09123456789\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: đúng cận trên 11 chữ số. | Hồ sơ A phản ánh name=\"Nguyễn Minh An\", shipping_address=\"12 Đường Mẫu, Quận 3\", phone=\"09123456789\"."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-003\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-003 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"09123456789\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-003\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-004",
+      "item": [
+        {
+          "name": "FR04-004 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-004 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-004\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-004 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"091234567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: 12 chữ số, ngay trên cận trên. | GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-004\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-004 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"091234567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-004\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "pm.test('FR-04: invalid phone was not stored verbatim', () => pm.expect(snapshot.phone).not.to.equal(\"091234567890\"));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-005",
+      "item": [
+        {
+          "name": "FR04-005 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-005 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-005\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-005 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"1912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: 10 chữ số nhưng không bắt đầu 0. | GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-005\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-005 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"1912345678\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-005\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "pm.test('FR-04: invalid phone was not stored verbatim', () => pm.expect(snapshot.phone).not.to.equal(\"1912345678\"));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-006",
+      "item": [
+        {
+          "name": "FR04-006 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-006 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-006\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-006 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"09123A5678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: 10 ký tự, chứa chữ cái. | GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-006\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-006 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"09123A5678\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-006\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "pm.test('FR-04: invalid phone was not stored verbatim', () => pm.expect(snapshot.phone).not.to.equal(\"09123A5678\"));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-007",
+      "item": [
+        {
+          "name": "FR04-007 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-007 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-007\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-007 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912-345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Phân hoạch phone: có dấu phân cách giữa chuỗi chữ số. | GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-007\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-007 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Nguyễn Minh An\",\"shipping_address\":\"12 Đường Mẫu, Quận 3\",\"phone\":\"0912-345678\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-007\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "pm.test('FR-04: invalid phone was not stored verbatim', () => pm.expect(snapshot.phone).not.to.equal(\"0912-345678\"));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-028",
+      "item": [
+        {
+          "name": "FR04-028 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-028 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-028\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-028 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0934567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cập nhật đầy đủ hồ sơ khi đã có dữ liệu, đọc lại sau đăng nhập mới. | Hồ sơ A phản ánh name=\"Hoàng Minh Hòa\", shipping_address=\"22 Đường Mẫu, Quận 5\", phone=\"0934567890\". Cả hai lần đọc cho cùng hồ sơ cập nhật."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-028\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-028 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-028\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-028 · re-login A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const id = data.user && data.user.id;",
+                  "const token = data.token;",
+                  "const ready = ok && Number.isInteger(id) && id >= 1 && typeof token === 'string' && token.length > 0 && String(id) === pm.collectionVariables.get('idA');",
+                  "pm.test('fixture: login A', () => pm.expect(ready).to.be.true);",
+                  "if (!ready) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "else { pm.collectionVariables.set('tokenA', token); }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-028 · after re-login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after re-login identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-028\", phase: \"after re-login\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after re-login profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-029",
+      "item": [
+        {
+          "name": "FR04-029 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-029 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-029\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-029 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Chỉ đổi họ tên, gửi các trường còn lại bằng giá trị hiện tại. | Tên đổi thành Hoàng Minh Hòa. Số điện thoại và địa chỉ giữ đúng snapshot."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-029\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-029 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-029\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-030",
+      "item": [
+        {
+          "name": "FR04-030 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-030 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-030\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-030 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Chỉ đổi địa chỉ giao mặc định, giữ giá trị hiện tại của hai trường khác. | Địa chỉ đổi thành 22 Đường Mẫu, Quận 5. Tên và số điện thoại giữ đúng snapshot."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-030\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-030 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-030\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-031",
+      "item": [
+        {
+          "name": "FR04-031 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-031 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-031\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-031 · DUT first",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Lần Một\",\n  \"shipping_address\": \"16 Đường Mẫu, Quận 2\",\n  \"phone\": \"0951234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Hai lần cập nhật hợp lệ nối tiếp, kiểm tra mỗi trạng thái sau khi ghi. | Lần đọc đầu khớp bộ giá trị trung gian. Lần đọc tiếp theo khớp cả ba trường của request chính."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-031\",\"phase\":\"first\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-031 · after first",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after first identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Lần Một\",\"shipping_address\":\"16 Đường Mẫu, Quận 2\",\"phone\":\"0951234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-031\", phase: \"after first\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after first profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-031 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0934567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Hai lần cập nhật hợp lệ nối tiếp, kiểm tra mỗi trạng thái sau khi ghi. | Lần đọc đầu khớp bộ giá trị trung gian. Lần đọc tiếp theo khớp cả ba trường của request chính."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-031\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-031 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-031\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-032",
+      "item": [
+        {
+          "name": "FR04-032 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-032 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-032\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-032 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0934567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Gửi lại cùng hồ sơ hợp lệ và so sánh giá trị quan sát được. | Cả hai snapshot sau ghi khớp cùng ba giá trị. Side effects ẩn và metadata ngoài hồ sơ chưa có oracle."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-032\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-032 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-032\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-032 · DUT repeat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0934567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Gửi lại cùng hồ sơ hợp lệ và so sánh giá trị quan sát được. | Cả hai snapshot sau ghi khớp cùng ba giá trị. Side effects ẩn và metadata ngoài hồ sơ chưa có oracle."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-032\",\"phase\":\"repeat\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-032 · after repeat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after repeat identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-032\", phase: \"after repeat\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after repeat profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-033",
+      "item": [
+        {
+          "name": "FR04-033 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-033 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-033\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-033 · baseline B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-033\", phase: \"baseline B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-033 · DUT main",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hoàng Minh Hòa\",\n  \"shipping_address\": \"22 Đường Mẫu, Quận 5\",\n  \"phone\": \"0934567890\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Hai người dùng demo, một người cập nhật hồ sơ của chính mình. | A có ba giá trị mới. Hồ sơ B giữ nguyên."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "console.log('FR04_DUT '+JSON.stringify({ ...{\"caseId\":\"FR04-033\",\"phase\":\"main\"}, status: pm.response.code }));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-033 · after main",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hoàng Minh Hòa\",\"shipping_address\":\"22 Đường Mẫu, Quận 5\",\"phone\":\"0934567890\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-033\", phase: \"after main\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-033 · after main B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"verification: after main B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-033\", phase: \"after main B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"FR-04: after main B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · restore and verify",
+      "item": [
+        {
+          "name": "CLEANUP · restore A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: cleanup restore A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEANUP · verify A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"CLEANUP\", phase: \"verify A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEANUP · verify B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"CLEANUP\", phase: \"verify B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

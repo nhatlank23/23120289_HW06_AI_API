@@ -1,0 +1,4352 @@
+{
+  "info": {
+    "name": "HW06 FR-04 · Exploratory observations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Observations only. Fixture guards are operational assertions. Status, response metadata, and profile snapshots do not assign a case PASS/FAIL."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key: 'X-Student-Id', value: '23120289'});",
+          "console.log('X-Student-Id: ' + pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "SETUP · independent fixture accounts",
+      "item": [
+        {
+          "name": "SETUP · register A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: registration A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · login A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const id = data.user && data.user.id;",
+                  "const token = data.token;",
+                  "const ready = ok && Number.isInteger(id) && id >= 1 && typeof token === 'string' && token.length > 0;",
+                  "pm.test('fixture: login A', () => pm.expect(ready).to.be.true);",
+                  "if (!ready) pm.execution.setNextRequest(null);",
+                  "else { pm.collectionVariables.set('tokenA', token); pm.collectionVariables.set('idA', String(id)); }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · initialize A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: initialize A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · verify A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(null);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"SETUP\", phase: \"verify A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(null);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · register B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ B\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: registration B\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · login B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const id = data.user && data.user.id;",
+                  "const token = data.token;",
+                  "const ready = ok && Number.isInteger(id) && id >= 1 && typeof token === 'string' && token.length > 0;",
+                  "pm.test('fixture: login B', () => pm.expect(ready).to.be.true);",
+                  "if (!ready) pm.execution.setNextRequest(null);",
+                  "else { pm.collectionVariables.set('tokenB', token); pm.collectionVariables.set('idB', String(id)); }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · initialize B",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ B\",\n  \"shipping_address\": \"5 Đường Mẫu\",\n  \"phone\": \"0961234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: initialize B\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP · verify B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "const separate = pm.collectionVariables.get('idA') !== pm.collectionVariables.get('idB');",
+                  "pm.test('fixture: independent principals', () => pm.expect(separate).to.be.true);",
+                  "if (!separate) pm.execution.setNextRequest(null);",
+                  "pm.test(\"fixture: verify B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(null);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"SETUP\", phase: \"verify B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(null);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-008",
+      "item": [
+        {
+          "name": "FR04-008 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-008 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-008\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-008 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678 \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-008\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-008 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-008\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-009",
+      "item": [
+        {
+          "name": "FR04-009 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-009 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-009\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-009 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0１２３４５６７８９\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-009\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-009 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-009\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-010",
+      "item": [
+        {
+          "name": "FR04-010 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-010 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-010\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-010 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-010\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-010 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-010\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-011",
+      "item": [
+        {
+          "name": "FR04-011 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-011 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-011\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-011 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-011\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-011 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-011\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-012",
+      "item": [
+        {
+          "name": "FR04-012 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-012 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-012\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-012 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-012\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-012 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-012\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-013",
+      "item": [
+        {
+          "name": "FR04-013 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-013 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-013\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-013 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": 912345678\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-013\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-013 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-013\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-014",
+      "item": [
+        {
+          "name": "FR04-014 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-014 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-014\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-014 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": [\n    \"0912345678\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-014\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-014 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-014\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-015",
+      "item": [
+        {
+          "name": "FR04-015 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-015 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-015\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-015 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-015\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-015 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-015\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-016",
+      "item": [
+        {
+          "name": "FR04-016 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-016 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-016\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-016 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": null,\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-016\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-016 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-016\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-017",
+      "item": [
+        {
+          "name": "FR04-017 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-017 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-017\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-017 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-017\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-017 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-017\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-018",
+      "item": [
+        {
+          "name": "FR04-018 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-018 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-018\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-018 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": 42,\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-018\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-018 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-018\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-019",
+      "item": [
+        {
+          "name": "FR04-019 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-019 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-019\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-019 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-019\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-019 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-019\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-020",
+      "item": [
+        {
+          "name": "FR04-020 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-020 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-020\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-020 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": null,\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-020\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-020 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-020\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-021",
+      "item": [
+        {
+          "name": "FR04-021 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-021 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-021\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-021 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-021\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-021 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-021\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-022",
+      "item": [
+        {
+          "name": "FR04-022 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-022 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-022\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-022 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": 42,\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-022\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-022 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-022\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-023",
+      "item": [
+        {
+          "name": "FR04-023 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-023 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-023\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-023 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Trần Ánh Dương\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-023\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-023 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-023\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-024",
+      "item": [
+        {
+          "name": "FR04-024 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-024 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-024\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-024 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"15/2B Đường Mẫu, Phường 4 (lầu 2)\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-024\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-024 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-024\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-025",
+      "item": [
+        {
+          "name": "FR04-025 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-025 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-025\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-025 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-025\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-025 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-025\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-026",
+      "item": [
+        {
+          "name": "FR04-026 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-026 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-026\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-026 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-026\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-026 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-026\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-027",
+      "item": [
+        {
+          "name": "FR04-027 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-027 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-027\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-027 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\",\n  \"client_note\": \"Ghi chú biểu mẫu demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-027\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-027 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-027\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-034",
+      "item": [
+        {
+          "name": "FR04-034 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-034 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-034\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-034 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-034\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-034 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-034\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR04-035",
+      "item": [
+        {
+          "name": "FR04-035 · reset A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: reset A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-035 · baseline A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: baseline A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (!correctUser) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"FR04-035\", phase: \"baseline A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: baseline A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "if (!same) pm.execution.setNextRequest(\"CLEANUP · restore A\");",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-035 · observe PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer plain-text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyễn Minh An\",\n  \"shipping_address\": \"12 Đường Mẫu, Quận 3\",\n  \"phone\": \"0912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let payload; try { payload = pm.response.json(); } catch {}",
+                  "console.log('FR04_OBSERVE '+JSON.stringify({caseId:\"FR04-035\",status:pm.response.code,contentType:pm.response.headers.get('Content-Type'),shape:payload && typeof payload === 'object' ? {kind:Array.isArray(payload)?'array':'object',fields:Array.isArray(payload)?[]:Object.keys(payload)} : {kind:typeof payload}}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR04-035 · observe state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "let d; try { d=pm.response.json(); } catch {}",
+                  "const ok=Boolean(d && pm.response.code>=200 && pm.response.code<300 && String(d.id)===pm.collectionVariables.get('idA'));",
+                  "const state=ok?Object.fromEntries(['name','shipping_address','phone'].filter(f=>Object.prototype.hasOwnProperty.call(d,f)).map(f=>[f,d[f]])):null;",
+                  "console.log('FR04_OBSERVED_STATE '+JSON.stringify({caseId:\"FR04-035\",readable:ok,state}));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · restore and verify",
+      "item": [
+        {
+          "name": "CLEANUP · restore A",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hồ Sơ Ban Đầu\",\n  \"shipping_address\": \"8 Đường Mẫu, Quận 1\",\n  \"phone\": \"0987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "pm.test(\"fixture: cleanup restore A\", () => pm.expect(ok).to.be.true);",
+                  "if (!ok) pm.execution.setNextRequest(null);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEANUP · verify A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idA') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify A identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"CLEANUP\", phase: \"verify A\", actor: \"A\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify A profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CLEANUP · verify B",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const ok = pm.response.code >= 200 && pm.response.code < 300;",
+                  "let data = {}; try { data = pm.response.json() || {}; } catch {}",
+                  "const fields = ['name', 'shipping_address', 'phone'];",
+                  "const correctUser = ok && String(data.id) === pm.collectionVariables.get('idB') && fields.every(f => typeof data[f] === 'string');",
+                  "pm.test(\"fixture: verify B identity and readable profile\", () => pm.expect(correctUser).to.be.true);",
+                  "if (correctUser) {",
+                  "const expected = {\"name\":\"Hồ Sơ B\",\"shipping_address\":\"5 Đường Mẫu\",\"phone\":\"0961234567\"};",
+                  "const snapshot = Object.fromEntries(fields.map(f => [f, data[f]]));",
+                  "console.log('FR04_PROFILE '+JSON.stringify({ caseId: \"CLEANUP\", phase: \"verify B\", actor: \"B\", profile: snapshot }));",
+                  "const same = fields.every(f => snapshot[f] === expected[f]);",
+                  "pm.test(\"fixture: verify B profile state\", () => pm.expect(snapshot).to.deep.equal(expected));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

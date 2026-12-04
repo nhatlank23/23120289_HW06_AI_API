@@ -1,0 +1,29 @@
+{
+  "name": "HW06 FR-04 local template",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "enabled": true
+    },
+    {
+      "key": "emailA",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "emailB",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "fixturePassword",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
