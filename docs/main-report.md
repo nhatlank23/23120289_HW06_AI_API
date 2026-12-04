@@ -1,0 +1,31 @@
+# Báo cáo chính — HW06 API Testing
+
+Nguyễn Nhật Lân · 23120289
+
+## Pool A — FR-04 Personal profile management
+
+### Phạm vi và nguồn
+
+API chính `PUT /api/users/me`; `POST /api/login` và `GET /api/users/me` hỗ trợ setup/xác minh. EShop main tại `85af3ba875c88283615e22cb108f13e2fccaf0e9` chạy cục bộ `http://127.0.0.1:3000`. Oracle số điện thoại và trạng thái hồ sơ dựa trên SRS FR-04. API spec §2.2 không công bố schema phản hồi hay mã lỗi cho PUT. [Phạm vi API và traceability](wp2.1/contract.md) · [Ma trận đề bài](wp0/requirement-traceability.md)
+
+### Quy trình AI-first và Human Audit
+
+Baseline 36 ca từ phân hoạch miền, state transition, security và phân tích response. WP2.2 review độc lập, 36 ID và lịch sử correction được bảo toàn. Sinh viên đã xác nhận 13 VALID, 23 INCOMPLETE, 0 INVALID; chưa cung cấp lý do riêng từng ID. Năm thiết kế đề xuất thêm đều gắn AI_SUGGESTED. Human Extension do sinh viên tự thiết kế còn pending. [Baseline](../tests/cases/fr-04-baseline.json) · [Coverage](wp2.1/coverage.md) · [Human Audit](wp2.4/human-audit-confirmation.md) · [Human Extension worksheet](wp2.3/human-extension-worksheet.md) · [Đề xuất mở rộng](wp2.4/human-extension-proposals.md)
+
+### Thực thi và số liệu
+
+| Tổng ID | AI-generated | AI-suggested | Human-added | PASS | FAIL | EXPLORATORY | BLOCKED | NOT_RUN |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 41 | 36 | 5 | 0 | 8 | 5 | 22 | 1 | 5 |
+
+35 ca duy nhất được gửi request chính, gồm 13 ca chấm chính thức và 22 ca chỉ quan sát. Reproduction không tăng tổng case ID. Postman dùng collection/folder, biến collection/environment, bearer auth, pre-request header, scripts post-response và flow control. Newman chạy report HTML/JSON/console và server ghi nhận header MSSV trên đủ 204 request kỹ thuật của tất cả các lần chạy. [Canonical final](../tests/cases/fr-04-final.json) · [Postman chính thức](../tests/postman/fr-04/fr-04.postman_collection.json) · [Execution summary](wp2.4/execution-summary.md) · [Newman HTML chính thức](../evidence/wp2.4/formal/newman.html)
+
+### Phát hiện và kiểm tra cuối
+
+**Một bug:** EShop lưu nguyên phone ngoài miền, tái hiện qua FR04-001, 004–007 khi dùng DB mới. Bug report có expected/actual, ảnh log tái hiện và issue draft. Chưa đăng GitHub. [BUG-FR04-001](../bugs/BUG-FR04-001.md) · [Kiểm tra bằng chứng và gate](wp2.5/final-review.md)
+
+### AI Audit và phần còn mở
+
+[WP2.1](../ai-audit/wp2.1.md) · [WP2.2](../ai-audit/wp2.2.md) · [WP2.3](../ai-audit/wp2.3.md) · [WP2.4](../ai-audit/wp2.4.md) · [WP2.5](../ai-audit/wp2.5.md)
+
+FR-04 đang **REVIEW_REQUIRED**. Sinh viên cần bổ sung Human Extension, lý do Human Audit và ảnh Postman Console; xác nhận repo và quyền đăng issue. FR04-036 giữ BLOCKED khi thiếu fixture JWT hết hạn hợp lệ. WP3 chưa bắt đầu. Báo cáo này hiện ghi nhận phần FR-04.

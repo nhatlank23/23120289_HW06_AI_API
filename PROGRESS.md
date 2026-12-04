@@ -40,3 +40,7 @@ AI review độc lập 36 ca FR-04: 13 VALID, 0 INVALID, 23 INCOMPLETE. Candidat
 ## WP2.4 — EXECUTED · REVIEW_REQUIRED
 
 FR-04: 41 ID trong sổ kết quả. 8 PASS, 5 FAIL, 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN. Tái hiện 5 FAIL trên DB mới, cùng nhóm validation phone. Evidence ở evidence/wp2.4. FR-07 chưa bắt đầu.
+
+## WP2.5 — REVIEW_REQUIRED
+
+Đã lập BUG-FR04-001 cho 5 ca FAIL, issue draft, ảnh chụp log Newman thực tế và kiểm tra 204 request/header/hostname. Báo cáo chính có phần FR-04. Human Extension, lý do Human Audit, ảnh Postman Console và đăng issue phụ thuộc sinh viên. FR04-036 vẫn BLOCKED. FR-04 chưa hoàn thành toàn bộ, WP3 chưa bắt đầu. Xem docs/wp2.5/final-review.md.

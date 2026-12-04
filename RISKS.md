@@ -22,3 +22,5 @@
 | R18 | FR-04 lưu phone ngoài miền trong 5 ca | Tái hiện trên DB mới và gom về một product bug candidate; sinh viên review trước báo cáo public | WP2.4 có evidence |
 | R19 | Raw Newman chứa biến hoặc body nhạy cảm | Raw nằm trong ignored evidence/raw; chia sẻ HTML đã lọc và JSON projection | Đã kiểm tra |
 | R20 | 5 hướng extension có thể bị nhầm với 5 ca HUMAN_ADDED | Giữ AI_SUGGESTED, chưa chạy và cần sinh viên hoàn thiện | WP2.3 mở |
+| R21 | Thiếu ảnh Postman Console thật để đối chiếu bằng chứng MSSV trong đề | Đã có ảnh log Newman tái hiện và telemetry. Sinh viên chụp Postman Console theo final-review | Chờ sinh viên |
+| R22 | Repo đích và quyền đăng Issue chưa xác nhận | Giữ GitHub Issue draft và ảnh trong local, không đăng trước khi được phép | Chờ sinh viên |

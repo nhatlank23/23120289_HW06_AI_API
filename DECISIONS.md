@@ -18,3 +18,7 @@ D07 — Người dùng đồng ý chuyển sang chuẩn bị WP2.3 trong HW06-WP
 D08 — Sinh viên xác nhận 13 VALID và 23 INCOMPLETE trong HW06-WP2.4-001, cho phép chạy phần có oracle. Đã chạy chính thức 13 ca và khảo sát riêng 22 ca.
 
 D09 — Sinh viên đồng ý năm hướng. Thiết kế AI ghi AI_SUGGESTED; chờ sinh viên tự hoàn thiện, xác nhận nguồn và lý do trước khi ghi HUMAN_ADDED. Chưa chốt atomicity, response schema hay nguồn fixture hết hạn.
+
+D10 — WP2.5 gom FR04-001 và FR04-004–007 thành BUG-FR04-001. Severity Medium và priority High là đề xuất triage. Issue chỉ ở dạng draft local, chờ repo đích và quyền đăng.
+
+D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh viên duyệt FR-04 và cho phép trước WP3.
