@@ -1,0 +1,2396 @@
+[
+  {
+    "id": "FR04-001",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-L-OUT",
+    "objective": "Phân hoạch phone: 9 chữ số, ngay dưới cận dưới.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "091234567"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-002",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-L-ON",
+    "objective": "Phân hoạch phone: đúng cận dưới 10 chữ số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Hồ sơ A phản ánh name=\"Nguyễn Minh An\", shipping_address=\"12 Đường Mẫu, Quận 3\", phone=\"0912345678\".",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-003",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-U-ON",
+    "objective": "Phân hoạch phone: đúng cận trên 11 chữ số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "09123456789"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Hồ sơ A phản ánh name=\"Nguyễn Minh An\", shipping_address=\"12 Đường Mẫu, Quận 3\", phone=\"09123456789\".",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-004",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-U-OUT",
+    "objective": "Phân hoạch phone: 12 chữ số, ngay trên cận trên.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "091234567890"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-005",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-PREFIX",
+    "objective": "Phân hoạch phone: 10 chữ số nhưng không bắt đầu 0.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "1912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-006",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-ALPHA",
+    "objective": "Phân hoạch phone: 10 ký tự, chứa chữ cái.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "09123A5678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-007",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-FORMAT",
+    "objective": "Phân hoạch phone: có dấu phân cách giữa chuỗi chữ số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912-345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET hợp lệ của A cho thấy phone không chứa nguyên giá trị sai đã gửi. Ghi giá trị thực tế; chờ G2/G3 cho chuẩn hóa và các trường còn lại.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-008",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-WS",
+    "objective": "Phân hoạch phone: có khoảng trắng ở cuối, khảo sát normalization.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G2"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678 "
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G2 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-009",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-UNICODE",
+    "objective": "Phân hoạch phone: chữ số fullwidth, khảo sát bộ ký tự được chấp nhận.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G2"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0１２３４５６７８９"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G2 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-010",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-EMPTY",
+    "objective": "Phân hoạch phone: chuỗi rỗng, khảo sát khả năng xóa giá trị.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": ""
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-011",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-NULL",
+    "objective": "Phân hoạch phone: null, khảo sát clear/nullability.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": null
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-012",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-MISSING",
+    "objective": "Phân hoạch phone: thiếu thuộc tính phone, khảo sát giữ giá trị hay bắt buộc gửi.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-013",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-NUMBER",
+    "objective": "Phân hoạch phone: JSON number có thể dẫn đến ép kiểu và mất số 0.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": 912345678
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-014",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-PHONE-ARRAY",
+    "objective": "Phân hoạch phone: mảng một phần tử thay cho giá trị đơn.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": [
+            "0912345678"
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-015",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-NAME-MISSING",
+    "objective": "name: bỏ thuộc tính, phân biệt PUT toàn phần và cập nhật một phần.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-016",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-NAME-NULL",
+    "objective": "name: null, kiểm tra khả năng xóa/nullable.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": null,
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-017",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-NAME-EMPTY",
+    "objective": "name: chuỗi rỗng, kiểm tra quy tắc để trống.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-018",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-NAME-TYPE",
+    "objective": "name: JSON number, kiểm tra quy tắc kiểu và ép kiểu.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": 42,
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-019",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-ADDR-MISSING",
+    "objective": "shipping_address: bỏ thuộc tính, phân biệt PUT toàn phần và cập nhật một phần.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-020",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-ADDR-NULL",
+    "objective": "shipping_address: null, kiểm tra khả năng xóa/nullable.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": null,
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-021",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-ADDR-EMPTY",
+    "objective": "shipping_address: chuỗi rỗng, kiểm tra quy tắc để trống.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-022",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-ADDR-TYPE",
+    "objective": "shipping_address: JSON number, kiểm tra quy tắc kiểu và ép kiểu.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": 42,
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-023",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-NAME-UNICODE",
+    "objective": "Tên có dấu tiếng Việt, xác minh biểu diễn họ tên thông thường.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G2"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Trần Ánh Dương",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi nhận phản hồi và dữ liệu đọc lại; chỉ áp assertion khi gap tương ứng đã được giải quyết.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G2 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-024",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-ADDR-PUNCT",
+    "objective": "Địa chỉ có số nhà phân nhánh và dấu câu theo cách viết địa chỉ thông thường.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G2"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "15/2B Đường Mẫu, Phường 4 (lầu 2)",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi nhận phản hồi và dữ liệu đọc lại; chỉ áp assertion khi gap tương ứng đã được giải quyết.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G2 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-025",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-BODY-ABSENT",
+    "objective": "PUT không gửi body, xác định chính sách với request không có dữ liệu.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-026",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-BODY-EMPTY",
+    "objective": "PUT gửi object JSON rỗng, phân biệt với trường hợp không có body.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G1"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {}
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi status, dạng phản hồi và snapshot theo chế độ khảo sát, để trống PASS/FAIL.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G1 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-027",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "D-EXTRA-METADATA",
+    "objective": "JSON chứa trường metadata vô hại ngoài tập trường hồ sơ đã mô tả.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G4"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678",
+          "client_note": "Ghi chú biểu mẫu demo"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Ghi nhận phản hồi và dữ liệu đọc lại; chỉ áp assertion khi gap tương ứng đã được giải quyết.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G4 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-028",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "T-COMPLETE",
+    "objective": "Cập nhật đầy đủ hồ sơ khi đã có dữ liệu, đọc lại sau đăng nhập mới.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hoàng Minh Hòa",
+          "shipping_address": "22 Đường Mẫu, Quận 5",
+          "phone": "0934567890"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Ghi snapshot, gửi PUT với dữ liệu mới.",
+      "Đọc lại hồ sơ bằng GET với token A hiện tại.",
+      "Đăng nhập A một lần nữa và đọc lại hồ sơ, so sánh cả ba trường.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Hồ sơ A phản ánh name=\"Hoàng Minh Hòa\", shipping_address=\"22 Đường Mẫu, Quận 5\", phone=\"0934567890\". Cả hai lần đọc cho cùng hồ sơ cập nhật.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-029",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "T-NAME-ONLY",
+    "objective": "Chỉ đổi họ tên, gửi các trường còn lại bằng giá trị hiện tại.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hoàng Minh Hòa",
+          "shipping_address": "8 Đường Mẫu, Quận 1",
+          "phone": "0987654321"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Tên đổi thành Hoàng Minh Hòa. Số điện thoại và địa chỉ giữ đúng snapshot.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-030",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "T-ADDR-ONLY",
+    "objective": "Chỉ đổi địa chỉ giao mặc định, giữ giá trị hiện tại của hai trường khác.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hồ Sơ Ban Đầu",
+          "shipping_address": "22 Đường Mẫu, Quận 5",
+          "phone": "0987654321"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Địa chỉ đổi thành 22 Đường Mẫu, Quận 5. Tên và số điện thoại giữ đúng snapshot.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-031",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "T-SEQUENTIAL",
+    "objective": "Hai lần cập nhật hợp lệ nối tiếp, kiểm tra mỗi trạng thái sau khi ghi.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hoàng Minh Hòa",
+          "shipping_address": "22 Đường Mẫu, Quận 5",
+          "phone": "0934567890"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Gửi PUT lần 1 với cùng header, body {\"name\":\"Hồ Sơ Lần Một\",\"shipping_address\":\"16 Đường Mẫu, Quận 2\",\"phone\":\"0951234567\"}.",
+      "Đọc lại hồ sơ để kiểm tra snapshot trung gian theo body lần 1.",
+      "Gửi PUT lần 2 với request chính. Đọc lại và so sánh với body lần 2.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Lần đọc đầu khớp bộ giá trị trung gian. Lần đọc tiếp theo khớp cả ba trường của request chính.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-032",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "T-REPEAT",
+    "objective": "Gửi lại cùng hồ sơ hợp lệ và so sánh giá trị quan sát được.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hoàng Minh Hòa",
+          "shipping_address": "22 Đường Mẫu, Quận 5",
+          "phone": "0934567890"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Gửi PUT với request chính. Đọc lại hồ sơ.",
+      "Gửi lại PUT y hệt, giữ cùng điều kiện xác thực.",
+      "Đọc và so sánh cả ba giá trị sau hai lần rồi",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Cả hai snapshot sau ghi khớp cùng ba giá trị. Side effects ẩn và metadata ngoài hồ sơ chưa có oracle.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-033",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION",
+      "SECURITY"
+    ],
+    "conditionId": "T-OWN-ONLY",
+    "objective": "Hai người dùng demo, một người cập nhật hồ sơ của chính mình.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}.",
+      "B có tài khoản và token hợp lệ riêng. Snapshot B có name Hồ Sơ B, địa chỉ 5 Đường Mẫu và phone 0961234567."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Hoàng Minh Hòa",
+          "shipping_address": "22 Đường Mẫu, Quận 5",
+          "phone": "0934567890"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Đọc baseline của A và B qua token riêng.",
+      "Gửi PUT bằng token A với request chính.",
+      "Đọc hai hồ sơ bằng token riêng. So sánh A với request và B với snapshot của B.",
+      "Đối chiếu expected.state; mã HTTP và dạng body được ghi nhận theo quan sát.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "A có ba giá trị mới. Hồ sơ B giữ nguyên.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-034",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "S-NO-CREDENTIAL",
+    "objective": "Request không có Authorization, kiểm tra yêu cầu bắt buộc có JWT.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §9, SEC-02"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Kiểm tra từ chối theo tín hiệu được duyệt và đối chiếu snapshot; nếu chưa có tín hiệu, không kết luận PASS.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": "Yêu cầu phải bị từ chối vì thiếu JWT hợp lệ. Mã/lớp HTTP và tín hiệu phản hồi để nhận diện từ chối chờ phê duyệt.",
+      "state": "Không có thay đổi hồ sơ A.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-035",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "S-NON-JWT",
+    "objective": "Bearer chứa văn bản không phải JWT, kiểm tra từ chối thông tin xác thực không hợp lệ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §9, SEC-02"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer plain-text"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Kiểm tra từ chối theo tín hiệu được duyệt và đối chiếu snapshot; nếu chưa có tín hiệu, không kết luận PASS.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": "Yêu cầu phải bị từ chối vì thiếu JWT hợp lệ. Mã/lớp HTTP và tín hiệu phản hồi để nhận diện từ chối chờ phê duyệt.",
+      "state": "Không có thay đổi hồ sơ A.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-036",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "S-EXPIRED",
+    "objective": "JWT demo đã hết hạn, suy ra JWT không còn hợp lệ; khả năng có fixture cần xác nhận.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §2 và §2.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §2, FR-04"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §9, SEC-02"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "docs/wp2.1/ambiguities.md G5"
+      }
+    ],
+    "preconditions": [
+      "Instance EShop cô lập, fixture A người dùng demo. {{tokenA}} lấy bằng đăng nhập thông thường và lưu local.",
+      "Chuẩn bị và xác minh snapshot A bằng GET /api/users/me: {\"name\":\"Hồ Sơ Ban Đầu\",\"shipping_address\":\"8 Đường Mẫu, Quận 1\",\"phone\":\"0987654321\"}.",
+      "Chỉ dùng JWT đã hết hạn được cấp qua cơ chế fixture được cho phép. Nếu SUT không cấp fixture hết hạn, ca chờ dữ liệu.",
+      "Điều kiện bắt buộc: xác nhận nguồn cấp JWT demo hợp lệ có expiry đã qua. Nếu chưa có, đánh dấu ca chưa thể chạy."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{expiredTokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Nguyễn Minh An",
+          "shipping_address": "12 Đường Mẫu, Quận 3",
+          "phone": "0912345678"
+        }
+      }
+    },
+    "steps": [
+      "Trước ca, kiểm tra baseline và chuẩn bị fixture theo docs/wp2.2/audit-report.md#setup-va-cleanup.",
+      "Dùng header và dữ liệu trong request để gửi PUT một lần.",
+      "Ghi status, Content-Type và hình dạng phản hồi đã lược trường nhạy cảm.",
+      "Đọc lại hồ sơ bằng GET /api/users/me của A. Chỉ so sánh các trường hồ sơ được phép.",
+      "Chỉ thử khi fixture hợp lệ đã được xác nhận; ghi nhận phản hồi và đối chiếu snapshot.",
+      "Nếu read-back lỗi hoặc sai danh tính, dừng ca và ghi lỗi setup/verification. Teardown instance riêng cả khi assertion lỗi."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": "Yêu cầu phải bị từ chối vì thiếu JWT hợp lệ. Mã/lớp HTTP và tín hiệu phản hồi để nhận diện từ chối chờ phê duyệt.",
+      "state": "Không có thay đổi hồ sơ A khi thông tin xác thực đã hết hạn.",
+      "unknownReason": "API spec §2.2 không công bố status, Content-Type hay cấu trúc phản hồi PUT. Xem G5 cho phần oracle còn thiếu."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]
