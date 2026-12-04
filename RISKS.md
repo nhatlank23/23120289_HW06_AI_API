@@ -34,3 +34,4 @@
 | WP4.3 | Không dùng kết quả khảo sát để chấm ca thiếu oracle. |
 | WP4.4 | Không suy diễn HTTP/schema và rollback được đo qua catalog, không từ output report. |
 | WP4.5 | Ảnh Postman Desktop, xác nhận oracle và Human Extension còn chờ. |
+| WP4.Cross | Human Audit, Human Extension, ảnh Postman Desktop và quyền đăng issue là phần còn chờ sinh viên. |

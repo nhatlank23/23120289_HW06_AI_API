@@ -1,0 +1,14 @@
+# Student Action Items — HW06 API Testing
+
+| ID | API | Công việc cụ thể | Artifact cần mở | Cách thực hiện | Ưu tiên | Ước lượng | Điều kiện hoàn thành |
+|---|---|---|---|---|---|---:|---|
+| SA-01 | FR-04 | Bổ sung reasoning cho 36 nhãn đã xác nhận | [Human Audit](docs/wp2.4/human-audit-confirmation.md) | Viết lý do thật theo ID, ghi chấp nhận hay sửa oracle, giữ phần AI riêng | Cao | 35–60 phút | Có reason và correction cho từng ca cần sửa |
+| SA-02 | FR-07 | Human Audit 36 ca | [Worksheet](docs/wp3/human-audit.md) | Đọc expected/state, chọn VALID/INVALID/INCOMPLETE, nêu lý do và chỉnh sửa; xem execution trước Human Review | Cao | 45–70 phút | Đủ 36 quyết định và lý do có thể truy vết |
+| SA-03 | FR-16 | Human Audit 36 ca | [Worksheet](docs/wp4/human-audit.md) | Rà riêng backend, file-only và security static; kiểm tra oracle rollback/price | Cao | 45–70 phút | Đủ 36 quyết định và lý do |
+| SA-04 | FR-04, FR-07, FR-16 | Tự thiết kế ít nhất 5 ca mỗi API | [FR-04 worksheet](docs/wp2.3/human-extension-worksheet.md), [FR-07](docs/wp3/human-extension.md), [FR-16](docs/wp4/human-extension.md) | Tự điền request, precondition, oracle, khác baseline và lý do AI bỏ sót. Kiểm tra mỗi case theo nguồn | Cao | 90–150 phút | Có tối thiểu 15 ca thật, ghi đúng HUMAN_ADDED, mỗi API ít nhất 5 |
+| SA-05 | Cả ba | Chụp ảnh Postman Desktop Console header MSSV | [Hướng dẫn](docs/wp2.5/final-review.md) · tests/postman | Dùng collection tương ứng, runtime cô lập, bật Console trước request, chụp hook MSSV và URL của request thật, rà dữ liệu nhạy cảm | Cao | 30–60 phút | Có ảnh console thật cho từng API, phân biệt với ảnh Newman có sẵn |
+| SA-06 | Cả ba | Xác nhận repository đích và quyền mở issue | [Bug FR-04](bugs/BUG-FR04-001.md), [Cart](bugs/BUG-FR07-001.md), [Price](bugs/BUG-FR16-001.md), [Rollback](bugs/BUG-FR16-002.md) | Kiểm tra tác động, duyệt draft và evidence, chỉ cho phép đăng sau khi rà repo và dữ liệu | Cao | 20–40 phút | 4 issue riêng theo 4 nhóm lỗi, link và ảnh thật trên repo phù hợp |
+| SA-07 | Cả ba | Chốt các oracle chưa có nguồn | [FR-04](docs/wp2.3/oracle-resolution.md), [FR-07](docs/wp3/api-analysis.md), [FR-16](docs/wp4/api-analysis.md) | Nếu có hợp đồng bổ sung, lưu nguồn chính thức; nếu thiếu, giữ exploratory/static. Quyết định giữ BLOCKED cho FR04-036, FR07-007 và FR16-036 khi điều kiện tương ứng chưa giải quyết | Trung bình | 20–45 phút | Không có assertion từ code hoặc đoán; trạng thái giữ nhất quán |
+| SA-08 | Cả ba | Hoàn tất phụ lục AI và review gói kỹ thuật | [Main report](docs/main-report.md) · [Consolidated Review](docs/consolidated-review.md) | Lưu transcript/giờ gửi nếu truy xuất được, viết AI critique cá nhân sau khi review, xác nhận trước WP tiếp theo | Trung bình | 30–50 phút | Traceability, audit và phê duyệt được ghi lại |
+
+Thời lượng là ước lượng cho sinh viên, có thể thay đổi theo chất lượng nguồn hợp đồng và môi trường chạy.

@@ -28,4 +28,16 @@ Baseline 36 ca từ phân hoạch miền, state transition, security và phân t
 
 [WP2.1](../ai-audit/wp2.1.md) · [WP2.2](../ai-audit/wp2.2.md) · [WP2.3](../ai-audit/wp2.3.md) · [WP2.4](../ai-audit/wp2.4.md) · [WP2.5](../ai-audit/wp2.5.md)
 
-FR-04 đang **REVIEW_REQUIRED**. Sinh viên cần bổ sung Human Extension, lý do Human Audit và ảnh Postman Console; xác nhận repo và quyền đăng issue. FR04-036 giữ BLOCKED khi thiếu fixture JWT hết hạn hợp lệ. WP3 chưa bắt đầu. Báo cáo này hiện ghi nhận phần FR-04.
+FR-04 đang **REVIEW_REQUIRED**. Sinh viên cần bổ sung Human Extension, lý do Human Audit và ảnh Postman Console; xác nhận repo và quyền đăng issue. FR04-036 giữ BLOCKED khi thiếu fixture JWT hết hạn hợp lệ. Phê duyệt chuyển sang WP3/WP4 đã được cung cấp cho phần kỹ thuật, còn các việc sinh viên ở FR-04 vẫn mở.
+
+## Pool B — FR-07 Shopping Cart
+
+POST /api/cart, GET /api/cart hỗ trợ read-back. 36 ca AI, 7 VALID và 29 INCOMPLETE do AI đề xuất. 4 PASS, 3 FAIL, 28 EXPLORATORY, 1 BLOCKED. Bug gộp dòng đã tái hiện. [Phân tích](wp3/api-analysis.md) · [Final review](wp3/final-review.md) · [Human Extension](wp3/human-extension.md) · [AI Audit](../ai-audit/wp3.md)
+
+## Pool C — FR-16 Product Import from CSV
+
+POST /api/admin/import-products nhận JSON, file parser UI có phạm vi riêng. 36 ca AI, 10 VALID và 26 INCOMPLETE do AI đề xuất. 6 PASS, 4 FAIL, 21 EXPLORATORY, 1 BLOCKED, 4 NOT_RUN. Hai lỗi giá không dương và partial import đã tái hiện. [Phân tích](wp4/api-analysis.md) · [Final review](wp4/final-review.md) · [Human Extension](wp4/human-extension.md) · [AI Audit](../ai-audit/wp4.md)
+
+## Tổng hợp ba API
+
+[Xem bảng tổng hợp](consolidated-review.md) và [việc sinh viên cần thực hiện](../STUDENT_ACTION_ITEMS.md).

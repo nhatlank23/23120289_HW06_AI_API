@@ -42,3 +42,5 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP4.4 Run chỉ dùng Admin seed thông thường và request auth vắng để quan sát.
 
 - WP4.5 Hai draft local; review quyền chỉ tĩnh. Mở consolidated review.
+
+- WP4.Cross Dừng sau review chéo. Không bắt đầu WP5–WP7.
