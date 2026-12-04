@@ -1,0 +1,2438 @@
+[
+  {
+    "id": "FR16-001",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-ONE",
+    "objective": "Import a single valid row from a CSV harness projection.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: valid-single.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-001-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 1 rows. Expected imported synthetic products are present with specified prices and categories.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-002",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR16-TWO",
+    "objective": "Import two valid rows in one batch.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-002-A",
+              "price": 2000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "FR16-002-B",
+              "price": 4000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 2 rows. Expected imported synthetic products are present with specified prices and categories.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-003",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-ONE-DONG",
+    "objective": "Import a positive integer price of one; do not assume a documented minimum currency unit.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-003-01",
+              "price": 1,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 1 rows. Expected imported synthetic products are present with specified prices and categories.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-004",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-COMMA-QUOTED",
+    "objective": "Import a harness-decoded description containing a comma; file parser itself remains separate.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: quoted-comma.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-004-01",
+              "price": 3500,
+              "description": "Notebook, blue",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 1 rows. Expected imported synthetic products are present with specified prices and categories.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-005",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-UNICODE",
+    "objective": "Verify a normal Vietnamese name survives JSON batch persistence.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: unicode.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-005-Sổ tay Tiếng Việt",
+              "price": 3700,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 1 rows. Expected imported synthetic products are present with specified prices and categories.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-006",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-EMPTY-NAME",
+    "objective": "Single row with empty name must not enter catalog.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: empty-name.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "",
+              "price": 1500,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 0 rows. Persistent catalog snapshot must remain unchanged.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-007",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-ZERO",
+    "objective": "Numeric price zero is outside the strictly positive domain.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-007-01",
+              "price": 0,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 0 rows. Persistent catalog snapshot must remain unchanged.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-008",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-NEGATIVE",
+    "objective": "A numeric negative price is outside the strictly positive domain.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-008-01",
+              "price": -1,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 0 rows. Persistent catalog snapshot must remain unchanged.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-009",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR16-ATOMIC-GOOD-BAD",
+    "objective": "Valid row precedes empty-name row; all-or-nothing protects prior successful row.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: mixed-invalid-name.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-009-01",
+              "price": 3300,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "",
+              "price": 1200,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 0 rows. Persistent catalog snapshot must remain unchanged.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-010",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR16-ATOMIC-BAD-GOOD",
+    "objective": "Empty-name row precedes valid row, testing another processing order.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "",
+              "price": 1800,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "FR16-010-01",
+              "price": 3700,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET /api/products changes by exactly 0 rows. Persistent catalog snapshot must remain unchanged.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-011",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-POSITIVE-FRACTION",
+    "objective": "A positive fractional price explores the unspecified precision/scale.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-PRECISION"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-011-01",
+              "price": 0.01,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-PRECISION"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-012",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-MISSING-NAME",
+    "objective": "Absent name field versus empty string.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-REQUIRED"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "price": 1500,
+              "description": "Synthetic",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-REQUIRED"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-013",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-NULL-NAME",
+    "objective": "Explicit null name versus missing field.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-TYPE"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": null,
+              "price": 1500,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-TYPE"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-014",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-SPACE-NAME",
+    "objective": "Whitespace-only name, trimming policy not specified.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-TYPE"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "   ",
+              "price": 1500,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-TYPE"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-015",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-NUMERIC-NAME",
+    "objective": "JSON number provided in name, coercion not specified.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-TYPE"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": 16,
+              "price": 1500,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-TYPE"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-016",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-MISSING-PRICE",
+    "objective": "Missing price field",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-016-01",
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-017",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-NULL-PRICE",
+    "objective": "Explicit null price",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-017-01",
+              "price": null,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-018",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-STRING-PRICE",
+    "objective": "Numeric string price; conversion not specified",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-018-01",
+              "price": "1700",
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-019",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-TEXT-PRICE",
+    "objective": "Text price; do not assume type coercion",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-019-01",
+              "price": "sample",
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-020",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-BOOLEAN-PRICE",
+    "objective": "Boolean price",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-020-01",
+              "price": true,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-021",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-CATEGORY-NONE",
+    "objective": "Missing category; default not specified",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-021-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-022",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-CATEGORY-UNKNOWN",
+    "objective": "Category reference absent in seed; FR-15 relation to import awaits clarification",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-022-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 99999
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-023",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-CATEGORY-STRING",
+    "objective": "String category ID; coercion unspecified",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-023-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": "1"
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-024",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-DESC-NONE",
+    "objective": "Description required/default remains unspecified",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-024-01",
+              "price": 1000,
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-025",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-DESC-NULL",
+    "objective": "Description nullability",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-025-01",
+              "price": 1000,
+              "description": null,
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-026",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-IMAGE-NONE",
+    "objective": "Image field absent; default remains unspecified",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-026-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-027",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-EXTRA-ROW",
+    "objective": "Extra row field and reporting behavior",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-027-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1,
+              "note": "sample metadata"
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-028",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-EMPTY-ARRAY",
+    "objective": "Empty products array; no normative response code.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: header-only.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": []
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-029",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-MISSING-ARRAY",
+    "objective": "Body object without products array.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {}
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-030",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-REPEATED-ROW",
+    "objective": "Two equal synthetic rows in one batch; duplicate policy unspecified.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-DEDUP"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: duplicate-rows.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-030-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "FR16-030-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-DEDUP"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-031",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-WRONG-HEADER",
+    "objective": "CSV header renamed; file-level handling cannot be measured through JSON route.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CSV-LAYER"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: wrong-header.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Review the source scope and referenced fixture in the checkout.",
+      "Do not submit this file-only or static condition to the JSON backend."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CSV-LAYER"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-032",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-SHORT-ROW",
+    "objective": "CSV row with missing positions; UI parser scope.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CSV-LAYER"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: missing-column.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Review the source scope and referenced fixture in the checkout.",
+      "Do not submit this file-only or static condition to the JSON backend."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CSV-LAYER"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-033",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-EXTRA-COLUMN",
+    "objective": "CSV row and header have extra field; UI parser scope.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CSV-LAYER"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: extra-column.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Review the source scope and referenced fixture in the checkout.",
+      "Do not submit this file-only or static condition to the JSON backend."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CSV-LAYER"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-034",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR16-MALFORMED-QUOTE",
+    "objective": "Unterminated quoted field in CSV; UI parser scope.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CSV-LAYER"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot.",
+      "Fixture: malformed-quote.csv"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Review the source scope and referenced fixture in the checkout.",
+      "Do not submit this file-only or static condition to the JSON backend."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CSV-LAYER"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-035",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "FR16-MISSING-AUTH",
+    "objective": "No credential; observe unchanged catalog and HTTP response without claiming exact denial status.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-AUTH"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "FR16-035-01",
+              "price": 1000,
+              "description": "Synthetic HW06 fixture",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-AUTH"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR16-036",
+    "frId": "FR-16",
+    "endpoint": "/api/admin/import-products",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "FR16-ROLE-CONTROL",
+    "objective": "Review the admin role gate statically, without making a non-admin write request.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §§6,6.3 and §3.1"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §6 FR-16 and FR-12; §9 SEC-02/03/05"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-IMPORT-ROLE-STATIC"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated SQLite; ordinary admin fixture and catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "none"
+      }
+    },
+    "steps": [
+      "Review the source scope and referenced fixture in the checkout.",
+      "Do not submit this file-only or static condition to the JSON backend."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-IMPORT-ROLE-STATIC"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]

@@ -32,3 +32,5 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP3.4 Tách operational assertions và oracle FR-07; giữ exploratory riêng.
 
 - WP3.5 Issue local draft; chờ quyền đăng và review sinh viên.
+
+- WP4.1 Chỉ chọn POST /api/admin/import-products cho backend.

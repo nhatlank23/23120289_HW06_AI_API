@@ -59,3 +59,6 @@ CONDITIONAL GO trước Human Review: 4 PASS, 3 FAIL, 28 EXPLORATORY, 1 BLOCKED.
 
 ### WP3.5
 TECHNICAL_COMPLETED — WAITING_FOR_STUDENT. Một bug được tái hiện; chuyển WP4 theo ủy quyền.
+
+### WP4.1
+CONDITIONAL GO. 36 ca baseline, 11 CSV fixture; 7 phép chiếu sang JSON kiểm tra độc lập.

@@ -1,0 +1,46 @@
+{
+  "FR16-001": {
+    "file": "valid-single.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-004": {
+    "file": "quoted-comma.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-005": {
+    "file": "unicode.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-006": {
+    "file": "empty-name.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-009": {
+    "file": "mixed-invalid-name.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-028": {
+    "file": "header-only.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-030": {
+    "file": "duplicate-rows.csv",
+    "layer": "REFERENCE_CSV_TO_JSON"
+  },
+  "FR16-031": {
+    "file": "wrong-header.csv",
+    "layer": "UI_FILE_ONLY"
+  },
+  "FR16-032": {
+    "file": "missing-column.csv",
+    "layer": "UI_FILE_ONLY"
+  },
+  "FR16-033": {
+    "file": "extra-column.csv",
+    "layer": "UI_FILE_ONLY"
+  },
+  "FR16-034": {
+    "file": "malformed-quote.csv",
+    "layer": "UI_FILE_ONLY"
+  }
+}

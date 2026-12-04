@@ -29,3 +29,4 @@
 | WP3.3 | Ca thiếu oracle chỉ khảo sát; fixture dao động được tách riêng. |
 | WP3.4 | FR07-007 thiếu trạng thái gộp trước đó; không tạo verdict. |
 | WP3.5 | Thiếu ảnh Postman Desktop và Human Extension do sinh viên thiết kế. |
+| WP4.1 | CSV parser, đuôi file và multipart thuộc lớp khác. |
