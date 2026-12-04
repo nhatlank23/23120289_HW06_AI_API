@@ -26,3 +26,5 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP3.1 Giữ POST /api/cart theo API spec §4.2.
 
 - WP3.2 Human Decision và Reasoning giữ PENDING.
+
+- WP3.3 Thực thi kỹ thuật trước Human Review theo yêu cầu người dùng.

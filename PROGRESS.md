@@ -50,3 +50,6 @@ CONDITIONAL GO. 36 ca baseline đã validate và xuất Excel.
 
 ### WP3.2
 CONDITIONAL GO. Review AI: 7 VALID, 29 INCOMPLETE.
+
+### WP3.3
+CONDITIONAL GO. Có 5 hướng Human Extension, chưa có HUMAN_ADDED.
