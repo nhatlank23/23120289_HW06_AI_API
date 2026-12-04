@@ -22,3 +22,5 @@ D09 — Sinh viên đồng ý năm hướng. Thiết kế AI ghi AI_SUGGESTED; c
 D10 — WP2.5 gom FR04-001 và FR04-004–007 thành BUG-FR04-001. Severity Medium và priority High là đề xuất triage. Issue chỉ ở dạng draft local, chờ repo đích và quyền đăng.
 
 D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh viên duyệt FR-04 và cho phép trước WP3.
+
+- WP3.1 Giữ POST /api/cart theo API spec §4.2.
