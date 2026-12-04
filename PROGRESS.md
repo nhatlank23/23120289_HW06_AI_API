@@ -71,3 +71,6 @@ CONDITIONAL GO. Chuẩn bị worksheet và năm hướng mở rộng; Human Audi
 
 ### WP4.4
 CONDITIONAL GO trước Human Review: 6 PASS, 4 FAIL, 21 EXPLORATORY, 1 BLOCKED, 4 NOT_RUN.
+
+### WP4.5
+TECHNICAL_COMPLETED — WAITING_FOR_STUDENT. Hai lỗi tái hiện trên DB mới.
