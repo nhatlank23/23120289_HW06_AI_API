@@ -1,0 +1,635 @@
+{
+  "format": "Sanitized projection of actual Newman JSON; headers, auth, raw bodies and environment omitted",
+  "newmanVersion": "6.2.3",
+  "reporter": "1.23.1",
+  "startedAt": "2026-12-04T17:12:08.151Z",
+  "finishedAt": "2026-12-04T17:12:24.325Z",
+  "newmanExitCode": 1,
+  "allHeadersVerified": true,
+  "numRequests": 31,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 62,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 41,
+      "pending": 0,
+      "failed": 5
+    },
+    "testScripts": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "FR04-001 · after main",
+      "error": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim",
+      "message": "expected '091234567' to not equal '091234567'"
+    },
+    {
+      "item": "FR04-004 · after main",
+      "error": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim",
+      "message": "expected '091234567890' to not equal '091234567890'"
+    },
+    {
+      "item": "FR04-005 · after main",
+      "error": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim",
+      "message": "expected '1912345678' to not equal '1912345678'"
+    },
+    {
+      "item": "FR04-006 · after main",
+      "error": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim",
+      "message": "expected '09123A5678' to not equal '09123A5678'"
+    },
+    {
+      "item": "FR04-007 · after main",
+      "error": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim",
+      "message": "expected '0912-345678' to not equal '0912-345678'"
+    }
+  ],
+  "executions": [
+    {
+      "item": "SETUP · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · initialize A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "SETUP · register B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · login B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · initialize B",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: independent principals",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ B",
+        "shipping_address": "5 Đường Mẫu",
+        "phone": "0961234567"
+      }
+    },
+    {
+      "item": "FR04-001 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-001 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-001 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR04-001 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "status": "FAIL",
+          "error": "expected '091234567' to not equal '091234567'"
+        }
+      ],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "091234567"
+      }
+    },
+    {
+      "item": "FR04-004 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-004 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-004 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR04-004 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "status": "FAIL",
+          "error": "expected '091234567890' to not equal '091234567890'"
+        }
+      ],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "091234567890"
+      }
+    },
+    {
+      "item": "FR04-005 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-005 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-005 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR04-005 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "status": "FAIL",
+          "error": "expected '1912345678' to not equal '1912345678'"
+        }
+      ],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "1912345678"
+      }
+    },
+    {
+      "item": "FR04-006 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-006 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-006 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR04-006 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "status": "FAIL",
+          "error": "expected '09123A5678' to not equal '09123A5678'"
+        }
+      ],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "09123A5678"
+      }
+    },
+    {
+      "item": "FR04-007 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-007 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-007 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "FR04-007 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "status": "FAIL",
+          "error": "expected '0912-345678' to not equal '0912-345678'"
+        }
+      ],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912-345678"
+      }
+    },
+    {
+      "item": "CLEANUP · restore A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: cleanup restore A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "CLEANUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "CLEANUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ B",
+        "shipping_address": "5 Đường Mẫu",
+        "phone": "0961234567"
+      }
+    }
+  ]
+}

@@ -32,3 +32,11 @@ AI review độc lập 36 ca FR-04: 13 VALID, 0 INVALID, 23 INCOMPLETE. Candidat
 ## WP2.3 — WAITING_FOR_STUDENT · CONDITIONAL GO (chuẩn bị)
 
 Đã chuẩn bị oracle resolution cho 23 ca, 36 hàng quyết định để trống, worksheet Human Extension và kế hoạch WP2.4. FR04-036 bị chặn do fixture. Kết thúc giai đoạn chuẩn bị, chưa hoàn thành WP2.3. Chờ sinh viên điền Human Audit và cung cấp ít nhất 5 ca tự thiết kế. WP2.4 chưa bắt đầu.
+
+## WP2.3 — Human Audit labels confirmed · Human Extension pending
+
+Đã ghi nhận 36 nhãn từ sinh viên, reasoning AI giữ riêng. 5 hướng được đồng ý, có 5 AI_SUGGESTED, 0 HUMAN_ADDED được xác nhận. WP2.3 chưa hoàn thành.
+
+## WP2.4 — EXECUTED · REVIEW_REQUIRED
+
+FR-04: 41 ID trong sổ kết quả. 8 PASS, 5 FAIL, 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN. Tái hiện 5 FAIL trên DB mới, cùng nhóm validation phone. Evidence ở evidence/wp2.4. FR-07 chưa bắt đầu.

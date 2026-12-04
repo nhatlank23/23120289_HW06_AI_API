@@ -19,3 +19,6 @@
 | R15 | Setup/cleanup thất bại có thể nhiễm trạng thái giữa ca | Instance riêng, baseline trước ca và teardown kể cả khi lỗi; chưa chạy trong WP2.2 | Mở |
 | R16 | Có thể nhầm việc chuyển bước với duyệt toàn bộ ca | Giữ trống quyết định theo từng ID; chờ 5 ca do sinh viên tự thiết kế | WP2.3 chờ sinh viên |
 | R17 | Mục tiêu schema chưa có nguồn hợp đồng PUT và fixture hết hạn chưa có provenance | Giữ schema quan sát riêng và FR04-036 ngoài danh sách thực thi | Chờ nguồn |
+| R18 | FR-04 lưu phone ngoài miền trong 5 ca | Tái hiện trên DB mới và gom về một product bug candidate; sinh viên review trước báo cáo public | WP2.4 có evidence |
+| R19 | Raw Newman chứa biến hoặc body nhạy cảm | Raw nằm trong ignored evidence/raw; chia sẻ HTML đã lọc và JSON projection | Đã kiểm tra |
+| R20 | 5 hướng extension có thể bị nhầm với 5 ca HUMAN_ADDED | Giữ AI_SUGGESTED, chưa chạy và cần sinh viên hoàn thiện | WP2.3 mở |

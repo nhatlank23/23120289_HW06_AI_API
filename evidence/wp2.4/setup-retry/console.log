@@ -1,0 +1,57 @@
+newman
+
+HW06 FR-04 · Human-validated state checks
+
+□ SETUP · independent fixture accounts
+└ SETUP · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 328ms]
+  √  fixture: registration A
+
+└ SETUP · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 722B, 50ms]
+  1⠄ SyntaxError in test-script
+
+└ SETUP · initialize A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [403 Forbidden, 295B, 29ms]
+  2. fixture: initialize A
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  3 │                  1 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  3 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  2 │                  1 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 842ms                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 523B (approx)                                │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 135ms [min: 29ms, max: 328ms, s.d.: 136ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                               [39m
+[90m    [39m[90m                [39m[90m                                                                      [39m
+ 1.  SyntaxError                                                                          
+                     Identifier 'data' has already been declared                          
+                     at test-script                                                       
+                     inside "SETUP · independent fixture accounts / SETUP · login A"      
+[90m    [39m[90m                [39m[90m                                                                      [39m
+ 2.  AssertionError  fixture: initialize A                                                
+                     expected false to be true                                            
+                     at assertion:0 in test-script                                        
+                     inside "SETUP · independent fixture accounts / SETUP · initialize A" 

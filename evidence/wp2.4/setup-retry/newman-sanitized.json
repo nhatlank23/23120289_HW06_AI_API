@@ -1,0 +1,111 @@
+{
+  "format": "Sanitized projection of actual Newman JSON; headers, auth, raw bodies and environment omitted",
+  "newmanVersion": "6.2.3",
+  "reporter": "1.23.1",
+  "startedAt": "2026-12-04T17:10:36.930Z",
+  "finishedAt": "2026-12-04T17:10:44.899Z",
+  "newmanExitCode": 1,
+  "allHeadersVerified": true,
+  "numRequests": 3,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 6,
+      "pending": 0,
+      "failed": 1
+    },
+    "prerequests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 2,
+      "pending": 0,
+      "failed": 1
+    },
+    "testScripts": {
+      "total": 3,
+      "pending": 0,
+      "failed": 1
+    },
+    "prerequestScripts": {
+      "total": 3,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "SETUP · login A",
+      "error": "SyntaxError",
+      "assertion": null,
+      "message": "Identifier 'data' has already been declared"
+    },
+    {
+      "item": "SETUP · initialize A",
+      "error": "AssertionError",
+      "assertion": "fixture: initialize A",
+      "message": "expected false to be true"
+    }
+  ],
+  "executions": [
+    {
+      "item": "SETUP · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "item": "SETUP · initialize A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize A",
+          "status": "FAIL",
+          "error": "expected false to be true"
+        }
+      ]
+    }
+  ]
+}

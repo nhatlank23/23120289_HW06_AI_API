@@ -1,0 +1,1640 @@
+{
+  "format": "Sanitized projection of actual Newman JSON; headers, auth, raw bodies and environment omitted",
+  "newmanVersion": "6.2.3",
+  "reporter": "1.23.1",
+  "startedAt": "2026-12-04T17:12:26.308Z",
+  "finishedAt": "2026-12-04T17:12:46.495Z",
+  "newmanExitCode": 0,
+  "allHeadersVerified": true,
+  "numRequests": 99,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 198,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 82,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 99,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "item": "SETUP · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · initialize A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "SETUP · register B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · login B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · initialize B",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize B",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "SETUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: independent principals",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ B",
+        "shipping_address": "5 Đường Mẫu",
+        "phone": "0961234567"
+      }
+    },
+    {
+      "item": "FR04-008 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-008 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-008 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-008 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678 "
+      }
+    },
+    {
+      "item": "FR04-009 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-009 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-009 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-009 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0１２３４５６７８９"
+      }
+    },
+    {
+      "item": "FR04-010 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-010 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-010 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-010 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": ""
+      }
+    },
+    {
+      "item": "FR04-011 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-011 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-011 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-011 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": null
+      }
+    },
+    {
+      "item": "FR04-012 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-012 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-012 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-012 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": null
+      }
+    },
+    {
+      "item": "FR04-013 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-013 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-013 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-013 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "912345678"
+      }
+    },
+    {
+      "item": "FR04-014 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-014 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-014 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-014 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "[object Object]"
+      }
+    },
+    {
+      "item": "FR04-015 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-015 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-015 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-015 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": null,
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-016 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-016 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-016 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-016 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": null,
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-017 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-017 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-017 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-017 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-018 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-018 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-018 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-018 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "42",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-019 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-019 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-019 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-019 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": null,
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-020 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-020 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-020 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-020 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": null,
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-021 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-021 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-021 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-021 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-022 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-022 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-022 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-022 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "42",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-023 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-023 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-023 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-023 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Trần Ánh Dương",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-024 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-024 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-024 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-024 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "15/2B Đường Mẫu, Phường 4 (lầu 2)",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-025 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-025 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-025 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-025 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": null,
+        "shipping_address": null,
+        "phone": null
+      }
+    },
+    {
+      "item": "FR04-026 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-026 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-026 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-026 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": null,
+        "shipping_address": null,
+        "phone": null
+      }
+    },
+    {
+      "item": "FR04-027 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-027 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-027 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "message"
+      ]
+    },
+    {
+      "item": "FR04-027 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Nguyễn Minh An",
+        "shipping_address": "12 Đường Mẫu, Quận 3",
+        "phone": "0912345678"
+      }
+    },
+    {
+      "item": "FR04-034 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-034 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-034 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "error"
+      ]
+    },
+    {
+      "item": "FR04-034 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-035 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "FR04-035 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "FR04-035 · observe PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "responseFieldNames": [
+        "error"
+      ]
+    },
+    {
+      "item": "FR04-035 · observe state",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "CLEANUP · restore A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: cleanup restore A",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "item": "CLEANUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ Ban Đầu",
+        "shipping_address": "8 Đường Mẫu, Quận 1",
+        "phone": "0987654321"
+      }
+    },
+    {
+      "item": "CLEANUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "status": "PASS"
+        }
+      ],
+      "profile": {
+        "name": "Hồ Sơ B",
+        "shipping_address": "5 Đường Mẫu",
+        "phone": "0961234567"
+      }
+    }
+  ]
+}

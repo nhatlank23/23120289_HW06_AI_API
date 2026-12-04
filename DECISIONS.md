@@ -14,3 +14,7 @@ WP0: sinh viên xác nhận đã review và cho phép sang WP1 trong prompt HW06
 WP2.1 giữ PUT /api/users/me, baseline generation chờ sinh viên review. Oracle còn thiếu và nguồn fixture token hết hạn chưa được xác nhận.
 
 D07 — Người dùng đồng ý chuyển sang chuẩn bị WP2.3 trong HW06-WP2.3-001. Quyết định audit theo từng ca, oracle phản hồi, nguồn fixture và Human Extension vẫn chờ sinh viên.
+
+D08 — Sinh viên xác nhận 13 VALID và 23 INCOMPLETE trong HW06-WP2.4-001, cho phép chạy phần có oracle. Đã chạy chính thức 13 ca và khảo sát riêng 22 ca.
+
+D09 — Sinh viên đồng ý năm hướng. Thiết kế AI ghi AI_SUGGESTED; chờ sinh viên tự hoàn thiện, xác nhận nguồn và lý do trước khi ghi HUMAN_ADDED. Chưa chốt atomicity, response schema hay nguồn fixture hết hạn.

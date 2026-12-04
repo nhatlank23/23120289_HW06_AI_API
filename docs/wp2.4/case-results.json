@@ -1,0 +1,450 @@
+[
+  {
+    "caseId": "FR04-001",
+    "category": "FAIL",
+    "assessment": "PRODUCT_BUG",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "091234567"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json",
+    "reproduction": {
+      "observedPhone": "091234567",
+      "evidence": "evidence/wp2.4/reproduction/newman-sanitized.json"
+    }
+  },
+  {
+    "caseId": "FR04-002",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-003",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "09123456789"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-004",
+    "category": "FAIL",
+    "assessment": "PRODUCT_BUG",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "091234567890"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json",
+    "reproduction": {
+      "observedPhone": "091234567890",
+      "evidence": "evidence/wp2.4/reproduction/newman-sanitized.json"
+    }
+  },
+  {
+    "caseId": "FR04-005",
+    "category": "FAIL",
+    "assessment": "PRODUCT_BUG",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "1912345678"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json",
+    "reproduction": {
+      "observedPhone": "1912345678",
+      "evidence": "evidence/wp2.4/reproduction/newman-sanitized.json"
+    }
+  },
+  {
+    "caseId": "FR04-006",
+    "category": "FAIL",
+    "assessment": "PRODUCT_BUG",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "09123A5678"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json",
+    "reproduction": {
+      "observedPhone": "09123A5678",
+      "evidence": "evidence/wp2.4/reproduction/newman-sanitized.json"
+    }
+  },
+  {
+    "caseId": "FR04-007",
+    "category": "FAIL",
+    "assessment": "PRODUCT_BUG",
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912-345678"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json",
+    "reproduction": {
+      "observedPhone": "0912-345678",
+      "evidence": "evidence/wp2.4/reproduction/newman-sanitized.json"
+    }
+  },
+  {
+    "caseId": "FR04-008",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678 "
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-009",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0１２３４５６７８９"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-010",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": ""
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-011",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": null
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-012",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": null
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-013",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-014",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "[object Object]"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-015",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": null,
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-016",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": null,
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-017",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-018",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "42",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-019",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": null,
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-020",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": null,
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-021",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-022",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "42",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-023",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Trần Ánh Dương",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-024",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "15/2B Đường Mẫu, Phường 4 (lầu 2)",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-025",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": null,
+      "shipping_address": null,
+      "phone": null
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-026",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": null,
+      "shipping_address": null,
+      "phone": null
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-027",
+    "category": "EXPLORATORY",
+    "observedHttp": 200,
+    "observed": {
+      "name": "Nguyễn Minh An",
+      "shipping_address": "12 Đường Mẫu, Quận 3",
+      "phone": "0912345678"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-028",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hoàng Minh Hòa",
+      "shipping_address": "22 Đường Mẫu, Quận 5",
+      "phone": "0934567890"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-029",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hoàng Minh Hòa",
+      "shipping_address": "8 Đường Mẫu, Quận 1",
+      "phone": "0987654321"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-030",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hồ Sơ Ban Đầu",
+      "shipping_address": "22 Đường Mẫu, Quận 5",
+      "phone": "0987654321"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-031",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hoàng Minh Hòa",
+      "shipping_address": "22 Đường Mẫu, Quận 5",
+      "phone": "0934567890"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-032",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hoàng Minh Hòa",
+      "shipping_address": "22 Đường Mẫu, Quận 5",
+      "phone": "0934567890"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-033",
+    "category": "PASS",
+    "assessment": "STATE_ORACLE_MET",
+    "observed": {
+      "name": "Hoàng Minh Hòa",
+      "shipping_address": "22 Đường Mẫu, Quận 5",
+      "phone": "0934567890"
+    },
+    "putStatus": 200,
+    "evidence": "evidence/wp2.4/formal/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-034",
+    "category": "EXPLORATORY",
+    "observedHttp": 401,
+    "observed": {
+      "name": "Hồ Sơ Ban Đầu",
+      "shipping_address": "8 Đường Mẫu, Quận 1",
+      "phone": "0987654321"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-035",
+    "category": "EXPLORATORY",
+    "observedHttp": 403,
+    "observed": {
+      "name": "Hồ Sơ Ban Đầu",
+      "shipping_address": "8 Đường Mẫu, Quận 1",
+      "phone": "0987654321"
+    },
+    "evidence": "evidence/wp2.4/exploratory/newman-sanitized.json"
+  },
+  {
+    "caseId": "FR04-036",
+    "category": "BLOCKED",
+    "reason": "No legitimately issued expired JWT fixture"
+  },
+  {
+    "caseId": "FR04-037",
+    "category": "NOT_RUN",
+    "reason": "AI_SUGGESTED; pending student design"
+  },
+  {
+    "caseId": "FR04-038",
+    "category": "NOT_RUN",
+    "reason": "AI_SUGGESTED; pending student design"
+  },
+  {
+    "caseId": "FR04-039",
+    "category": "NOT_RUN",
+    "reason": "AI_SUGGESTED; pending student design"
+  },
+  {
+    "caseId": "FR04-040",
+    "category": "NOT_RUN",
+    "reason": "AI_SUGGESTED; pending student design"
+  },
+  {
+    "caseId": "FR04-041",
+    "category": "NOT_RUN",
+    "reason": "AI_SUGGESTED; pending student design"
+  }
+]

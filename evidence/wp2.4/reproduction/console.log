@@ -1,0 +1,385 @@
+newman
+
+HW06 FR-04 · Human-validated state checks
+
+□ SETUP · independent fixture accounts
+└ SETUP · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 281ms]
+  √  fixture: registration A
+
+└ SETUP · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 722B, 50ms]
+  √  fixture: login A
+
+└ SETUP · initialize A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 84ms]
+  √  fixture: initialize A
+
+└ SETUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 16ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify A","ac
+  │ tor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping_a
+  │ ddress":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}'
+  └
+  √  fixture: verify A profile state
+
+└ SETUP · register B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 39ms]
+  √  fixture: registration B
+
+└ SETUP · login B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 713B, 32ms]
+  √  fixture: login B
+
+└ SETUP · initialize B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 67ms]
+  √  fixture: initialize B
+
+└ SETUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 19ms]
+  √  fixture: independent principals
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify B","ac
+  │ tor":"B","profile":{"name":"Hồ Sơ B","shipping_address
+  │ ":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+□ FR04-001
+└ FR04-001 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 19ms]
+  √  fixture: reset A
+
+└ FR04-001 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 7ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-001","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-001 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 47ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-001","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-001 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 570B, 19ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-001","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"09123456
+  │ 7"}}'
+  └
+  1. FR-04: invalid phone was not stored verbatim
+
+□ FR04-004
+└ FR04-004 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 50ms]
+  √  fixture: reset A
+
+└ FR04-004 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 6ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-004","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-004 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 63ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-004","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-004 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 16ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-004","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"09123456
+  │ 7890"}}'
+  └
+  2. FR-04: invalid phone was not stored verbatim
+
+□ FR04-005
+└ FR04-005 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 38ms]
+  √  fixture: reset A
+
+└ FR04-005 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 14ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-005","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-005 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 60ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-005","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-005 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 571B, 22ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-005","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"19123456
+  │ 78"}}'
+  └
+  3. FR-04: invalid phone was not stored verbatim
+
+□ FR04-006
+└ FR04-006 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 34ms]
+  √  fixture: reset A
+
+└ FR04-006 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 16ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-006","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-006 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 51ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-006","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-006 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 571B, 12ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-006","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"09123A56
+  │ 78"}}'
+  └
+  4. FR-04: invalid phone was not stored verbatim
+
+□ FR04-007
+└ FR04-007 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 57ms]
+  √  fixture: reset A
+
+└ FR04-007 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 13ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-007","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-007 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 54ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-007","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-007 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 572B, 11ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-007","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"0912-345
+  │ 678"}}'
+  └
+  5. FR-04: invalid phone was not stored verbatim
+
+□ CLEANUP · restore and verify
+└ CLEANUP · restore A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 56ms]
+  √  fixture: cleanup restore A
+
+└ CLEANUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 15ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify A","
+  │ actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping
+  │ _address":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}
+  │ '
+  └
+  √  fixture: verify A profile state
+
+└ CLEANUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 23ms]
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify B","
+  │ actor":"B","profile":{"name":"Hồ Sơ B","shipping_addre
+  │ ss":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                31 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                31 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                31 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                41 │                5 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 4.4s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 5.58kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 6ms, max: 281ms, s.d.: 48ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                              [39m
+[90m    [39m[90m                [39m[90m                                                     [39m
+ 1.  AssertionError  FR-04: invalid phone was not stored verbatim        
+                     expected '091234567' to not equal '091234567'       
+                     at assertion:1 in test-script                       
+                     inside "FR04-001 / FR04-001 · after main"           
+[90m    [39m[90m                [39m[90m                                                     [39m
+ 2.  AssertionError  FR-04: invalid phone was not stored verbatim        
+                     expected '091234567890' to not equal '091234567890' 
+                     at assertion:1 in test-script                       
+                     inside "FR04-004 / FR04-004 · after main"           
+[90m    [39m[90m                [39m[90m                                                     [39m
+ 3.  AssertionError  FR-04: invalid phone was not stored verbatim        
+                     expected '1912345678' to not equal '1912345678'     
+                     at assertion:1 in test-script                       
+                     inside "FR04-005 / FR04-005 · after main"           
+[90m    [39m[90m                [39m[90m                                                     [39m
+ 4.  AssertionError  FR-04: invalid phone was not stored verbatim        
+                     expected '09123A5678' to not equal '09123A5678'     
+                     at assertion:1 in test-script                       
+                     inside "FR04-006 / FR04-006 · after main"           
+[90m    [39m[90m                [39m[90m                                                     [39m
+ 5.  AssertionError  FR-04: invalid phone was not stored verbatim        
+                     expected '0912-345678' to not equal '0912-345678'   
+                     at assertion:1 in test-script                       
+                     inside "FR04-007 / FR04-007 · after main"           
