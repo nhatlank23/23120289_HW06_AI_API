@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "FR07-001",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-FIRST",
+    "objective": "Thêm sản phẩm từ catalog vào giỏ rỗng.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":1} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-002",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-FIRST-2",
+    "objective": "Đưa một đơn vị khác về cùng trạng thái logic: một dòng với hai đơn vị trong một request.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 2
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":2} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-003",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-MERGE-11",
+    "objective": "Thêm hai lần cùng sản phẩm với quantity 1 và 1.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":2} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-004",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-MERGE-23",
+    "objective": "Gộp số lượng không đều để phân biệt cộng dồn và ghi đè.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":2}"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 3
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":5} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-005",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-DISTINCT",
+    "objective": "Giữ hai sản phẩm khác nhau thành hai dòng.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":2,\"qty\":1,\"otherQty\":1} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-006",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-MERGE-MIXED",
+    "objective": "Gộp A trong giỏ đã chứa A và B, giữ B độc lập.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+      "Seed via approved POST: {\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"quantity\":1}"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 2
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":2,\"qty\":3,\"otherQty\":1} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-007",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "FR07-MERGE-REPEAT",
+    "objective": "Cộng dồn lần thứ ba, kiểm tra trạng thái sau hai lần thêm phụ trợ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+      "Seed via approved POST: {\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+      "Seed two adds must reach one existing line before third add."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Block until the required two-add fixture can be established without modifying SUT. Use independent two-add cases for primary triage."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":3} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-008",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "FR07-ISOLATION",
+    "objective": "Thêm hàng hợp lệ cho A khi B có giỏ riêng.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart.",
+      "Seed independent B using their session: {\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"quantity\":1}"
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":1,\"qty\":1,\"b\":true} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-009",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "FR07-AUTH-ABSENT",
+    "objective": "Yêu cầu không có credential không ghi vào giỏ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":0,\"qty\":0} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-010",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "FR07-AUTH-UNUSABLE",
+    "objective": "Chuỗi vô nghĩa không phải JWT không được phép ghi vào giỏ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer demo-non-jwt"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET cart: {\"lines\":0,\"qty\":0} (lines, quantity for the added product, and other named quantities). No requirement asserted on POST status.",
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route."
+    },
+    "priority": "HIGH",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-011",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-ZERO",
+    "objective": "Dưới cận 1 trong FR-06; backend API không công bố quy tắc từ chối.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 0
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-012",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-NEG",
+    "objective": "Số nguyên âm, khác 0.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": -1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-013",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-FRACTION",
+    "objective": "Số dương không nguyên, khác trường hợp số âm.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1.5
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-014",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-MISSING",
+    "objective": "Trường bị bỏ, quan sát default hoặc xử lý thiếu.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-015",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-NULL",
+    "objective": "Null tường minh, khác trường bị bỏ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": null
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-016",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-STRING",
+    "objective": "Chuỗi số, quan sát chính sách chuyển kiểu.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": "2"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-017",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-BOOL",
+    "objective": "Boolean, khác chuỗi số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": true
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-018",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-Q-LARGE",
+    "objective": "Đại diện lượng lớn hữu hạn, không gán cận tối đa.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1000
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-019",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-MISSING",
+    "objective": "Chưa công bố required của id.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-020",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-NULL",
+    "objective": "Null tường minh cho id.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": null,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-021",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-UNKNOWN",
+    "objective": "Mã không có trong catalog seed, không suy ra status.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 99999,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-022",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-STRING",
+    "objective": "Mã dạng chuỗi thay vì số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": "1",
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-023",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-FRACTION",
+    "objective": "ID hữu hạn không nguyên.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1.25,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-024",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ID-ZERO",
+    "objective": "Mã 0 không thuộc catalog seed.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 0,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-025",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-NAME-MISSING",
+    "objective": "Tên bị bỏ; khảo sát lấy tên từ catalog.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-026",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-NAME-NULL",
+    "objective": "Tên null tường minh.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": null,
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-027",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-NAME-EMPTY",
+    "objective": "Chuỗi rỗng, chính sách chưa công bố.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "",
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-028",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-NAME-TYPE",
+    "objective": "Tên dạng số.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": 7,
+          "price": 30000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-029",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-P-MISSING",
+    "objective": "Giá bị bỏ, nguồn dữ liệu chưa có hợp đồng.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-030",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-P-NULL",
+    "objective": "Giá null tường minh.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": null,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-031",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-P-ZERO",
+    "objective": "Giá bằng 0; chỉ quan sát giỏ demo, không checkout.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 0,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-032",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-P-STRING",
+    "objective": "Giá đúng trị số dưới dạng chuỗi.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": "30000000",
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-033",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-P-FRACTION",
+    "objective": "Giá thập phân; chưa có quy tắc rounding cho API giỏ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000.5,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-034",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-EMPTY",
+    "objective": "Object rỗng không có trường từ ví dụ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {}
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-035",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-ARRAY",
+    "objective": "Body là JSON array thay vì object.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": [
+          {
+            "id": 1,
+            "name": "iPhone 15 Pro Max",
+            "price": 30000000,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-036",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "FR07-EXTRA",
+    "objective": "Object có metadata biểu mẫu vô hại ngoài bốn trường ví dụ.",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "api_specification.md §4.1–4.2"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "README.md §4 FR-07; §9 SEC-02 for auth"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "G-CART-INPUT"
+      }
+    ],
+    "preconditions": [
+      "Fresh isolated demo cart owner; verify catalog seed IDs and starting cart."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{tokenA}}"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1,
+          "client_note": "demo"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixture, identity and baseline.",
+      "Send target POST with the case data.",
+      "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+      "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Exact HTTP status and response schema are not specified for this route. Other gap: G-CART-INPUT"
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]

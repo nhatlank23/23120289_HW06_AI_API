@@ -47,3 +47,6 @@ FR-04: 41 ID trong sổ kết quả. 8 PASS, 5 FAIL, 22 EXPLORATORY, 1 BLOCKED, 
 
 ### WP3.1
 CONDITIONAL GO. 36 ca baseline đã validate và xuất Excel.
+
+### WP3.2
+CONDITIONAL GO. Review AI: 7 VALID, 29 INCOMPLETE.

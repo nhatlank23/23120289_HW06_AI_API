@@ -24,3 +24,5 @@ D10 — WP2.5 gom FR04-001 và FR04-004–007 thành BUG-FR04-001. Severity Medi
 D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh viên duyệt FR-04 và cho phép trước WP3.
 
 - WP3.1 Giữ POST /api/cart theo API spec §4.2.
+
+- WP3.2 Human Decision và Reasoning giữ PENDING.

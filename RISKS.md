@@ -25,3 +25,4 @@
 | R21 | Thiếu ảnh Postman Console thật để đối chiếu bằng chứng MSSV trong đề | Đã có ảnh log Newman tái hiện và telemetry. Sinh viên chụp Postman Console theo final-review | Chờ sinh viên |
 | R22 | Repo đích và quyền đăng Issue chưa xác nhận | Giữ GitHub Issue draft và ảnh trong local, không đăng trước khi được phép | Chờ sinh viên |
 | WP3.1 | Hợp đồng HTTP/schema và kiểm tra số lượng backend chưa đủ, giữ UNKNOWN. |
+| WP3.2 | Ca thêm lần ba phụ thuộc trạng thái gộp trước đó. |

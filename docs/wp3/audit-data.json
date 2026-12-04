@@ -1,0 +1,1014 @@
+{
+  "reviews": [
+    {
+      "caseId": "FR07-001",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Thêm sản phẩm từ catalog vào giỏ rỗng.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-002",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Đưa một đơn vị khác về cùng trạng thái logic: một dòng với hai đơn vị trong một request.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-003",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Thêm hai lần cùng sản phẩm với quantity 1 và 1.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-004",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Gộp số lượng không đều để phân biệt cộng dồn và ghi đè.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-005",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Giữ hai sản phẩm khác nhau thành hai dòng.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-006",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Gộp A trong giỏ đã chứa A và B, giữ B độc lập.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-007",
+      "status": "INCOMPLETE",
+      "reason": "Third-add scenario is distinct, but seed needs a merged one-line state after two adds; otherwise third interaction cannot isolate the first defect.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Block until the required two-add fixture can be established without modifying SUT. Use independent two-add cases for primary triage.",
+      "coverage": "STATE_TRANSITION",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-008",
+      "status": "VALID",
+      "reason": "State rule is measurable via scoped GET. Thêm hàng hợp lệ cho A khi B có giỏ riêng.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational.",
+      "coverage": "SECURITY",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-009",
+      "status": "INCOMPLETE",
+      "reason": "SEC-02 supplies no-write intent but no exact rejection-response predicate from the API contract.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection.",
+      "coverage": "SECURITY",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-010",
+      "status": "INCOMPLETE",
+      "reason": "SEC-02 supplies no-write intent but no exact rejection-response predicate from the API contract.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth",
+      "correction": "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection.",
+      "coverage": "SECURITY",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-011",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Dưới cận 1 trong FR-06; backend API không công bố quy tắc từ chối.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-012",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Số nguyên âm, khác 0.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-013",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Số dương không nguyên, khác trường hợp số âm.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-014",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Trường bị bỏ, quan sát default hoặc xử lý thiếu.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-015",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Null tường minh, khác trường bị bỏ.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-016",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Chuỗi số, quan sát chính sách chuyển kiểu.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-017",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Boolean, khác chuỗi số.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-018",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Đại diện lượng lớn hữu hạn, không gán cận tối đa.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-019",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Chưa công bố required của id.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-020",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Null tường minh cho id.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-021",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Mã không có trong catalog seed, không suy ra status.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-022",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Mã dạng chuỗi thay vì số.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-023",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle ID hữu hạn không nguyên.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-024",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Mã 0 không thuộc catalog seed.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-025",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Tên bị bỏ; khảo sát lấy tên từ catalog.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-026",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Tên null tường minh.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-027",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Chuỗi rỗng, chính sách chưa công bố.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-028",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Tên dạng số.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-029",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Giá bị bỏ, nguồn dữ liệu chưa có hợp đồng.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-030",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Giá null tường minh.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-031",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Giá bằng 0; chỉ quan sát giỏ demo, không checkout.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-032",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Giá đúng trị số dưới dạng chuỗi.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-033",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Giá thập phân; chưa có quy tắc rounding cho API giỏ.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-034",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Object rỗng không có trường từ ví dụ.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-035",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Body là JSON array thay vì object.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    },
+    {
+      "caseId": "FR07-036",
+      "status": "INCOMPLETE",
+      "reason": "Partition is technically distinct but sample payload does not settle Object có metadata biểu mẫu vô hại ngoài bốn trường ví dụ.",
+      "requirement": "README.md §4 FR-07; §9 SEC-02 for auth",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT",
+      "correction": "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions.",
+      "coverage": "DOMAIN",
+      "humanDecision": "PENDING",
+      "humanReasoning": "PENDING"
+    }
+  ],
+  "correctionHistory": [
+    {
+      "caseId": "FR07-001",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Thêm sản phẩm từ catalog vào giỏ rỗng.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-002",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Đưa một đơn vị khác về cùng trạng thái logic: một dòng với hai đơn vị trong một request.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-003",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Thêm hai lần cùng sản phẩm với quantity 1 và 1.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-004",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Gộp số lượng không đều để phân biệt cộng dồn và ghi đè.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-005",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Giữ hai sản phẩm khác nhau thành hai dòng.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-006",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Gộp A trong giỏ đã chứa A và B, giữ B độc lập.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-007",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Block until the required two-add fixture can be established without modifying SUT. Use independent two-add cases for primary triage."
+      ],
+      "reason": "Third-add scenario is distinct, but seed needs a merged one-line state after two adds; otherwise third interaction cannot isolate the first defect.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-008",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Require fresh owner and catalog fixture; assert line count/product quantity and unchanged B only where applicable. POST status stays observational."
+      ],
+      "reason": "State rule is measurable via scoped GET. Thêm hàng hợp lệ cho A khi B có giỏ riêng.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-009",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection."
+      ],
+      "reason": "SEC-02 supplies no-write intent but no exact rejection-response predicate from the API contract.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-010",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Run only as observation of status/state; reuse independently authenticated GET, never treat a no-op as proof of HTTP rejection."
+      ],
+      "reason": "SEC-02 supplies no-write intent but no exact rejection-response predicate from the API contract.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth"
+    },
+    {
+      "caseId": "FR07-011",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Dưới cận 1 trong FR-06; backend API không công bố quy tắc từ chối.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-012",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Số nguyên âm, khác 0.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-013",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Số dương không nguyên, khác trường hợp số âm.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-014",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Trường bị bỏ, quan sát default hoặc xử lý thiếu.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-015",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Null tường minh, khác trường bị bỏ.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-016",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Chuỗi số, quan sát chính sách chuyển kiểu.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-017",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Boolean, khác chuỗi số.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-018",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Đại diện lượng lớn hữu hạn, không gán cận tối đa.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-019",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Chưa công bố required của id.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-020",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Null tường minh cho id.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-021",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Mã không có trong catalog seed, không suy ra status.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-022",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Mã dạng chuỗi thay vì số.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-023",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle ID hữu hạn không nguyên.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-024",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Mã 0 không thuộc catalog seed.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-025",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Tên bị bỏ; khảo sát lấy tên từ catalog.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-026",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Tên null tường minh.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-027",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Chuỗi rỗng, chính sách chưa công bố.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-028",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Tên dạng số.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-029",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Giá bị bỏ, nguồn dữ liệu chưa có hợp đồng.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-030",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Giá null tường minh.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-031",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Giá bằng 0; chỉ quan sát giỏ demo, không checkout.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-032",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Giá đúng trị số dưới dạng chuỗi.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-033",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Giá thập phân; chưa có quy tắc rounding cho API giỏ.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-034",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Object rỗng không có trường từ ví dụ.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-035",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Body là JSON array thay vì object.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    },
+    {
+      "caseId": "FR07-036",
+      "field": "steps",
+      "original": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown."
+      ],
+      "corrected": [
+        "Verify fixture, identity and baseline.",
+        "Send target POST with the case data.",
+        "Read back state using authorized read endpoint. Record observations; discard isolated state at teardown.",
+        "Capture HTTP and observable cart state separately. Do not score PASS/FAIL from assumptions."
+      ],
+      "reason": "Partition is technically distinct but sample payload does not settle Object có metadata biểu mẫu vô hại ngoài bốn trường ví dụ.",
+      "evidence": "api_specification.md §4.1–4.2; README.md §4 FR-07; §9 SEC-02 for auth; G-CART-INPUT"
+    }
+  ]
+}
