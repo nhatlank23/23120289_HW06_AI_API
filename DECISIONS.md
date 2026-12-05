@@ -44,3 +44,7 @@ D11 — Giữ 22 EXPLORATORY, 1 BLOCKED, 5 NOT_RUN và 0 HUMAN_ADDED. Chờ sinh
 - WP4.5 Hai draft local; review quyền chỉ tĩnh. Mở consolidated review.
 
 - WP4.Cross Dừng sau review chéo. Không bắt đầu WP5–WP7.
+
+D12 — WP5 demo-pass chỉ chạy FR04-002/FR07-001/FR16-001, demo-fail tái hiện FR04-001. Regression độc lập, giữ thất bại. Chờ quyền repo để verify hosted.
+
+D13 — WP6 CLI deterministic so sánh nguồn và trace. Agent xử lý ngữ nghĩa/sinh/review. Sơ đồ tự vẽ và duyệt pseudocode thuộc sinh viên. Ca validation không vào thống kê chính.

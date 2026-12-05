@@ -77,3 +77,15 @@ TECHNICAL_COMPLETED — WAITING_FOR_STUDENT. Hai lỗi tái hiện trên DB mớ
 
 ### WP4.Cross
 TECHNICAL_COMPLETED — WAITING_FOR_STUDENT cho WP3/WP4. Ba API có 113 IDs, 18 PASS, 12 FAIL, 71 EXPLORATORY, 3 BLOCKED, 9 NOT_RUN.
+
+## WP5 — TECHNICAL_COMPLETED · WAITING_FOR_STUDENT
+
+CI workflow, demo PASS/FAIL và clean local regression đã kiểm chứng. GitHub Actions hosted vẫn PENDING. Xem ci/verification-report.md.
+
+## WP6 — TECHNICAL_COMPLETED · WAITING_FOR_STUDENT
+
+Orchestrator phát hiện qua app-server, 3 validation end-to-end, 18 ca mẫu, 10 lỗi đầu vào bị chặn. Sơ đồ tự vẽ, review pseudocode và các việc sinh viên còn pending. Xem generator/validation-report.md.
+
+## Cross-WP review
+
+113 ca lịch sử giữ nguyên; thêm FR-04 final Excel từ canonical JSON. WP7 chưa bắt đầu. Xem docs/review/wp0-wp6.md và STUDENT_ACTION_ITEMS.md.

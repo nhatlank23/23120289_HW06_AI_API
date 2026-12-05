@@ -1,0 +1,62 @@
+{
+  "observedAt": "2026-12-05T06:39:19.819Z",
+  "apis": [
+    {
+      "fr": "fr-04",
+      "generated": 36,
+      "suggested": 5,
+      "humanAdded": 0,
+      "results": {
+        "PASS": 8,
+        "FAIL": 5,
+        "EXPLORATORY": 22,
+        "BLOCKED": 1,
+        "NOT_RUN": 5
+      },
+      "excelCellsCompared": 656
+    },
+    {
+      "fr": "fr-07",
+      "generated": 36,
+      "suggested": 0,
+      "humanAdded": 0,
+      "results": {
+        "PASS": 4,
+        "FAIL": 3,
+        "EXPLORATORY": 28,
+        "BLOCKED": 1,
+        "NOT_RUN": 0
+      },
+      "excelCellsCompared": 576
+    },
+    {
+      "fr": "fr-16",
+      "generated": 36,
+      "suggested": 0,
+      "humanAdded": 0,
+      "results": {
+        "PASS": 6,
+        "FAIL": 4,
+        "EXPLORATORY": 21,
+        "BLOCKED": 1,
+        "NOT_RUN": 4
+      },
+      "excelCellsCompared": 576
+    }
+  ],
+  "bugs": [
+    "bugs/BUG-FR04-001.md",
+    "bugs/BUG-FR07-001.md",
+    "bugs/BUG-FR16-001.md",
+    "bugs/BUG-FR16-002.md"
+  ],
+  "localCi": {
+    "pass": "d29cc9a0c6a072421270cb21e98c0ce0cab4766a",
+    "fail": "41ecc1c3945f8390cdb79221c0e9a8fccec3cf1a",
+    "regressionFailures": 12
+  },
+  "generator": {
+    "builds": 3,
+    "invalidCommandsRejected": 10
+  }
+}

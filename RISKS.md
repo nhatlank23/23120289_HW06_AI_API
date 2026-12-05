@@ -35,3 +35,6 @@
 | WP4.4 | Không suy diễn HTTP/schema và rollback được đo qua catalog, không từ output report. |
 | WP4.5 | Ảnh Postman Desktop, xác nhận oracle và Human Extension còn chờ. |
 | WP4.Cross | Human Audit, Human Extension, ảnh Postman Desktop và quyền đăng issue là phần còn chờ sinh viên. |
+| WP5 | Hosted workflow chưa có repo được duyệt | Local proof và two sample commits đã sẵn sàng; chờ hosted URLs/screenshots | PENDING |
+| WP6 | CLI xác minh cấu trúc và nguồn, không thay thế đánh giá ngữ nghĩa | Giữ Human Review PENDING và sơ đồ do sinh viên tự thiết kế | PENDING |
+| Cross | 71/113 ca exploratory do thiếu oracle | Giữ phân loại, dùng nguồn chính thức nếu bổ sung, không suy diễn schema/status | Mở |

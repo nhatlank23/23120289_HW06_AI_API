@@ -41,3 +41,13 @@ POST /api/admin/import-products nhận JSON, file parser UI có phạm vi riêng
 ## Tổng hợp ba API
 
 [Xem bảng tổng hợp](consolidated-review.md) và [việc sinh viên cần thực hiện](../STUDENT_ACTION_ITEMS.md).
+
+## WP5 — CI/CD
+
+Hai sample commit đã chạy local: d29cc9a PASS 3 ca đã chọn (exit 0), 41ecc1c FAIL 1 ca lỗi đã biết (exit 1). Regression trên checkout sạch có 12 assertion fail và vẫn xuất artifacts. Remote GitHub Actions PENDING. [Kiến trúc](../ci/architecture.md) · [Verification và evidence](../ci/verification-report.md) · [AI Audit WP5](../ai-audit/wp5.md)
+
+## WP6 — AI Test Generator
+
+Skill điều phối dùng analyzer/generator/reviewer của WP1 và CLI để tạo draft có nguồn. Ba validation end-to-end, 18 ca mẫu và 10 lỗi input được chặn. Human Review PENDING, sơ đồ do sinh viên tự thiết kế. [Kiến trúc](../generator/architecture.md) · [Validation](../generator/validation-report.md) · [Pseudocode draft](../generator/pseudocode-draft.md) · [AI Audit WP6](../ai-audit/wp6.md)
+
+[Xem review WP0–WP6](review/wp0-wp6.md) và [việc sinh viên cần thực hiện](../STUDENT_ACTION_ITEMS.md).
