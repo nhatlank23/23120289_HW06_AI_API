@@ -1,0 +1,255 @@
+{
+  "generatedBy": "Sanitized projection of real Newman results",
+  "newmanExitCode": 0,
+  "startedAt": "2026-12-05T06:57:11.003Z",
+  "finishedAt": "2026-12-05T06:57:11.872Z",
+  "preflightRequests": 1,
+  "requests": 15,
+  "assertions": {
+    "total": 21,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "SETUP · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · initialize A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · register B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · login B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · initialize B",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: independent principals",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-002 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · restore A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: cleanup restore A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}

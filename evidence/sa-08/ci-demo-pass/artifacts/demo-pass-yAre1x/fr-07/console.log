@@ -1,0 +1,75 @@
+newman
+
+HW06 FR-07 Pre-Human Review
+
+❏ SETUP
+↳ SETUP · catalog seed
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 17ms]
+  ✓  fixture: catalog IDs and prices
+
+❏ FR07-001
+↳ FR07-001 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 8ms]
+  ✓  fixture: register A
+
+↳ FR07-001 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 4ms]
+  ✓  fixture: login A
+
+↳ FR07-001 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  ✓  fixture: empty cart A
+
+↳ FR07-001 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 3ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+↳ FR07-001 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 3ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+  ✓  fixture: usable read-back
+  ✓  FR-07 cart state
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               6 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 143ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.57kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 6ms [min: 3ms, max: 17ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘

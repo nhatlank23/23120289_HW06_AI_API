@@ -93,3 +93,7 @@ Orchestrator phát hiện qua app-server, 3 validation end-to-end, 18 ca mẫu, 
 ## GitHub preflight — SA-01 / SA-07 / SA-08
 
 05/12/2026 ICT. GitHub CLI nhatlank23 xác thực ở lần kiểm tra có mạng. KTPM2026/HW06 PUBLIC, Issues bật, viewerPermission READ. SA-01: đã kiểm tra kỹ thuật; chờ duyệt repo cá nhân nhatlank23/23120289_HW06_AI_API và đối chiếu nhóm. SA-07: BUG-FR04-001/#59 và BUG-FR07-001/#7 trùng hành vi, chuẩn bị bình luận có evidence bổ sung; hai FR-16 là draft issue mới sau rà lại. SA-08: đã chuẩn bị runbook dùng đúng hai SHA; hosted verification PENDING. Quét refs/blob và artifacts, không phát hiện mẫu credential/DB trong phạm vi kiểm tra. Chưa đổi remote, tạo repo, push hoặc đăng issue/comment. [Preflight](docs/review/github-preflight.md) · [Runbook](ci/hosted-verification-runbook.md).
+
+## SA-07 / SA-08 — COMPLETE
+
+Repo cá nhân PUBLIC đã tạo và push qua remote personal. Đã đăng hai bình luận #59/#7 và hai issue #60/#61, kèm ảnh thật. Hosted Actions PASS 47491524476 tại d29cc9a và FAIL 47491526738 tại 41ecc1c đã xác minh SHA, exit và artifacts. [CI report](ci/verification-report.md) · [Báo cáo chính](docs/main-report.md). Human Audit/Human Extension và các phần sinh viên khác không thay đổi. WP7 chưa bắt đầu.

@@ -1,0 +1,71 @@
+newman
+
+HW06 FR-16 Pre-Human Review
+
+❏ SETUP
+↳ SETUP · admin login
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 23ms]
+  ✓  fixture: ordinary seeded admin login
+
+↳ SETUP · category fixture
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 358B, 3ms]
+  ✓  fixture: category 1 in seed
+
+❏ FR16-001
+↳ FR16-001 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 2ms]
+  ✓  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":5}'
+  └
+
+↳ FR16-001 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 14ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+↳ FR16-001 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.35kB, 3ms]
+  ✓  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":5,"after":6,"extra":[{"n
+  │ ame":"FR16-001-01","price":1000,"category_id":1}]}'
+  └
+  ✓  FR-16 valid rows persist without modifying baseline
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │               5 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 135ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 2.6kB (approx)                         │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 9ms [min: 2ms, max: 23ms, s.d.: 8ms] │
+└─────────────────────────────────────────────────────────────┘

@@ -22,21 +22,21 @@ Baseline 36 ca từ phân hoạch miền, state transition, security và phân t
 
 ### Phát hiện và kiểm tra cuối
 
-**Một bug:** EShop lưu nguyên phone ngoài miền, tái hiện qua FR04-001, 004–007 khi dùng DB mới. Bug report có expected/actual, ảnh log tái hiện và issue draft. Chưa đăng GitHub. [BUG-FR04-001](../bugs/BUG-FR04-001.md) · [Kiểm tra bằng chứng và gate](wp2.5/final-review.md)
+**Một bug:** EShop lưu nguyên phone ngoài miền, tái hiện qua FR04-001, 004–007 khi dùng DB mới. Bug report có expected/actual và ảnh tái hiện. Đã đăng [bình luận bổ sung trên issue #59](https://github.com/KTPM2026/HW06/issues/59#issuecomment-7433738654). [BUG-FR04-001](../bugs/BUG-FR04-001.md) · [Kiểm tra bằng chứng và gate](wp2.5/final-review.md)
 
 ### AI Audit và phần còn mở
 
 [WP2.1](../ai-audit/wp2.1.md) · [WP2.2](../ai-audit/wp2.2.md) · [WP2.3](../ai-audit/wp2.3.md) · [WP2.4](../ai-audit/wp2.4.md) · [WP2.5](../ai-audit/wp2.5.md)
 
-FR-04 đang **REVIEW_REQUIRED**. Sinh viên cần bổ sung Human Extension, lý do Human Audit và ảnh Postman Console; xác nhận repo và quyền đăng issue. FR04-036 giữ BLOCKED khi thiếu fixture JWT hết hạn hợp lệ. Phê duyệt chuyển sang WP3/WP4 đã được cung cấp cho phần kỹ thuật, còn các việc sinh viên ở FR-04 vẫn mở.
+FR-04 đang **REVIEW_REQUIRED**. Sinh viên cần bổ sung Human Extension, lý do Human Audit và ảnh Postman Console. FR04-036 giữ BLOCKED khi thiếu fixture JWT hết hạn hợp lệ. Phê duyệt chuyển sang WP3/WP4 đã được cung cấp cho phần kỹ thuật, còn các việc sinh viên ở FR-04 vẫn mở.
 
 ## Pool B — FR-07 Shopping Cart
 
-POST /api/cart, GET /api/cart hỗ trợ read-back. 36 ca AI, 7 VALID và 29 INCOMPLETE do AI đề xuất. 4 PASS, 3 FAIL, 28 EXPLORATORY, 1 BLOCKED. Bug gộp dòng đã tái hiện. [Phân tích](wp3/api-analysis.md) · [Final review](wp3/final-review.md) · [Human Extension](wp3/human-extension.md) · [AI Audit](../ai-audit/wp3.md)
+POST /api/cart, GET /api/cart hỗ trợ read-back. 36 ca AI, 7 VALID và 29 INCOMPLETE do AI đề xuất. 4 PASS, 3 FAIL, 28 EXPLORATORY, 1 BLOCKED. Bug gộp dòng đã tái hiện và bổ sung bằng chứng vào [issue #7](https://github.com/KTPM2026/HW06/issues/7#issuecomment-7433739133). [Phân tích](wp3/api-analysis.md) · [Final review](wp3/final-review.md) · [Human Extension](wp3/human-extension.md) · [AI Audit](../ai-audit/wp3.md)
 
 ## Pool C — FR-16 Product Import from CSV
 
-POST /api/admin/import-products nhận JSON, file parser UI có phạm vi riêng. 36 ca AI, 10 VALID và 26 INCOMPLETE do AI đề xuất. 6 PASS, 4 FAIL, 21 EXPLORATORY, 1 BLOCKED, 4 NOT_RUN. Hai lỗi giá không dương và partial import đã tái hiện. [Phân tích](wp4/api-analysis.md) · [Final review](wp4/final-review.md) · [Human Extension](wp4/human-extension.md) · [AI Audit](../ai-audit/wp4.md)
+POST /api/admin/import-products nhận JSON, file parser UI có phạm vi riêng. 36 ca AI, 10 VALID và 26 INCOMPLETE do AI đề xuất. 6 PASS, 4 FAIL, 21 EXPLORATORY, 1 BLOCKED, 4 NOT_RUN. Hai lỗi đã tái hiện và được đăng dưới [issue #60 về giá không dương](https://github.com/KTPM2026/HW06/issues/60) và [issue #61 về partial import](https://github.com/KTPM2026/HW06/issues/61). [Phân tích](wp4/api-analysis.md) · [Final review](wp4/final-review.md) · [Human Extension](wp4/human-extension.md) · [AI Audit](../ai-audit/wp4.md)
 
 ## Tổng hợp ba API
 
@@ -44,7 +44,7 @@ POST /api/admin/import-products nhận JSON, file parser UI có phạm vi riêng
 
 ## WP5 — CI/CD
 
-Hai sample commit đã chạy local: d29cc9a PASS 3 ca đã chọn (exit 0), 41ecc1c FAIL 1 ca lỗi đã biết (exit 1). Regression trên checkout sạch có 12 assertion fail và vẫn xuất artifacts. Remote GitHub Actions PENDING. [Kiến trúc](../ci/architecture.md) · [Verification và evidence](../ci/verification-report.md) · [AI Audit WP5](../ai-audit/wp5.md)
+Hai sample commit đã chạy local: d29cc9a PASS 3 ca đã chọn (exit 0), 41ecc1c FAIL 1 ca lỗi đã biết (exit 1). Regression trên checkout sạch có 12 assertion fail và vẫn xuất artifacts. Repo bài tập [nhatlank23/23120289_HW06_AI_API](https://github.com/nhatlank23/23120289_HW06_AI_API) là PUBLIC. Hosted Actions đã xác minh [PASS d29cc9a](https://github.com/nhatlank23/23120289_HW06_AI_API/actions/runs/47491524476) và [FAIL 41ecc1c](https://github.com/nhatlank23/23120289_HW06_AI_API/actions/runs/47491526738); SHA và evidence khớp local. [Kiến trúc](../ci/architecture.md) · [Verification và evidence](../ci/verification-report.md) · [AI Audit WP5](../ai-audit/wp5.md)
 
 ## WP6 — AI Test Generator
 

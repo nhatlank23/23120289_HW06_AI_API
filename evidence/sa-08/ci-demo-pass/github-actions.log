@@ -1,0 +1,315 @@
+newman	Set up job	﻿2026-12-05T06:56:57.1548943Z Current runner version: '2.338.2'
+newman	Set up job	2026-12-05T06:56:57.1576629Z ##[group]Runner Image Provisioner
+newman	Set up job	2026-12-05T06:56:57.1577860Z Hosted Compute Agent
+newman	Set up job	2026-12-05T06:56:57.1578462Z Version: 20261111.635
+newman	Set up job	2026-12-05T06:56:57.1579124Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+newman	Set up job	2026-12-05T06:56:57.1579919Z Build Date: 2026-11-11T01:49:01Z
+newman	Set up job	2026-12-05T06:56:57.1580570Z Worker ID: {b1631bd5-fd92-4ae6-b7a6-1b7143d96f99}
+newman	Set up job	2026-12-05T06:56:57.1581296Z Region: us-east-1
+newman	Set up job	2026-12-05T06:56:57.1581828Z Cloud: AWS
+newman	Set up job	2026-12-05T06:56:57.1582344Z ##[endgroup]
+newman	Set up job	2026-12-05T06:56:57.1583990Z ##[group]Operating System
+newman	Set up job	2026-12-05T06:56:57.1584604Z Ubuntu
+newman	Set up job	2026-12-05T06:56:57.1585156Z 24.04.5
+newman	Set up job	2026-12-05T06:56:57.1585660Z LTS
+newman	Set up job	2026-12-05T06:56:57.1586197Z ##[endgroup]
+newman	Set up job	2026-12-05T06:56:57.1586755Z ##[group]Runner Image
+newman	Set up job	2026-12-05T06:56:57.1587411Z Image: ubuntu-24.04
+newman	Set up job	2026-12-05T06:56:57.1588226Z Version: 20261129.29.1
+newman	Set up job	2026-12-05T06:56:57.1589315Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+newman	Set up job	2026-12-05T06:56:57.1591077Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+newman	Set up job	2026-12-05T06:56:57.1592031Z ##[endgroup]
+newman	Set up job	2026-12-05T06:56:57.1593140Z ##[group]GITHUB_TOKEN Permissions
+newman	Set up job	2026-12-05T06:56:57.1595775Z Contents: read
+newman	Set up job	2026-12-05T06:56:57.1596417Z Metadata: read
+newman	Set up job	2026-12-05T06:56:57.1596961Z ##[endgroup]
+newman	Set up job	2026-12-05T06:56:57.1599604Z Secret source: Actions
+newman	Set up job	2026-12-05T06:56:57.1600480Z Cache mode: write
+newman	Set up job	2026-12-05T06:56:57.1601373Z Prepare workflow directory
+newman	Set up job	2026-12-05T06:56:57.2116427Z Prepare all required actions
+newman	Set up job	2026-12-05T06:56:57.2195670Z Getting action download info
+newman	Set up job	2026-12-05T06:56:57.3863681Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+newman	Set up job	2026-12-05T06:56:58.9900828Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+newman	Set up job	2026-12-05T06:56:59.1532307Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+newman	Set up job	2026-12-05T06:56:59.5082066Z Complete job name: newman
+newman	Run actions/checkout@v6	﻿2026-12-05T06:56:59.5806398Z ##[group]Run actions/checkout@v6
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5807843Z with:
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5808624Z   persist-credentials: false
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5809619Z   repository: nhatlank23/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5816051Z   token: ***
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5816792Z   ssh-strict: true
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5817736Z   ssh-user: git
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5818484Z   clean: true
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5819279Z   sparse-checkout-cone-mode: true
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5820151Z   fetch-depth: 1
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5820948Z   fetch-tags: false
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5821751Z   show-progress: true
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5822534Z   lfs: false
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5823262Z   submodules: false
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5824030Z   set-safe-directory: true
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5824903Z   allow-unsafe-pr-checkout: false
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5826040Z env:
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5826778Z   CI_REPORT_DIR: evidence/ci-current
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5827875Z   SUITE_MODE: demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:56:59.5828671Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.6963305Z Syncing repository: nhatlank23/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.6964840Z ##[group]Getting Git version info
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.6965267Z Working directory is '/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API'
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.6965942Z [command]/usr/bin/git version
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8719489Z git version 2.56.1
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8736319Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8748980Z Temporarily overriding HOME='/home/runner/work/_temp/886cd5e1-90a1-4af5-8437-a7d7be984fc6' before making global git config changes
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8750612Z Adding repository directory to the temporary git global config as a safe directory
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8753781Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8803319Z Deleting the contents of '/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API'
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8806298Z ##[group]Determining repository object format
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8807942Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8808768Z ##[group]Initializing the repository
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.8812760Z [command]/usr/bin/git init /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9773850Z hint: Using 'master' as the name for the initial branch. This default branch name
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9774652Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9775515Z hint: to use in all of your new repositories, which will suppress this warning,
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9775981Z hint: call:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9776253Z hint:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9776689Z hint: 	git config --global init.defaultBranch <name>
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9777072Z hint:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9777707Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9778298Z hint: 'development'. The just-created branch can be renamed via this command:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9778719Z hint:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9779087Z hint: 	git branch -m <name>
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9779373Z hint:
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9779751Z hint: Disable this message with "git config set advice.defaultBranchName false"
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9780385Z Initialized empty Git repository in /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git/
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9787409Z [command]/usr/bin/git remote add origin https://github.com/nhatlank23/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9851615Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9852229Z ##[group]Disabling automatic garbage collection
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9854220Z [command]/usr/bin/git config --local gc.auto 0
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9878273Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9878865Z ##[group]Setting up auth
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9879278Z Removing SSH command configuration
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9883256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+newman	Run actions/checkout@v6	2026-12-05T06:57:01.9909868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2144538Z Removing HTTP extra header
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2150978Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2176307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2322400Z Removing includeIf entries pointing to credentials config files
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2327440Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2353860Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2511919Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2541132Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git.path /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2564335Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2589866Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2615671Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2636351Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2636858Z ##[group]Fetching the repository
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.2643416Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d29cc9a0c6a072421270cb21e98c0ce0cab4766a:refs/remotes/origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5850212Z From https://github.com/nhatlank23/23120289_HW06_AI_API
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5852739Z  * [new ref]         d29cc9a0c6a072421270cb21e98c0ce0cab4766a -> origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5853909Z [command]/usr/bin/git branch --list --remote origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5887819Z   origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5894716Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5914185Z d29cc9a0c6a072421270cb21e98c0ce0cab4766a
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5916763Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5917363Z ##[group]Determining the checkout info
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5918289Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5921584Z [command]/usr/bin/git sparse-checkout disable
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5976827Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.5998589Z ##[group]Checking out the ref
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6001045Z [command]/usr/bin/git checkout --progress --force -B ci-demo-pass refs/remotes/origin/ci-demo-pass
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6212224Z Switched to a new branch 'ci-demo-pass'
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6219500Z branch 'ci-demo-pass' set up to track 'origin/ci-demo-pass'.
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6224304Z ##[endgroup]
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6262568Z [command]/usr/bin/git log -1 --format=%H
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6281331Z d29cc9a0c6a072421270cb21e98c0ce0cab4766a
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6288558Z ##[group]Removing auth
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6289116Z Removing SSH command configuration
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6291686Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6313619Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6465697Z Removing HTTP extra header
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6469351Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6490963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6635843Z Removing includeIf entries pointing to credentials config files
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6638974Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6667002Z includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6667894Z includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git/worktrees/*.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6668431Z includeif.gitdir:/github/workspace/.git.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6668939Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6673860Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6692271Z /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6699540Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git.path /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6729581Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git/worktrees/*.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6742672Z /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6749937Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6782909Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6800578Z /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6805208Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6828690Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6844819Z /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6850008Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.6873045Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.7016758Z Removing credentials config '/home/runner/work/_temp/git-credentials-7cbc8340-d184-4a8b-8f93-dc8e4bb996e3.config'
+newman	Run actions/checkout@v6	2026-12-05T06:57:02.7023130Z ##[endgroup]
+newman	Run actions/setup-node@v7	﻿2026-12-05T06:57:02.7211239Z ##[group]Run actions/setup-node@v7
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7211541Z with:
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7211761Z   node-version: 22.18.0
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7211989Z   cache: npm
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7212244Z   check-latest: false
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7212475Z   allow-alpha: false
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7214184Z   token: ***
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7214409Z   package-manager-cache: true
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7214661Z env:
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7214999Z   CI_REPORT_DIR: evidence/ci-current
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7215284Z   SUITE_MODE: demo-pass
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.7215532Z ##[endgroup]
+newman	Run actions/setup-node@v7	2026-12-05T06:57:02.8621403Z Attempting to download 22.18.0...
+newman	Run actions/setup-node@v7	2026-12-05T06:57:03.3840571Z Acquiring 22.18.0 - x64 from https://github.com/actions/node-versions/releases/download/22.18.0-16666198358/node-22.18.0-linux-x64.tar.gz
+newman	Run actions/setup-node@v7	2026-12-05T06:57:03.9406300Z Extracting ...
+newman	Run actions/setup-node@v7	2026-12-05T06:57:03.9544806Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/682c24aa-485d-4461-aaaf-4e0fe08a9af8 -f /home/runner/work/_temp/7f1714da-86ef-4d28-8016-c18bf0c0eaa7
+newman	Run actions/setup-node@v7	2026-12-05T06:57:04.9332855Z Adding to the cache ...
+newman	Run actions/setup-node@v7	2026-12-05T06:57:05.8987006Z ##[group]Environment details
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4264994Z node: v22.18.0
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4265340Z npm: 10.9.3
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4265638Z yarn: 1.22.22
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4266257Z ##[endgroup]
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4276930Z [command]/opt/hostedtoolcache/node/22.18.0/x64/bin/npm config get cache
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.4939872Z /home/runner/.npm
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.5484939Z Cache hit for: node-cache-Linux-x64-npm-9c82765f67f7c64d72e006d92b7a5e595ac69d75fe4cf9f650618c190f5aa149
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.8850338Z Received 30477193 of 30477193 (100.0%), 138.4 MBs/sec
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.8851132Z Cache Size: ~29 MB (30477193 B)
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.8864511Z [command]/usr/bin/tar -xf /home/runner/work/_temp/35a109bf-2ae2-46a1-9f01-93dca41e9bd7/cache.tzst -P -C /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API --use-compress-program unzstd
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.9433896Z Cache restored successfully
+newman	Run actions/setup-node@v7	2026-12-05T06:57:06.9450074Z Cache restored from key: node-cache-Linux-x64-npm-9c82765f67f7c64d72e006d92b7a5e595ac69d75fe4cf9f650618c190f5aa149
+newman	Verify and fetch pinned SUT	﻿2026-12-05T06:57:06.9588892Z ##[group]Run node scripts/prepare-ci-sut.cjs
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:06.9589395Z [36;1mnode scripts/prepare-ci-sut.cjs[0m
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7450734Z shell: /usr/bin/bash -e {0}
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7451068Z env:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7451303Z   CI_REPORT_DIR: evidence/ci-current
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7451603Z   SUITE_MODE: demo-pass
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7451893Z ##[endgroup]
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7736163Z hint: Using 'master' as the name for the initial branch. This default branch name
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7737150Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7738008Z hint: to use in all of your new repositories, which will suppress this warning,
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7738510Z hint: call:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7738794Z hint:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7739134Z hint: 	git config --global init.defaultBranch <name>
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7739421Z hint:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7739787Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7740314Z hint: 'development'. The just-created branch can be renamed via this command:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7740793Z hint:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7741023Z hint: 	git branch -m <name>
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7741305Z hint:
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.7741665Z hint: Disable this message with "git config set advice.defaultBranchName false"
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.9576129Z From https://github.com/ttbhanh/eshop-sut
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.9577043Z  * branch            85af3ba875c88283615e22cb108f13e2fccaf0e9 -> FETCH_HEAD
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.9720683Z HEAD is now at 85af3ba first upload
+newman	Verify and fetch pinned SUT	2026-12-05T06:57:07.9786988Z Verified SUT 85af3ba875c88283615e22cb108f13e2fccaf0e9
+newman	Install project and backend dependencies	﻿2026-12-05T06:57:07.9860661Z ##[group]Run npm ci
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9860997Z [36;1mnpm ci[0m
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9861353Z [36;1mnpm ci --prefix sut/eshop-sut/backend[0m
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9893021Z shell: /usr/bin/bash -e {0}
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9893337Z env:
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9893627Z   CI_REPORT_DIR: evidence/ci-current
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9893931Z   SUITE_MODE: demo-pass
+newman	Install project and backend dependencies	2026-12-05T06:57:07.9894163Z ##[endgroup]
+newman	Install project and backend dependencies	2026-12-05T06:57:09.0318912Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+newman	Install project and backend dependencies	2026-12-05T06:57:09.0536869Z npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+newman	Install project and backend dependencies	2026-12-05T06:57:09.0654153Z npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+newman	Install project and backend dependencies	2026-12-05T06:57:09.0670474Z npm warn deprecated har-validator@5.1.5: this library is no longer supported
+newman	Install project and backend dependencies	2026-12-05T06:57:09.1098276Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+newman	Install project and backend dependencies	2026-12-05T06:57:09.2312693Z npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+newman	Install project and backend dependencies	2026-12-05T06:57:09.2791343Z npm warn deprecated fstream@1.0.12: This package is no longer supported.
+newman	Install project and backend dependencies	2026-12-05T06:57:09.3845872Z npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+newman	Install project and backend dependencies	2026-12-05T06:57:09.3918796Z npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+newman	Install project and backend dependencies	2026-12-05T06:57:10.0654565Z npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1112883Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1113977Z added 366 packages, and audited 367 packages in 2s
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1114491Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1114658Z 93 packages are looking for funding
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1115087Z   run `npm fund` for details
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1304682Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1305841Z 28 vulnerabilities (14 moderate, 13 high, 1 critical)
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1306453Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1306827Z To address issues that do not require attention, run:
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1307360Z   npm audit fix
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1307965Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1308334Z To address all issues (including breaking changes), run:
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1309898Z   npm audit fix --force
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1310326Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.1310550Z Run `npm audit` for details.
+newman	Install project and backend dependencies	2026-12-05T06:57:10.5648727Z npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7825488Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7826620Z added 135 packages, and audited 136 packages in 590ms
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7826929Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7827266Z 36 packages are looking for funding
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7827745Z   run `npm fund` for details
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7938031Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7950787Z 5 vulnerabilities (1 moderate, 2 high, 2 critical)
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7951286Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7951578Z To address all issues, run:
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7952113Z   npm audit fix
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7952322Z 
+newman	Install project and backend dependencies	2026-12-05T06:57:10.7952519Z Run `npm audit` for details.
+newman	Initialize fixture and run Newman	﻿2026-12-05T06:57:10.8033204Z ##[group]Run node scripts/run-ci.cjs "$SUITE_MODE"
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8033638Z [36;1mnode scripts/run-ci.cjs "$SUITE_MODE"[0m
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8063271Z shell: /usr/bin/bash -e {0}
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8063927Z env:
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8064164Z   CI_REPORT_DIR: evidence/ci-current
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8064449Z   SUITE_MODE: demo-pass
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8064705Z ##[endgroup]
+newman	Initialize fixture and run Newman	2026-12-05T06:57:10.8361838Z CI evidence: /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API/evidence/ci-current/demo-pass-yAre1x
+newman	Initialize fixture and run Newman	2026-12-05T06:57:11.8872119Z fr-04: exit 0, requests 15
+newman	Initialize fixture and run Newman	2026-12-05T06:57:12.7519176Z fr-07: exit 0, requests 6
+newman	Initialize fixture and run Newman	2026-12-05T06:57:13.6026050Z fr-16: exit 0, requests 5
+newman	Upload filtered Newman evidence	﻿2026-12-05T06:57:13.6120017Z ##[group]Run actions/upload-artifact@v4
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6120356Z with:
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6120598Z   name: hw06-newman-47491524476-1
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6120890Z   path: evidence/ci-current/
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6121170Z   if-no-files-found: warn
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6121450Z   retention-days: 14
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6121742Z   compression-level: 6
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6121991Z   overwrite: false
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6122256Z   include-hidden-files: false
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6122527Z env:
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6122756Z   CI_REPORT_DIR: evidence/ci-current
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6123024Z   SUITE_MODE: demo-pass
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.6123249Z ##[endgroup]
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.7402815Z (node:2529) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.7403644Z (Use `node --trace-deprecation ...` to show where the warning was created)
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.7494482Z With the provided path, there will be 13 files uploaded
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.7495145Z Artifact name is valid!
+newman	Upload filtered Newman evidence	2026-12-05T06:57:13.7495658Z Root directory input is valid!
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.0050753Z Beginning upload of artifact content to blob storage
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.0350313Z (node:2529) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.1771740Z Uploaded bytes 37361
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.2139370Z Finished uploading artifact content to blob storage!
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.2148735Z SHA256 digest of uploaded artifact zip is 31a704875211d4a64720dd51729bfa2a9486e071d0d9ca382b29b8770e09329c
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.2149557Z Finalizing artifact upload
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.5324907Z Artifact hw06-newman-47491524476-1.zip successfully finalized. Artifact ID 15921000846
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.5325922Z Artifact hw06-newman-47491524476-1 has been successfully uploaded! Final size is 37361 bytes. Artifact ID is 15921000846
+newman	Upload filtered Newman evidence	2026-12-05T06:57:14.5328965Z Artifact download URL: https://github.com/nhatlank23/23120289_HW06_AI_API/actions/runs/47491524476/artifacts/15921000846
+newman	Clean disposable runtime	﻿2026-12-05T06:57:14.5438151Z ##[group]Run rm -rf -- evidence/raw
+newman	Clean disposable runtime	2026-12-05T06:57:14.5438528Z [36;1mrm -rf -- evidence/raw[0m
+newman	Clean disposable runtime	2026-12-05T06:57:14.5468355Z shell: /usr/bin/bash -e {0}
+newman	Clean disposable runtime	2026-12-05T06:57:14.5468714Z env:
+newman	Clean disposable runtime	2026-12-05T06:57:14.5469107Z   CI_REPORT_DIR: evidence/ci-current
+newman	Clean disposable runtime	2026-12-05T06:57:14.5469430Z   SUITE_MODE: demo-pass
+newman	Clean disposable runtime	2026-12-05T06:57:14.5469701Z ##[endgroup]
+newman	Post Run actions/setup-node@v7	﻿2026-12-05T06:57:14.5598383Z Post job cleanup.
+newman	Post Run actions/setup-node@v7	2026-12-05T06:57:14.6464963Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-9c82765f67f7c64d72e006d92b7a5e595ac69d75fe4cf9f650618c190f5aa149, not saving cache.
+newman	Post Run actions/checkout@v6	﻿2026-12-05T06:57:14.6559982Z Post job cleanup.
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7191237Z [command]/usr/bin/git version
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7227166Z git version 2.56.1
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7260052Z Temporarily overriding HOME='/home/runner/work/_temp/358508f8-fefe-446f-b71d-7e9015b99416' before making global git config changes
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7261825Z Adding repository directory to the temporary git global config as a safe directory
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7266102Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/23120289_HW06_AI_API/23120289_HW06_AI_API
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7295656Z Removing SSH command configuration
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7318994Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7329780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7500639Z Removing HTTP extra header
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7501447Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7512319Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7676012Z Removing includeIf entries pointing to credentials config files
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7684124Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+newman	Post Run actions/checkout@v6	2026-12-05T06:57:14.7729010Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+newman	Complete job	﻿2026-12-05T06:57:14.8127427Z Cleaning up orphan processes
+newman	Complete job	2026-12-05T06:57:14.8413290Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

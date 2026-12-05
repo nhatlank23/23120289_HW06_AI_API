@@ -1,0 +1,58 @@
+{
+  "mode": "demo-pass",
+  "sutSha": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "projectSha": "d29cc9a0c6a072421270cb21e98c0ce0cab4766a",
+  "startedAt": "2026-12-05T06:57:10.836Z",
+  "runs": [
+    {
+      "label": "fr-04",
+      "selected": [
+        "FR04-002"
+      ],
+      "exitCode": 0,
+      "requests": 15,
+      "assertions": {
+        "total": 21,
+        "pending": 0,
+        "failed": 0
+      },
+      "failures": [],
+      "newmanExitCode": 0,
+      "preflightRequests": 1
+    },
+    {
+      "label": "fr-07",
+      "selected": [
+        "FR07-001"
+      ],
+      "exitCode": 0,
+      "requests": 6,
+      "assertions": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "failures": [],
+      "newmanExitCode": 0,
+      "preflightRequests": 1
+    },
+    {
+      "label": "fr-16",
+      "selected": [
+        "FR16-001"
+      ],
+      "exitCode": 0,
+      "requests": 5,
+      "assertions": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "failures": [],
+      "newmanExitCode": 0,
+      "preflightRequests": 1
+    }
+  ],
+  "exitCode": 0,
+  "finishedAt": "2026-12-05T06:57:13.602Z"
+}

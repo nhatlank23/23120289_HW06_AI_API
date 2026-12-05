@@ -1,0 +1,85 @@
+{
+  "generatedBy": "Sanitized projection of real Newman results",
+  "newmanExitCode": 0,
+  "startedAt": "2026-12-05T06:57:12.925Z",
+  "finishedAt": "2026-12-05T06:57:13.589Z",
+  "preflightRequests": 1,
+  "requests": 5,
+  "assertions": {
+    "total": 5,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "SETUP · admin login",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: ordinary seeded admin login",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · category fixture",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: category 1 in seed",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-001 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-001 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-001 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}
