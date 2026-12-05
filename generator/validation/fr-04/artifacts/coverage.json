@@ -1,0 +1,66 @@
+{
+  "techniques": {
+    "DOMAIN": {
+      "applicability": "APPLICABLE",
+      "reason": "Distinct partitions; only sourced behavior becomes an oracle.",
+      "caseIds": [
+        "FR04-001",
+        "FR04-002",
+        "FR04-003",
+        "FR04-006"
+      ]
+    },
+    "STATE_TRANSITION": {
+      "applicability": "APPLICABLE",
+      "reason": "Fresh/seeded state and authorized follow-up read define observation.",
+      "caseIds": [
+        "FR04-004"
+      ]
+    },
+    "SECURITY": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive authentication/ownership requirements where applicable.",
+      "caseIds": [
+        "FR04-005"
+      ]
+    },
+    "SCHEMA": {
+      "applicability": "NOT_SPECIFIED",
+      "reason": "Target response schema is not documented. Record observations, no contract asserted.",
+      "caseIds": []
+    }
+  },
+  "security": {
+    "SEC-01": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Credential storage is not the target path."
+    },
+    "SEC-02": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive no-credential state check; exact status is unresolved."
+    },
+    "SEC-03": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Admin role does not apply on this self-service route."
+    },
+    "SEC-04": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Rendered UI is outside this endpoint test."
+    },
+    "SEC-05": {
+      "applicability": "APPLICABLE",
+      "reason": "Database binding reviewed statically in scope; not counted as dynamic assurance."
+    },
+    "SEC-06": {
+      "applicability": "APPLICABLE",
+      "reason": "Check declared profile rules in source review; no role-altering request."
+    },
+    "SEC-07": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "OTP flow is separate."
+    }
+  },
+  "missingOracles": [
+    "FR04-006"
+  ]
+}

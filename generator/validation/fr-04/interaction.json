@@ -1,0 +1,8 @@
+{
+  "tool": "OpenAI Codex Desktop (exact model UNKNOWN)",
+  "timestamp": "2026-12-05T06:35:49.125Z",
+  "timestampMeaning": "Observed time of agent review output recording; original prompt send time UNKNOWN",
+  "promptRef": "generator/validation/stage-instructions.md and generator/validation/fr-04/packet.json",
+  "outputRef": "generator/validation/fr-04/analysis.json; generator/validation/fr-04/draft.json; generator/validation/fr-04/review.json",
+  "provenance": "AI_AGENT"
+}

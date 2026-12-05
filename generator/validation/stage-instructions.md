@@ -1,0 +1,3 @@
+# Actual validation instructions
+
+For each prepared target at the pinned EShop revision, read the endpoint lines in packet.json and the relevant SRS lines. Generate six distinct fresh draft scenarios using the Domain, State, Security and Schema applicability phases. Include a defensible state oracle only when supported by a located requirement. Do not infer an exact HTTP status, response schema or undocumented error mechanism. Use harmless inputs and local demo fixture descriptions. Leave one or more real contract gaps unresolved. Review each case against the cited source, separate AI verdicts from Human Audit, and export a candidate with traceable steps corrections. Do not access live SUT or overwrite the assignment's canonical cases.

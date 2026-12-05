@@ -1,0 +1,52 @@
+[
+  {
+    "conditionId": "V-PHONE11",
+    "status": "VALID",
+    "reason": "FR-04 states the upper phone length and leading zero; scoped read-back can verify it.",
+    "correction": "Check exactly the phone value for this partition.",
+    "steps": [
+      "Capture and compare the phone only after verifying account identity."
+    ]
+  },
+  {
+    "conditionId": "V-PHONE9",
+    "status": "VALID",
+    "reason": "Nine digits fails the documented length predicate. Whole-profile rollback is unspecified.",
+    "correction": "Do not assert unrelated field rollback.",
+    "steps": [
+      "Compare the stored phone against the invalid submitted string."
+    ]
+  },
+  {
+    "conditionId": "V-PHONEPREFIX",
+    "status": "VALID",
+    "reason": "The fixture isolates prefix while holding 11-digit length.",
+    "correction": "Keep error body and status observational.",
+    "steps": []
+  },
+  {
+    "conditionId": "V-NAME-TRANS",
+    "status": "VALID",
+    "reason": "The owner may update name. The supplied unchanged fields are explicit and snapshot-backed.",
+    "correction": "Preserve literal setup equality for unchanged values.",
+    "steps": [
+      "Record the original three-field profile before using its unchanged fields."
+    ]
+  },
+  {
+    "conditionId": "V-MISSING-AUTH",
+    "status": "VALID",
+    "reason": "SEC-02 supports the no-write assertion; a no-op does not prove a response denied access.",
+    "correction": "Scope VALID to the state-only oracle.",
+    "steps": [
+      "Treat a missing or mismatched read-back as a fixture error."
+    ]
+  },
+  {
+    "conditionId": "V-NULL-PHONE",
+    "status": "INCOMPLETE",
+    "reason": "SRS does not resolve null versus clear versus reject.",
+    "correction": "Keep null as observation only.",
+    "steps": []
+  }
+]

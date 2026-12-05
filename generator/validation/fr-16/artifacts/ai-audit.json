@@ -1,0 +1,22 @@
+{
+  "tool": "OpenAI Codex Desktop (exact model UNKNOWN)",
+  "timestamp": "2026-12-05T06:35:49.146Z",
+  "timestampMeaning": "Observed time of agent review output recording; original prompt send time UNKNOWN",
+  "promptRef": "generator/validation/stage-instructions.md and generator/validation/fr-16/packet.json",
+  "outputRef": "generator/validation/fr-16/analysis.json; generator/validation/fr-16/draft.json; generator/validation/fr-16/review.json",
+  "provenance": "AI_AGENT",
+  "target": "POST /api/admin/import-products",
+  "preparedAt": "2026-12-05T06:34:26.934Z",
+  "builtAt": "2026-12-05T06:36:17.986Z",
+  "humanReview": "PENDING",
+  "sources": {
+    "spec": {
+      "file": "sut/eshop-sut/api_specification.md",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    },
+    "context": {
+      "file": "sut/eshop-sut/README.md",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    }
+  }
+}

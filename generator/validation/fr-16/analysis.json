@@ -1,0 +1,102 @@
+{
+  "summary": "Validation-only analysis of fr-16 based on the EShop API declaration and SRS. No exact target HTTP code is established.",
+  "facts": [
+    {
+      "id": "J",
+      "line": 173,
+      "claim": "Admin APIs require an admin session and Bearer token",
+      "kind": "SPEC_DEFINED",
+      "source": "spec"
+    },
+    {
+      "id": "A",
+      "line": 202,
+      "claim": "Admin imports one or more products through FR-16",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "N",
+      "line": 208,
+      "claim": "Name must not be empty",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "P",
+      "line": 209,
+      "claim": "Price must be a positive number",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "R",
+      "line": 210,
+      "claim": "Any row error rolls back the entire batch",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "S",
+      "line": 279,
+      "claim": "Protected API requires valid JWT",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "U-DUP",
+      "line": 209,
+      "claim": "Duplicate-product policy is not defined in the FR-16 validation rules",
+      "kind": "UNKNOWN",
+      "source": "context"
+    }
+  ],
+  "coverage": {
+    "DOMAIN": {
+      "applicability": "APPLICABLE",
+      "reason": "Distinct partitions; only sourced behavior becomes an oracle."
+    },
+    "STATE_TRANSITION": {
+      "applicability": "APPLICABLE",
+      "reason": "Fresh/seeded state and authorized follow-up read define observation."
+    },
+    "SECURITY": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive authentication/ownership requirements where applicable."
+    },
+    "SCHEMA": {
+      "applicability": "NOT_SPECIFIED",
+      "reason": "Target response schema is not documented. Record observations, no contract asserted."
+    }
+  },
+  "security": {
+    "SEC-01": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Credential storage is not the target path."
+    },
+    "SEC-02": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive no-credential state check; exact status is unresolved."
+    },
+    "SEC-03": {
+      "applicability": "APPLICABLE",
+      "reason": "Admin requirement assessed statically; ordinary authorized test only."
+    },
+    "SEC-04": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Rendered UI is outside this endpoint test."
+    },
+    "SEC-05": {
+      "applicability": "APPLICABLE",
+      "reason": "Prepared binding is a static requirement, not inferred from one request."
+    },
+    "SEC-06": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Profile role rule is outside this target."
+    },
+    "SEC-07": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "OTP flow is separate."
+    }
+  }
+}

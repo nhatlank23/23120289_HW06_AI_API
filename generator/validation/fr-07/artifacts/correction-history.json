@@ -1,0 +1,46 @@
+[
+  {
+    "caseId": "FR07-002",
+    "field": "steps",
+    "original": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "corrected": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state.",
+      "Verify one line with quantity 1 before the tested add."
+    ],
+    "reason": "A seeded line and repeat add directly cover FR-07's sum rule.",
+    "evidence": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ]
+  },
+  {
+    "caseId": "FR07-003",
+    "field": "steps",
+    "original": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "corrected": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state.",
+      "Confirm one line with quantity 3 before the tested add."
+    ],
+    "reason": "Reverse operands check the initial-versus-increment roles without reusing the preceding seed arrangement.",
+    "evidence": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ]
+  }
+]

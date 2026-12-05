@@ -1,0 +1,70 @@
+{
+  "target": "POST /api/cart",
+  "frId": "FR-07",
+  "studentId": "23120289",
+  "count": 6,
+  "preparedAt": "2026-12-05T06:34:26.424Z",
+  "sources": {
+    "spec": {
+      "file": "sut/eshop-sut/api_specification.md",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    },
+    "context": {
+      "file": "sut/eshop-sut/README.md",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    }
+  },
+  "route": {
+    "line": 118,
+    "section": [
+      [
+        117,
+        "### 4.2 Thêm vào giỏ hàng"
+      ],
+      [
+        118,
+        "- **Endpoint:** `POST /api/cart`"
+      ],
+      [
+        119,
+        "- **Body (JSON):** "
+      ],
+      [
+        120,
+        "  ```json"
+      ],
+      [
+        121,
+        "  {"
+      ],
+      [
+        122,
+        "    \"id\": 1,"
+      ],
+      [
+        123,
+        "    \"name\": \"Sản phẩm A\","
+      ],
+      [
+        124,
+        "    \"price\": 100000,"
+      ],
+      [
+        125,
+        "    \"quantity\": 2"
+      ],
+      [
+        126,
+        "  }"
+      ],
+      [
+        127,
+        "  ```"
+      ],
+      [
+        128,
+        ""
+      ]
+    ]
+  }
+}

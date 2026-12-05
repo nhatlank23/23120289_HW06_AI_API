@@ -1,0 +1,58 @@
+[
+  {
+    "caseId": "FR16-002",
+    "field": "steps",
+    "original": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "corrected": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state.",
+      "Compare catalog entries sorted by stable ID, ignoring response ordering."
+    ],
+    "reason": "A single zero-price row is invalid by FR-16 and its batch must not write.",
+    "evidence": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:209 — Price must be a positive number"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:210 — Any row error rolls back the entire batch"
+      }
+    ]
+  },
+  {
+    "caseId": "FR16-004",
+    "field": "steps",
+    "original": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "corrected": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state.",
+      "Verify this order has not already inserted Gen-Ref-C."
+    ],
+    "reason": "Invalid first row measures whether processing later rows persists despite a prior error.",
+    "evidence": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:208 — Name must not be empty"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:209 — Price must be a positive number"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:210 — Any row error rolls back the entire batch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "target": "POST /api/admin/import-products",
+  "frId": "FR-16",
+  "studentId": "23120289",
+  "count": 6,
+  "preparedAt": "2026-12-05T06:34:26.934Z",
+  "sources": {
+    "spec": {
+      "file": "sut/eshop-sut/api_specification.md",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    },
+    "context": {
+      "file": "sut/eshop-sut/README.md",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    }
+  },
+  "route": {
+    "line": 185,
+    "section": [
+      [
+        184,
+        "### 6.3 Import Sản phẩm từ CSV (JSON Array)"
+      ],
+      [
+        185,
+        "- **Endpoint:** `POST /api/admin/import-products`"
+      ],
+      [
+        186,
+        "- **Body (JSON):**"
+      ],
+      [
+        187,
+        "  ```json"
+      ],
+      [
+        188,
+        "  {"
+      ],
+      [
+        189,
+        "    \"products\": ["
+      ],
+      [
+        190,
+        "      {"
+      ],
+      [
+        191,
+        "        \"name\": \"SP 1\","
+      ],
+      [
+        192,
+        "        \"price\": 10000,"
+      ],
+      [
+        193,
+        "        \"description\": \"Mô tả 1\","
+      ],
+      [
+        194,
+        "        \"imageUrl\": \"\","
+      ],
+      [
+        195,
+        "        \"category_id\": 1"
+      ],
+      [
+        196,
+        "      }"
+      ],
+      [
+        197,
+        "    ]"
+      ],
+      [
+        198,
+        "  }"
+      ],
+      [
+        199,
+        "  ```"
+      ],
+      [
+        200,
+        ""
+      ]
+    ]
+  }
+}

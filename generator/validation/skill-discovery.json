@@ -1,0 +1,48 @@
+{
+  "method": "skills/list",
+  "scope": [
+    {
+      "name": "ai-audit-logger",
+      "path": "N:\\hw6\\.agents\\skills\\ai-audit-logger\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "api-spec-analyzer",
+      "path": "N:\\hw6\\.agents\\skills\\api-spec-analyzer\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "api-test-executor",
+      "path": "N:\\hw6\\.agents\\skills\\api-test-executor\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "api-test-generator",
+      "path": "N:\\hw6\\.agents\\skills\\api-test-generator\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "api-test-generator-orchestrator",
+      "path": "N:\\hw6\\.agents\\skills\\api-test-generator-orchestrator\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "api-test-reviewer",
+      "path": "N:\\hw6\\.agents\\skills\\api-test-reviewer\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    },
+    {
+      "name": "postman-test-builder",
+      "path": "N:\\hw6\\.agents\\skills\\postman-test-builder\\SKILL.md",
+      "scope": "repo",
+      "enabled": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,66 @@
+{
+  "techniques": {
+    "DOMAIN": {
+      "applicability": "APPLICABLE",
+      "reason": "Distinct partitions; only sourced behavior becomes an oracle.",
+      "caseIds": [
+        "FR16-001",
+        "FR16-002",
+        "FR16-006"
+      ]
+    },
+    "STATE_TRANSITION": {
+      "applicability": "APPLICABLE",
+      "reason": "Fresh/seeded state and authorized follow-up read define observation.",
+      "caseIds": [
+        "FR16-003",
+        "FR16-004"
+      ]
+    },
+    "SECURITY": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive authentication/ownership requirements where applicable.",
+      "caseIds": [
+        "FR16-005"
+      ]
+    },
+    "SCHEMA": {
+      "applicability": "NOT_SPECIFIED",
+      "reason": "Target response schema is not documented. Record observations, no contract asserted.",
+      "caseIds": []
+    }
+  },
+  "security": {
+    "SEC-01": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Credential storage is not the target path."
+    },
+    "SEC-02": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive no-credential state check; exact status is unresolved."
+    },
+    "SEC-03": {
+      "applicability": "APPLICABLE",
+      "reason": "Admin requirement assessed statically; ordinary authorized test only."
+    },
+    "SEC-04": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Rendered UI is outside this endpoint test."
+    },
+    "SEC-05": {
+      "applicability": "APPLICABLE",
+      "reason": "Prepared binding is a static requirement, not inferred from one request."
+    },
+    "SEC-06": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Profile role rule is outside this target."
+    },
+    "SEC-07": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "OTP flow is separate."
+    }
+  },
+  "missingOracles": [
+    "FR16-006"
+  ]
+}

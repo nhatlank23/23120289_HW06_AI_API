@@ -1,0 +1,355 @@
+[
+  {
+    "id": "FR07-001",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-FIRST",
+    "objective": "Add a real product to an empty cart with quantity 1",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/api_specification.md:119 — Add request body is given as a JSON example"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "One line for id 2 with quantity 1",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-002",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "V-DUP13",
+    "objective": "Add quantity 3 against one existing unit",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state. Seed one unit with an earlier authorized add."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 3
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "One line for id 2 with quantity 4",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-003",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "V-DUP31",
+    "objective": "Add one against a different preexisting quantity",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state. Seed quantity 3 in a single previous request."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "One line for id 2 with quantity 4",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-004",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "V-DUP-MIX",
+    "objective": "Verify merge with a second product present",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:96 — Repeated adds increase quantity on one line"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state. Seed both products with quantity 1 in separate earlier requests."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 2
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "One line for id 2 with quantity 3; separate seeded id 1 line quantity 1 remains",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-005",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "V-NO-TOKEN",
+    "objective": "Check cart state remains empty with no credential",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/api_specification.md:112 — Cart API uses a Bearer token"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:279 — Protected API requires valid JWT"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": 1
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "With valid read-back credentials, A remains empty",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR07-006",
+    "frId": "FR-07",
+    "endpoint": "/api/cart",
+    "method": "POST",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-QSTR",
+    "objective": "Observe quantity string coercion",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/api_specification.md:119 — Add request body is given as a JSON example"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "sut/eshop-sut/api_specification.md:126 — String quantity coercion is not specified"
+      }
+    ],
+    "preconditions": [
+      "Fresh ordinary demo account and catalog fixture id 2; GET cart verifies state."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "id": 2,
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": 28000000,
+          "quantity": "02"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "No documented coercion or rejection for string quantity."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]

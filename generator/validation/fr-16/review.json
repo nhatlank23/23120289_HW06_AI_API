@@ -1,0 +1,48 @@
+[
+  {
+    "conditionId": "V-ONE",
+    "status": "VALID",
+    "reason": "One is positive and no different minimum is specified.",
+    "correction": "Assert the qualifying row appears, preserve the baseline.",
+    "steps": []
+  },
+  {
+    "conditionId": "V-ZERO",
+    "status": "VALID",
+    "reason": "A single zero-price row is invalid by FR-16 and its batch must not write.",
+    "correction": "Compare full catalog snapshots.",
+    "steps": [
+      "Compare catalog entries sorted by stable ID, ignoring response ordering."
+    ]
+  },
+  {
+    "conditionId": "V-MIX-END",
+    "status": "VALID",
+    "reason": "Mixed-row failure in this order distinguishes partial persistence after a successful row.",
+    "correction": "Verify the empty-name row is the only invalid fixture.",
+    "steps": []
+  },
+  {
+    "conditionId": "V-MIX-START",
+    "status": "VALID",
+    "reason": "Invalid first row measures whether processing later rows persists despite a prior error.",
+    "correction": "Use a fresh snapshot and separate fixture names.",
+    "steps": [
+      "Verify this order has not already inserted Gen-Ref-C."
+    ]
+  },
+  {
+    "conditionId": "V-NO-SESSION",
+    "status": "VALID",
+    "reason": "Admin-auth rule supports unchanged state when no token is sent, independent of response wording.",
+    "correction": "Keep bearer token only on measurement setup where required.",
+    "steps": []
+  },
+  {
+    "conditionId": "V-DUP",
+    "status": "INCOMPLETE",
+    "reason": "Policy for repeated equal rows is unspecified.",
+    "correction": "Keep state and report keys observational; do not assume duplicate rejection.",
+    "steps": []
+  }
+]

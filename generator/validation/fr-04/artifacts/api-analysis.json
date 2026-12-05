@@ -1,0 +1,88 @@
+{
+  "summary": "Validation-only analysis of fr-04 based on the EShop API declaration and SRS. No exact target HTTP code is established.",
+  "facts": [
+    {
+      "id": "A",
+      "line": 64,
+      "claim": "Authenticated owner can update name, phone and default delivery address",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "P",
+      "line": 65,
+      "claim": "Phone begins with 0 and contains 10–11 digits",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "O",
+      "line": 67,
+      "claim": "Users may update their own profile",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "S",
+      "line": 279,
+      "claim": "Protected API requires valid JWT",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "U-NULL",
+      "line": 65,
+      "claim": "Null and clearing behavior not stated",
+      "kind": "UNKNOWN",
+      "source": "context"
+    }
+  ],
+  "coverage": {
+    "DOMAIN": {
+      "applicability": "APPLICABLE",
+      "reason": "Distinct partitions; only sourced behavior becomes an oracle."
+    },
+    "STATE_TRANSITION": {
+      "applicability": "APPLICABLE",
+      "reason": "Fresh/seeded state and authorized follow-up read define observation."
+    },
+    "SECURITY": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive authentication/ownership requirements where applicable."
+    },
+    "SCHEMA": {
+      "applicability": "NOT_SPECIFIED",
+      "reason": "Target response schema is not documented. Record observations, no contract asserted."
+    }
+  },
+  "security": {
+    "SEC-01": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Credential storage is not the target path."
+    },
+    "SEC-02": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive no-credential state check; exact status is unresolved."
+    },
+    "SEC-03": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Admin role does not apply on this self-service route."
+    },
+    "SEC-04": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Rendered UI is outside this endpoint test."
+    },
+    "SEC-05": {
+      "applicability": "APPLICABLE",
+      "reason": "Database binding reviewed statically in scope; not counted as dynamic assurance."
+    },
+    "SEC-06": {
+      "applicability": "APPLICABLE",
+      "reason": "Check declared profile rules in source review; no role-altering request."
+    },
+    "SEC-07": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "OTP flow is separate."
+    }
+  }
+}

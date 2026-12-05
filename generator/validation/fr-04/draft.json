@@ -1,0 +1,272 @@
+[
+  {
+    "conditionId": "V-PHONE11",
+    "scenario": "full valid 11-digit boundary",
+    "objective": "Accept an 11-digit phone starting with zero",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "P",
+      "A"
+    ],
+    "oracleFactIds": [
+      "P",
+      "A"
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET for the same user shows the submitted 11-digit phone",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-PHONE9",
+    "scenario": "nine-digit below the minimum",
+    "objective": "Check the adjacent invalid length partition",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "P"
+    ],
+    "oracleFactIds": [
+      "P"
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "093210987"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Nine-digit value is not stored verbatim",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-PHONEPREFIX",
+    "scenario": "eleven digits, wrong prefix",
+    "objective": "Check an otherwise well-sized phone without zero prefix",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "P"
+    ],
+    "oracleFactIds": [
+      "P"
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "19321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Value missing required leading zero is not stored verbatim",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-NAME-TRANS",
+    "scenario": "existing profile, name changes only",
+    "objective": "Verify a normal owner update from a saved profile",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "factIds": [
+      "A",
+      "O"
+    ],
+    "oracleFactIds": [
+      "A",
+      "O"
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token. Baseline phone and address equal the values in the request."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo Updated",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "After read-back, A has the submitted name and the unchanged address and phone supplied from baseline",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-MISSING-AUTH",
+    "scenario": "no Authorization; payload differs from baseline",
+    "objective": "Verify no profile write without credentials",
+    "techniques": [
+      "SECURITY"
+    ],
+    "factIds": [
+      "A",
+      "O",
+      "S"
+    ],
+    "oracleFactIds": [
+      "A",
+      "O",
+      "S"
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token. Use a different name in the saved snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Authorized read-back of A shows unchanged three-field snapshot",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-NULL-PHONE",
+    "scenario": "explicit null phone",
+    "objective": "Observe explicit null phone semantics",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "P",
+      "U-NULL"
+    ],
+    "oracleFactIds": [],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": null
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Neither clearing nor nullability is specified."
+    }
+  }
+]

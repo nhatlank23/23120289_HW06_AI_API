@@ -1,0 +1,357 @@
+[
+  {
+    "id": "FR04-001",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-PHONE11",
+    "objective": "Accept an 11-digit phone starting with zero",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:65 — Phone begins with 0 and contains 10–11 digits"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:64 — Authenticated owner can update name, phone and default delivery address"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "GET for the same user shows the submitted 11-digit phone",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-002",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-PHONE9",
+    "objective": "Check the adjacent invalid length partition",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:65 — Phone begins with 0 and contains 10–11 digits"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "093210987"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Nine-digit value is not stored verbatim",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-003",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-PHONEPREFIX",
+    "objective": "Check an otherwise well-sized phone without zero prefix",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:65 — Phone begins with 0 and contains 10–11 digits"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "19321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Value missing required leading zero is not stored verbatim",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-004",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "conditionId": "V-NAME-TRANS",
+    "objective": "Verify a normal owner update from a saved profile",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:64 — Authenticated owner can update name, phone and default delivery address"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:67 — Users may update their own profile"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token. Baseline phone and address equal the values in the request."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo Updated",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "After read-back, A has the submitted name and the unchanged address and phone supplied from baseline",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-005",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "SECURITY"
+    ],
+    "conditionId": "V-MISSING-AUTH",
+    "objective": "Verify no profile write without credentials",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:64 — Authenticated owner can update name, phone and default delivery address"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:67 — Users may update their own profile"
+      },
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:279 — Protected API requires valid JWT"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token. Use a different name in the saved snapshot."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": "09321098765"
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Authorized read-back of A shows unchanged three-field snapshot",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  {
+    "id": "FR04-006",
+    "frId": "FR-04",
+    "endpoint": "/api/users/me",
+    "method": "PUT",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "conditionId": "V-NULL-PHONE",
+    "objective": "Observe explicit null phone semantics",
+    "references": [
+      {
+        "kind": "SPEC_DEFINED",
+        "source": "sut/eshop-sut/README.md:65 — Phone begins with 0 and contains 10–11 digits"
+      },
+      {
+        "kind": "UNKNOWN",
+        "source": "sut/eshop-sut/README.md:65 — Null and clearing behavior not stated"
+      }
+    ],
+    "preconditions": [
+      "Fresh demo owner with known three-field profile and a valid independent read-back token."
+    ],
+    "request": {
+      "headers": {
+        "X-Student-Id": "23120289",
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "name": "Lan Demo",
+          "shipping_address": "31 Đường Mẫu",
+          "phone": null
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "Neither clearing nor nullability is specified."
+    },
+    "priority": "MEDIUM",
+    "origin": "AI_GENERATED",
+    "audit": {
+      "status": "PENDING"
+    },
+    "execution": {
+      "status": "NOT_RUN"
+    }
+  }
+]

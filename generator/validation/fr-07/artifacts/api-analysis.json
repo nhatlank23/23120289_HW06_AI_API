@@ -1,0 +1,88 @@
+{
+  "summary": "Validation-only analysis of fr-07 based on the EShop API declaration and SRS. No exact target HTTP code is established.",
+  "facts": [
+    {
+      "id": "J",
+      "line": 112,
+      "claim": "Cart API uses a Bearer token",
+      "kind": "SPEC_DEFINED",
+      "source": "spec"
+    },
+    {
+      "id": "E",
+      "line": 119,
+      "claim": "Add request body is given as a JSON example",
+      "kind": "SPEC_DEFINED",
+      "source": "spec"
+    },
+    {
+      "id": "M",
+      "line": 96,
+      "claim": "Repeated adds increase quantity on one line",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "S",
+      "line": 279,
+      "claim": "Protected API requires valid JWT",
+      "kind": "SPEC_DEFINED",
+      "source": "context"
+    },
+    {
+      "id": "U-Q",
+      "line": 126,
+      "claim": "String quantity coercion is not specified",
+      "kind": "UNKNOWN",
+      "source": "spec"
+    }
+  ],
+  "coverage": {
+    "DOMAIN": {
+      "applicability": "APPLICABLE",
+      "reason": "Distinct partitions; only sourced behavior becomes an oracle."
+    },
+    "STATE_TRANSITION": {
+      "applicability": "APPLICABLE",
+      "reason": "Fresh/seeded state and authorized follow-up read define observation."
+    },
+    "SECURITY": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive authentication/ownership requirements where applicable."
+    },
+    "SCHEMA": {
+      "applicability": "NOT_SPECIFIED",
+      "reason": "Target response schema is not documented. Record observations, no contract asserted."
+    }
+  },
+  "security": {
+    "SEC-01": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Credential storage is not the target path."
+    },
+    "SEC-02": {
+      "applicability": "APPLICABLE",
+      "reason": "Defensive no-credential state check; exact status is unresolved."
+    },
+    "SEC-03": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Admin role does not apply on this self-service route."
+    },
+    "SEC-04": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Rendered UI is outside this endpoint test."
+    },
+    "SEC-05": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Static verification only if persistent query is part of the target."
+    },
+    "SEC-06": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Profile role rule is outside this target."
+    },
+    "SEC-07": {
+      "applicability": "NOT_APPLICABLE",
+      "reason": "OTP flow is separate."
+    }
+  }
+}

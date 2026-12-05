@@ -1,0 +1,335 @@
+[
+  {
+    "conditionId": "V-ONE",
+    "scenario": "positive price boundary",
+    "objective": "Persist one valid row with price 1",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "A",
+      "P"
+    ],
+    "oracleFactIds": [
+      "A",
+      "P"
+    ],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "Gen-Ref-A",
+              "price": 1,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Catalog grows by one row, Gen-Ref-A price 1",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-ZERO",
+    "scenario": "zero price on a single row",
+    "objective": "Reject a non-positive value at the numeric boundary",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "P",
+      "R"
+    ],
+    "oracleFactIds": [
+      "P",
+      "R"
+    ],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "Gen-Zero",
+              "price": 0,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Catalog is unchanged after the invalid batch",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-MIX-END",
+    "scenario": "valid row before empty name",
+    "objective": "Observe all-or-nothing with invalid last row",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "factIds": [
+      "N",
+      "P",
+      "R"
+    ],
+    "oracleFactIds": [
+      "N",
+      "P",
+      "R"
+    ],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "Gen-Ref-B",
+              "price": 10,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            },
+            {
+              "name": "",
+              "price": 11,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Catalog is identical before and after the batch",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-MIX-START",
+    "scenario": "empty name before valid row",
+    "objective": "Observe all-or-nothing with invalid first row",
+    "techniques": [
+      "STATE_TRANSITION"
+    ],
+    "factIds": [
+      "N",
+      "P",
+      "R"
+    ],
+    "oracleFactIds": [
+      "N",
+      "P",
+      "R"
+    ],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "",
+              "price": 12,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            },
+            {
+              "name": "Gen-Ref-C",
+              "price": 13,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Catalog is identical before and after the batch",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-NO-SESSION",
+    "scenario": "ordinary request with Authorization omitted",
+    "objective": "Check no catalog write without credentials",
+    "techniques": [
+      "SECURITY"
+    ],
+    "factIds": [
+      "J",
+      "S"
+    ],
+    "oracleFactIds": [
+      "J",
+      "S"
+    ],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "Gen-No-Session",
+              "price": 15,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": "Read-back catalog has no new row and remains unchanged",
+      "unknownReason": "Exact HTTP status and response schema are unspecified for this route."
+    }
+  },
+  {
+    "conditionId": "V-DUP",
+    "scenario": "identical rows in same batch",
+    "objective": "Observe same row twice without inventing a duplicate policy",
+    "techniques": [
+      "DOMAIN"
+    ],
+    "factIds": [
+      "A",
+      "U-DUP"
+    ],
+    "oracleFactIds": [],
+    "preconditions": [
+      "Isolated SQLite catalog with verified category 1 and a normal seed-admin session; save pre-import catalog snapshot."
+    ],
+    "request": {
+      "headers": {
+        "Authorization": "Bearer {{fixtureToken}}",
+        "Content-Type": "application/json"
+      },
+      "path": {},
+      "query": {},
+      "body": {
+        "mode": "json",
+        "value": {
+          "products": [
+            {
+              "name": "Gen-Dup",
+              "price": 17,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            },
+            {
+              "name": "Gen-Dup",
+              "price": 17,
+              "category_id": 1,
+              "description": "Synthetic generator validation",
+              "imageUrl": ""
+            }
+          ]
+        }
+      }
+    },
+    "steps": [
+      "Verify fixtures and snapshot before the target request.",
+      "Send the target request on the isolated authorized SUT if approved later.",
+      "Read back the profile, cart, or catalog as appropriate and record the observed state."
+    ],
+    "expected": {
+      "httpStatus": null,
+      "response": null,
+      "state": null,
+      "unknownReason": "No documented uniqueness key or deduplication behavior."
+    }
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "observedAt": "2026-12-05T06:37:07.618Z",
+  "positive": [
+    {
+      "fr": "fr-04",
+      "cases": 6,
+      "missingOracles": 1,
+      "corrections": 4,
+      "workbookRows": 6,
+      "humanReview": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "fr": "fr-07",
+      "cases": 6,
+      "missingOracles": 1,
+      "corrections": 2,
+      "workbookRows": 6,
+      "humanReview": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "fr": "fr-16",
+      "cases": 6,
+      "missingOracles": 1,
+      "corrections": 2,
+      "workbookRows": 6,
+      "humanReview": "PENDING",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "negative": [
+    {
+      "name": "Unsupported route",
+      "exitCode": 1,
+      "message": "Expected spec and supported literal method/path"
+    },
+    {
+      "name": "Invalid MSSV",
+      "exitCode": 1,
+      "message": "Student ID must contain exactly eight digits"
+    },
+    {
+      "name": "Invalid count",
+      "exitCode": 1,
+      "message": "Target count must be in 1..200"
+    },
+    {
+      "name": "Count mismatch",
+      "exitCode": 1,
+      "message": "Draft count must match target exactly"
+    },
+    {
+      "name": "Duplicate scenario",
+      "exitCode": 1,
+      "message": "Duplicate request and scenario for FR07-002"
+    },
+    {
+      "name": "Missing source",
+      "exitCode": 1,
+      "message": "Untraced case FR07-001"
+    },
+    {
+      "name": "Oracle from observation only",
+      "exitCode": 1,
+      "message": "Oracle lacks specification source FR07-001"
+    },
+    {
+      "name": "Undocumented expectation marked valid",
+      "exitCode": 1,
+      "message": "Missing oracle cannot be marked VALID FR07-006"
+    },
+    {
+      "name": "Stale input hash",
+      "exitCode": 1,
+      "message": "Source changed since prepare: spec"
+    },
+    {
+      "name": "No overwriting completed run",
+      "exitCode": 1,
+      "message": "Artifacts already exist; choose a new output run"
+    }
+  ],
+  "discovery": {
+    "method": "skills/list",
+    "enabled": true,
+    "scope": "repo"
+  }
+}
