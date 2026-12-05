@@ -1,0 +1,99 @@
+{
+  "generatedBy": "Sanitized projection of real Newman results",
+  "newmanExitCode": 0,
+  "startedAt": "2026-12-05T06:28:33.325Z",
+  "finishedAt": "2026-12-05T06:28:41.582Z",
+  "preflightRequests": 1,
+  "requests": 6,
+  "assertions": {
+    "total": 6,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "SETUP · catalog seed",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: catalog IDs and prices",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR07-001 · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: register A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR07-001 · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR07-001 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: empty cart A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR07-001 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR07-001 · readback A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/cart",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: usable read-back",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-07 cart state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}

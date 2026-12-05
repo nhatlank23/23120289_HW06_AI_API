@@ -1,0 +1,1632 @@
+newman
+
+HW06 FR-07 Pre-Human Review
+
+□ SETUP
+└ SETUP · catalog seed
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 56ms]
+  √  fixture: catalog IDs and prices
+
+□ FR07-001
+└ FR07-001 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 169ms]
+  √  fixture: register A
+
+└ FR07-001 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 36ms]
+  √  fixture: login A
+
+└ FR07-001 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 49ms]
+  √  fixture: empty cart A
+
+└ FR07-001 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 8ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-001 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 34ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+  √  fixture: usable read-back
+  √  FR-07 cart state
+
+□ FR07-002
+└ FR07-002 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 11ms]
+  √  fixture: register A
+
+└ FR07-002 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 12ms]
+  √  fixture: login A
+
+└ FR07-002 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 44ms]
+  √  fixture: empty cart A
+
+└ FR07-002 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 24ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-002 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 12ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":2}],"status":20
+  │ 0}'
+  └
+  √  fixture: usable read-back
+  √  FR-07 cart state
+
+□ FR07-003
+└ FR07-003 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 19ms]
+  √  fixture: register A
+
+└ FR07-003 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 16ms]
+  √  fixture: login A
+
+└ FR07-003 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 12ms]
+  √  fixture: empty cart A
+
+└ FR07-003 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 18ms]
+  √  fixture: seed A
+
+└ FR07-003 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 23ms]
+  √  fixture: verify seeded A
+
+└ FR07-003 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 23ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-003 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 401B, 9ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1},{"id":1,"qua
+  │ ntity":1}],"status":200}'
+  └
+  √  fixture: usable read-back
+  1. FR-07 cart state
+
+□ FR07-004
+└ FR07-004 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 42ms]
+  √  fixture: register A
+
+└ FR07-004 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 39ms]
+  √  fixture: login A
+
+└ FR07-004 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 20ms]
+  √  fixture: empty cart A
+
+└ FR07-004 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 29ms]
+  √  fixture: seed A
+
+└ FR07-004 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 8ms]
+  √  fixture: verify seeded A
+
+└ FR07-004 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 10ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-004 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 401B, 23ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":2},{"id":1,"qua
+  │ ntity":3}],"status":200}'
+  └
+  √  fixture: usable read-back
+  2. FR-07 cart state
+
+□ FR07-005
+└ FR07-005 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 10ms]
+  √  fixture: register A
+
+└ FR07-005 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 21ms]
+  √  fixture: login A
+
+└ FR07-005 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 15ms]
+  √  fixture: empty cart A
+
+└ FR07-005 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 18ms]
+  √  fixture: seed A
+
+└ FR07-005 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 10ms]
+  √  fixture: verify seeded A
+
+└ FR07-005 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 9ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-005 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 408B, 28ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1},{"id":2,"qua
+  │ ntity":1}],"status":200}'
+  └
+  √  fixture: usable read-back
+  √  FR-07 cart state
+
+□ FR07-006
+└ FR07-006 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 28ms]
+  √  fixture: register A
+
+└ FR07-006 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 14ms]
+  √  fixture: login A
+
+└ FR07-006 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 14ms]
+  √  fixture: empty cart A
+
+└ FR07-006 · seed A 1
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 28ms]
+  √  fixture: seed A
+
+└ FR07-006 · seed A 2
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 9ms]
+  √  fixture: seed A
+
+└ FR07-006 · snapshot A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 408B, 18ms]
+  √  fixture: verify seeded A
+
+└ FR07-006 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 10ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-006 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 474B, 13ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1},{"id":2,"qua
+  │ ntity":1},{"id":1,"quantity":2}],"status":200}'
+  └
+  √  fixture: usable read-back
+  3. FR-07 cart state
+
+□ FR07-008
+└ FR07-008 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 32ms]
+  √  fixture: register A
+
+└ FR07-008 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 726B, 8ms]
+  √  fixture: login A
+
+└ FR07-008 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 24ms]
+  √  fixture: empty cart A
+
+└ FR07-008 · register B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 13ms]
+  √  fixture: register B
+
+└ FR07-008 · login B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 10ms]
+  √  fixture: login B
+
+└ FR07-008 · baseline B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 11ms]
+  √  fixture: independent empty B
+
+└ FR07-008 · seed B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 20ms]
+  √  fixture: seed B
+
+└ FR07-008 · snapshot B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 341B, 15ms]
+  √  fixture: seeded B
+
+└ FR07-008 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 9ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-008 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 6ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+  √  fixture: usable read-back
+  √  FR-07 cart state
+
+└ FR07-008 · readback B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 341B, 8ms]
+  √  fixture: readable B
+  √  FR-07 independent B unchanged
+
+□ FR07-009
+└ FR07-009 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 28ms]
+  √  fixture: register A
+
+└ FR07-009 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 41ms]
+  √  fixture: login A
+
+└ FR07-009 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  √  fixture: empty cart A
+
+└ FR07-009 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [401 Unauthorized, 301B, 7ms]
+  ┌
+  │ 'HW06_DUT {"status":401,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-009 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 5ms]
+  ┌
+  │ 'HW06_CART {"rows":[],"status":200}'
+  └
+
+□ FR07-010
+└ FR07-010 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 20ms]
+  √  fixture: register A
+
+└ FR07-010 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 9ms]
+  √  fixture: login A
+
+└ FR07-010 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 18ms]
+  √  fixture: empty cart A
+
+└ FR07-010 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [403 Forbidden, 295B, 20ms]
+  ┌
+  │ 'HW06_DUT {"status":403,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-010 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 24ms]
+  ┌
+  │ 'HW06_CART {"rows":[],"status":200}'
+  └
+
+□ FR07-011
+└ FR07-011 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 33ms]
+  √  fixture: register A
+
+└ FR07-011 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 32ms]
+  √  fixture: login A
+
+└ FR07-011 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 4ms]
+  √  fixture: empty cart A
+
+└ FR07-011 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 11ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-011 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 16ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":0}],"status":20
+  │ 0}'
+  └
+
+□ FR07-012
+└ FR07-012 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 36ms]
+  √  fixture: register A
+
+└ FR07-012 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 8ms]
+  √  fixture: login A
+
+└ FR07-012 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 14ms]
+  √  fixture: empty cart A
+
+└ FR07-012 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 11ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-012 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 335B, 17ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":-1}],"status":2
+  │ 00}'
+  └
+
+□ FR07-013
+└ FR07-013 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 14ms]
+  √  fixture: register A
+
+└ FR07-013 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 7ms]
+  √  fixture: login A
+
+└ FR07-013 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 23ms]
+  √  fixture: empty cart A
+
+└ FR07-013 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 6ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-013 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 10ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1.5}],"status":
+  │ 200}'
+  └
+
+□ FR07-014
+└ FR07-014 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 22ms]
+  √  fixture: register A
+
+└ FR07-014 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 15ms]
+  √  fixture: login A
+
+└ FR07-014 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 16ms]
+  √  fixture: empty cart A
+
+└ FR07-014 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 25ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-014 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 321B, 14ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1}],"status":200}'
+  └
+
+□ FR07-015
+└ FR07-015 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 50ms]
+  √  fixture: register A
+
+└ FR07-015 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 14ms]
+  √  fixture: login A
+
+└ FR07-015 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 20ms]
+  √  fixture: empty cart A
+
+└ FR07-015 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 26ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-015 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 337B, 22ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":null}],"status"
+  │ :200}'
+  └
+
+□ FR07-016
+└ FR07-016 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 14ms]
+  √  fixture: register A
+
+└ FR07-016 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 30ms]
+  √  fixture: login A
+
+└ FR07-016 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 20ms]
+  √  fixture: empty cart A
+
+└ FR07-016 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 24ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-016 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 29ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":"2"}],"status":
+  │ 200}'
+  └
+
+□ FR07-017
+└ FR07-017 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 39ms]
+  √  fixture: register A
+
+└ FR07-017 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 12ms]
+  √  fixture: login A
+
+└ FR07-017 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  √  fixture: empty cart A
+
+└ FR07-017 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 15ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-017 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 337B, 5ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":true}],"status"
+  │ :200}'
+  └
+
+□ FR07-018
+└ FR07-018 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 40ms]
+  √  fixture: register A
+
+└ FR07-018 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 32ms]
+  √  fixture: login A
+
+└ FR07-018 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 4ms]
+  √  fixture: empty cart A
+
+└ FR07-018 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 11ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-018 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 337B, 12ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1000}],"status"
+  │ :200}'
+  └
+
+□ FR07-019
+└ FR07-019 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 52ms]
+  √  fixture: register A
+
+└ FR07-019 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 23ms]
+  √  fixture: login A
+
+└ FR07-019 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 7ms]
+  √  fixture: empty cart A
+
+└ FR07-019 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 5ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-019 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 327B, 8ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"quantity":1}],"status":200}'
+  └
+
+□ FR07-020
+└ FR07-020 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 14ms]
+  √  fixture: register A
+
+└ FR07-020 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 18ms]
+  √  fixture: login A
+
+└ FR07-020 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 21ms]
+  √  fixture: empty cart A
+
+└ FR07-020 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 20ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-020 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 337B, 20ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":null,"quantity":1}],"status"
+  │ :200}'
+  └
+
+□ FR07-021
+└ FR07-021 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 47ms]
+  √  fixture: register A
+
+└ FR07-021 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 18ms]
+  √  fixture: login A
+
+└ FR07-021 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 13ms]
+  √  fixture: empty cart A
+
+└ FR07-021 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 14ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-021 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 338B, 23ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":99999,"quantity":1}],"status
+  │ ":200}'
+  └
+
+□ FR07-022
+└ FR07-022 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 37ms]
+  √  fixture: register A
+
+└ FR07-022 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 7ms]
+  √  fixture: login A
+
+└ FR07-022 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 19ms]
+  √  fixture: empty cart A
+
+└ FR07-022 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 7ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-022 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 20ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":"1","quantity":1}],"status":
+  │ 200}'
+  └
+
+□ FR07-023
+└ FR07-023 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 20ms]
+  √  fixture: register A
+
+└ FR07-023 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 25ms]
+  √  fixture: login A
+
+└ FR07-023 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 9ms]
+  √  fixture: empty cart A
+
+└ FR07-023 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 12ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-023 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 337B, 11ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1.25,"quantity":1}],"status"
+  │ :200}'
+  └
+
+□ FR07-024
+└ FR07-024 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 17ms]
+  √  fixture: register A
+
+└ FR07-024 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 19ms]
+  √  fixture: login A
+
+└ FR07-024 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  √  fixture: empty cart A
+
+└ FR07-024 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 12ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-024 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 334B, 20ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":0,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-025
+└ FR07-025 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 39ms]
+  √  fixture: register A
+
+└ FR07-025 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 24ms]
+  √  fixture: login A
+
+└ FR07-025 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 17ms]
+  √  fixture: empty cart A
+
+└ FR07-025 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 21ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-025 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 307B, 19ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-026
+└ FR07-026 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 17ms]
+  √  fixture: register A
+
+└ FR07-026 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 23ms]
+  √  fixture: login A
+
+└ FR07-026 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 16ms]
+  √  fixture: empty cart A
+
+└ FR07-026 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 27ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-026 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 319B, 18ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-027
+└ FR07-027 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 26ms]
+  √  fixture: register A
+
+└ FR07-027 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 30ms]
+  √  fixture: login A
+
+└ FR07-027 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 20ms]
+  √  fixture: empty cart A
+
+└ FR07-027 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 20ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-027 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 317B, 20ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-028
+└ FR07-028 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 47ms]
+  √  fixture: register A
+
+└ FR07-028 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 24ms]
+  √  fixture: login A
+
+└ FR07-028 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 4ms]
+  √  fixture: empty cart A
+
+└ FR07-028 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 12ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-028 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 316B, 10ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-029
+└ FR07-029 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 27ms]
+  √  fixture: register A
+
+└ FR07-029 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 13ms]
+  √  fixture: login A
+
+└ FR07-029 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 16ms]
+  √  fixture: empty cart A
+
+└ FR07-029 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 10ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-029 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 317B, 9ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-030
+└ FR07-030 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 32ms]
+  √  fixture: register A
+
+└ FR07-030 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 30ms]
+  √  fixture: login A
+
+└ FR07-030 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 24ms]
+  √  fixture: empty cart A
+
+└ FR07-030 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 23ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-030 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 330B, 7ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-031
+└ FR07-031 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 13ms]
+  √  fixture: register A
+
+└ FR07-031 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 33ms]
+  √  fixture: login A
+
+└ FR07-031 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 7ms]
+  √  fixture: empty cart A
+
+└ FR07-031 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 22ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-031 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 327B, 29ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-032
+└ FR07-032 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 48ms]
+  √  fixture: register A
+
+└ FR07-032 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 7ms]
+  √  fixture: login A
+
+└ FR07-032 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 21ms]
+  √  fixture: empty cart A
+
+└ FR07-032 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 30ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-032 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 22ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-033
+└ FR07-033 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 43ms]
+  √  fixture: register A
+
+└ FR07-033 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 9ms]
+  √  fixture: login A
+
+└ FR07-033 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 11ms]
+  √  fixture: empty cart A
+
+└ FR07-033 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 31ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-033 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 8ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+□ FR07-034
+└ FR07-034 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 23ms]
+  √  fixture: register A
+
+└ FR07-034 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 7ms]
+  √  fixture: login A
+
+└ FR07-034 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 14ms]
+  √  fixture: empty cart A
+
+└ FR07-034 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 10ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-034 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 269B, 15ms]
+  ┌
+  │ 'HW06_CART {"rows":[{}],"status":200}'
+  └
+
+□ FR07-035
+└ FR07-035 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 38ms]
+  √  fixture: register A
+
+└ FR07-035 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 15ms]
+  √  fixture: login A
+
+└ FR07-035 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  √  fixture: empty cart A
+
+└ FR07-035 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 7ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-035 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 336B, 16ms]
+  ┌
+  │ 'HW06_CART {"rows":[{}],"status":200}'
+  └
+
+□ FR07-036
+└ FR07-036 · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 317B, 12ms]
+  √  fixture: register A
+
+└ FR07-036 · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 729B, 18ms]
+  √  fixture: login A
+
+└ FR07-036 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 267B, 6ms]
+  √  fixture: empty cart A
+
+└ FR07-036 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/cart [200 OK, 294B, 10ms]
+  ┌
+  │ 'HW06_DUT {"status":200,"contentType":"application/jso
+  │ n; charset=utf-8"}'
+  └
+
+└ FR07-036 · readback A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/cart [200 OK, 355B, 15ms]
+  ┌
+  │ 'HW06_CART {"rows":[{"id":1,"quantity":1}],"status":20
+  │ 0}'
+  └
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │               191 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │               191 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │               191 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               136 │                3 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 20.7s                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 23.38kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 19ms [min: 4ms, max: 169ms, s.d.: 15ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                    [39m
+[90m    [39m[90m                [39m[90m                                           [39m
+ 1.  AssertionError  FR-07 cart state                          
+                     expected 2 to equal 1                     
+                     at assertion:1 in test-script             
+                     inside "FR07-003 / FR07-003 · readback A" 
+[90m    [39m[90m                [39m[90m                                           [39m
+ 2.  AssertionError  FR-07 cart state                          
+                     expected 2 to equal 1                     
+                     at assertion:1 in test-script             
+                     inside "FR07-004 / FR07-004 · readback A" 
+[90m    [39m[90m                [39m[90m                                           [39m
+ 3.  AssertionError  FR-07 cart state                          
+                     expected 3 to equal 2                     
+                     at assertion:1 in test-script             
+                     inside "FR07-006 / FR07-006 · readback A" 

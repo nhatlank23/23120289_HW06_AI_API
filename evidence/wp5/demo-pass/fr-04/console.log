@@ -1,0 +1,174 @@
+newman
+
+HW06 FR-04 · Human-validated state checks
+
+□ SETUP · independent fixture accounts
+└ SETUP · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 94ms]
+  √  fixture: registration A
+
+└ SETUP · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 722B, 12ms]
+  √  fixture: login A
+
+└ SETUP · initialize A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 14ms]
+  √  fixture: initialize A
+
+└ SETUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 7ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify A","ac
+  │ tor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping_a
+  │ ddress":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}'
+  └
+  √  fixture: verify A profile state
+
+└ SETUP · register B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 12ms]
+  √  fixture: registration B
+
+└ SETUP · login B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 713B, 7ms]
+  √  fixture: login B
+
+└ SETUP · initialize B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 15ms]
+  √  fixture: initialize B
+
+└ SETUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 8ms]
+  √  fixture: independent principals
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify B","ac
+  │ tor":"B","profile":{"name":"Hồ Sơ B","shipping_address
+  │ ":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+□ FR04-002
+└ FR04-002 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 11ms]
+  √  fixture: reset A
+
+└ FR04-002 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 9ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-002","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-002 · DUT main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 13ms]
+  ┌
+  │ 'FR04_DUT {"caseId":"FR04-002","phase":"main","status"
+  │ :200}'
+  └
+
+└ FR04-002 · after main
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 571B, 10ms]
+  √  verification: after main identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-002","phase":"after main
+  │ ","actor":"A","profile":{"name":"Nguyễn Minh An","ship
+  │ ping_address":"12 Đường Mẫu, Quận 3","phone":"09123456
+  │ 78"}}'
+  └
+  √  FR-04: after main profile state
+
+□ CLEANUP · restore and verify
+└ CLEANUP · restore A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 18ms]
+  √  fixture: cleanup restore A
+
+└ CLEANUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 5ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify A","
+  │ actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping
+  │ _address":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}
+  │ '
+  └
+  √  fixture: verify A profile state
+
+└ CLEANUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 4ms]
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify B","
+  │ actor":"B","profile":{"name":"Hồ Sơ B","shipping_addre
+  │ ss":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               15 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               15 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               15 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               21 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1270ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.92kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 4ms, max: 94ms, s.d.: 21ms] │
+└───────────────────────────────────────────────────────────────┘

@@ -1,0 +1,32 @@
+{
+  "mode": "demo-fail",
+  "sutSha": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "projectSha": "41ecc1c3945f8390cdb79221c0e9a8fccec3cf1a",
+  "startedAt": "2026-12-05T06:29:05.204Z",
+  "runs": [
+    {
+      "label": "fr-04",
+      "selected": [
+        "FR04-001"
+      ],
+      "exitCode": 1,
+      "requests": 15,
+      "assertions": {
+        "total": 21,
+        "pending": 0,
+        "failed": 1
+      },
+      "failures": [
+        {
+          "item": "FR04-001 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        }
+      ],
+      "newmanExitCode": 1,
+      "preflightRequests": 1
+    }
+  ],
+  "exitCode": 1,
+  "finishedAt": "2026-12-05T06:29:15.539Z"
+}

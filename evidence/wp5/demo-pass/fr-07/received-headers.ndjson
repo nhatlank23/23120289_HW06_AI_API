@@ -1,0 +1,7 @@
+{"receivedAt":"2026-12-05T06:28:33.237Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:40.823Z","method":"GET","path":"/api/products","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:40.946Z","method":"POST","path":"/api/register","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:41.064Z","method":"POST","path":"/api/login","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:41.166Z","method":"GET","path":"/api/cart","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:41.262Z","method":"POST","path":"/api/cart","studentId":"23120289"}
+{"receivedAt":"2026-12-05T06:28:41.350Z","method":"GET","path":"/api/cart","studentId":"23120289"}

@@ -1,0 +1,1097 @@
+newman
+
+HW06 FR-04 · Exploratory observations
+
+□ SETUP · independent fixture accounts
+└ SETUP · register A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 68ms]
+  √  fixture: registration A
+
+└ SETUP · login A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 722B, 10ms]
+  √  fixture: login A
+
+└ SETUP · initialize A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 17ms]
+  √  fixture: initialize A
+
+└ SETUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 17ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify A","ac
+  │ tor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping_a
+  │ ddress":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}'
+  └
+  √  fixture: verify A profile state
+
+└ SETUP · register B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/register [200 OK, 316B, 29ms]
+  √  fixture: registration B
+
+└ SETUP · login B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 713B, 6ms]
+  √  fixture: login B
+
+└ SETUP · initialize B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 30ms]
+  √  fixture: initialize B
+
+└ SETUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 29ms]
+  √  fixture: independent principals
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"SETUP","phase":"verify B","ac
+  │ tor":"B","profile":{"name":"Hồ Sơ B","shipping_address
+  │ ":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+□ FR04-008
+└ FR04-008 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 9ms]
+  √  fixture: reset A
+
+└ FR04-008 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 20ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-008","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-008 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 25ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-008","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-008 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 572B, 5ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-008","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"0912345678 "}}'
+  └
+
+□ FR04-009
+└ FR04-009 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 14ms]
+  √  fixture: reset A
+
+└ FR04-009 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 9ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-009","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-009 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 18ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-009","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-009 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 589B, 6ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-009","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"0１２３４５６７８９"}}'
+  └
+
+□ FR04-010
+└ FR04-010 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 55ms]
+  √  fixture: reset A
+
+└ FR04-010 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 10ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-010","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-010 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 45ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-010","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-010 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 561B, 21ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-010","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":""}}'
+  └
+
+□ FR04-011
+└ FR04-011 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 30ms]
+  √  fixture: reset A
+
+└ FR04-011 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 28ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-011","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-011 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 17ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-011","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-011 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 563B, 20ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-011","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":null}}'
+  └
+
+□ FR04-012
+└ FR04-012 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 42ms]
+  √  fixture: reset A
+
+└ FR04-012 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 28ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-012","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-012 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 51ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-012","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-012 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 563B, 21ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-012","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":null}}'
+  └
+
+□ FR04-013
+└ FR04-013 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 40ms]
+  √  fixture: reset A
+
+└ FR04-013 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 13ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-013","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-013 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 30ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-013","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-013 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 570B, 15ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-013","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"912345678"}}'
+  └
+
+□ FR04-014
+└ FR04-014 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 23ms]
+  √  fixture: reset A
+
+└ FR04-014 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 10ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-014","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-014 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 21ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-014","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-014 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 576B, 22ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-014","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"[object Object]"}}'
+  └
+
+□ FR04-015
+└ FR04-015 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 44ms]
+  √  fixture: reset A
+
+└ FR04-015 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 14ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-015","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-015 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 46ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-015","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-015 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 557B, 7ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-015","readable":t
+  │ rue,"state":{"name":null,"shipping_address":"12 Đường 
+  │ Mẫu, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-016
+└ FR04-016 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 10ms]
+  √  fixture: reset A
+
+└ FR04-016 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 7ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-016","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-016 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 15ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-016","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-016 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 557B, 6ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-016","readable":t
+  │ rue,"state":{"name":null,"shipping_address":"12 Đường 
+  │ Mẫu, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-017
+└ FR04-017 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 10ms]
+  √  fixture: reset A
+
+└ FR04-017 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 7ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-017","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-017 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 18ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-017","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-017 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 555B, 14ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-017","readable":t
+  │ rue,"state":{"name":"","shipping_address":"12 Đường Mẫ
+  │ u, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-018
+└ FR04-018 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 13ms]
+  √  fixture: reset A
+
+└ FR04-018 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 21ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-018","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-018 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 35ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-018","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-018 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 557B, 11ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-018","readable":t
+  │ rue,"state":{"name":"42","shipping_address":"12 Đường 
+  │ Mẫu, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-019
+└ FR04-019 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 41ms]
+  √  fixture: reset A
+
+└ FR04-019 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 21ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-019","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-019 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 27ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-019","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-019 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 545B, 16ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-019","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":null,"phone":"0912345678"}}'
+  └
+
+□ FR04-020
+└ FR04-020 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 33ms]
+  √  fixture: reset A
+
+└ FR04-020 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 5ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-020","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-020 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 36ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-020","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-020 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 545B, 13ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-020","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":null,"phone":"0912345678"}}'
+  └
+
+□ FR04-021
+└ FR04-021 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 18ms]
+  √  fixture: reset A
+
+└ FR04-021 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 4ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-021","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-021 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 32ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-021","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-021 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 543B, 18ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-021","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"","phone":"0912345678"}}'
+  └
+
+□ FR04-022
+└ FR04-022 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 13ms]
+  √  fixture: reset A
+
+└ FR04-022 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 19ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-022","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-022 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 17ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-022","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-022 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 545B, 11ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-022","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"42","phone":"0912345678"}}'
+  └
+
+□ FR04-023
+└ FR04-023 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 28ms]
+  √  fixture: reset A
+
+└ FR04-023 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 17ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-023","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-023 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 19ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-023","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-023 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 574B, 10ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-023","readable":t
+  │ rue,"state":{"name":"Trần Ánh Dương","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-024
+└ FR04-024 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 23ms]
+  √  fixture: reset A
+
+└ FR04-024 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 4ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-024","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-024 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 16ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-024","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-024 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 587B, 7ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-024","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"15/2B Đường Mẫu, Phường 4 (lầu 2)","phone":"0912345
+  │ 678"}}'
+  └
+
+□ FR04-025
+└ FR04-025 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 25ms]
+  √  fixture: reset A
+
+└ FR04-025 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 23ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-025","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-025 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 12ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-025","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-025 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 522B, 15ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-025","readable":t
+  │ rue,"state":{"name":null,"shipping_address":null,"phon
+  │ e":null}}'
+  └
+
+□ FR04-026
+└ FR04-026 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 9ms]
+  √  fixture: reset A
+
+└ FR04-026 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 10ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-026","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-026 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 10ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-026","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-026 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 522B, 5ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-026","readable":t
+  │ rue,"state":{"name":null,"shipping_address":null,"phon
+  │ e":null}}'
+  └
+
+□ FR04-027
+└ FR04-027 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 13ms]
+  √  fixture: reset A
+
+└ FR04-027 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 16ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-027","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-027 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 10ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-027","status":200,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["message"]}}'
+  └
+
+└ FR04-027 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 571B, 5ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-027","readable":t
+  │ rue,"state":{"name":"Nguyễn Minh An","shipping_address
+  │ ":"12 Đường Mẫu, Quận 3","phone":"0912345678"}}'
+  └
+
+□ FR04-034
+└ FR04-034 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 11ms]
+  √  fixture: reset A
+
+└ FR04-034 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 6ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-034","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-034 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [401 Unauthorized, 301B, 4ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-034","status":401,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["error"]}}'
+  └
+
+└ FR04-034 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 8ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-034","readable":t
+  │ rue,"state":{"name":"Hồ Sơ Ban Đầu","shipping_address"
+  │ :"8 Đường Mẫu, Quận 1","phone":"0987654321"}}'
+  └
+
+□ FR04-035
+└ FR04-035 · reset A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 6ms]
+  √  fixture: reset A
+
+└ FR04-035 · baseline A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 10ms]
+  √  fixture: baseline A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"FR04-035","phase":"baseline A
+  │ ","actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipp
+  │ ing_address":"8 Đường Mẫu, Quận 1","phone":"0987654321
+  │ "}}'
+  └
+  √  fixture: baseline A profile state
+
+└ FR04-035 · observe PUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [403 Forbidden, 295B, 4ms]
+  ┌
+  │ 'FR04_OBSERVE {"caseId":"FR04-035","status":403,"conte
+  │ ntType":"application/json; charset=utf-8","shape":{"ki
+  │ nd":"object","fields":["error"]}}'
+  └
+
+└ FR04-035 · observe state
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 5ms]
+  ┌
+  │ 'FR04_OBSERVED_STATE {"caseId":"FR04-035","readable":t
+  │ rue,"state":{"name":"Hồ Sơ Ban Đầu","shipping_address"
+  │ :"8 Đường Mẫu, Quận 1","phone":"0987654321"}}'
+  └
+
+□ CLEANUP · restore and verify
+└ CLEANUP · restore A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296B, 5ms]
+  √  fixture: cleanup restore A
+
+└ CLEANUP · verify A
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 573B, 4ms]
+  √  fixture: verify A identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify A","
+  │ actor":"A","profile":{"name":"Hồ Sơ Ban Đầu","shipping
+  │ _address":"8 Đường Mẫu, Quận 1","phone":"0987654321"}}
+  │ '
+  └
+  √  fixture: verify A profile state
+
+└ CLEANUP · verify B
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 554B, 8ms]
+  √  fixture: verify B identity and readable profile
+  ┌
+  │ 'FR04_PROFILE {"caseId":"CLEANUP","phase":"verify B","
+  │ actor":"B","profile":{"name":"Hồ Sơ B","shipping_addre
+  │ ss":"5 Đường Mẫu","phone":"0961234567"}}'
+  └
+  √  fixture: verify B profile state
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               99 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               99 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               99 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               82 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 10.3s                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 16.61kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 4ms, max: 68ms, s.d.: 12ms] │
+└───────────────────────────────────────────────────────────────┘

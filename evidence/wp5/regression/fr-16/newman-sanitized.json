@@ -1,0 +1,1231 @@
+{
+  "generatedBy": "Sanitized projection of real Newman results",
+  "newmanExitCode": 1,
+  "startedAt": "2026-12-05T06:30:31.933Z",
+  "finishedAt": "2026-12-05T06:30:47.192Z",
+  "preflightRequests": 1,
+  "requests": 95,
+  "assertions": {
+    "total": 74,
+    "pending": 0,
+    "failed": 4
+  },
+  "failures": [
+    {
+      "item": "FR16-007 · catalog after",
+      "kind": "AssertionError",
+      "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+    },
+    {
+      "item": "FR16-008 · catalog after",
+      "kind": "AssertionError",
+      "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+    },
+    {
+      "item": "FR16-009 · catalog after",
+      "kind": "AssertionError",
+      "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+    },
+    {
+      "item": "FR16-010 · catalog after",
+      "kind": "AssertionError",
+      "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+    }
+  ],
+  "executions": [
+    {
+      "name": "SETUP · admin login",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: ordinary seeded admin login",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · category fixture",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/categories",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: category 1 in seed",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-001 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-001 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-001 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-002 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-002 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-002 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-003 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-003 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-003 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-004 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-004 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-004 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-005 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-005 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-005 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 valid rows persist without modifying baseline",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-006 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-006 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-006 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-007 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-007 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-007 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-008 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-008 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-008 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-009 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-009 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-009 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-010 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-010 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-010 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-16 invalid batch must leave full catalog unchanged",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-011 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-011 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-011 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-012 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-012 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-012 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-013 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-013 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-013 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-014 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-014 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-014 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-015 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-015 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-015 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-016 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-016 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-016 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-017 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-017 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-017 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-018 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-018 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-018 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-019 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-019 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-019 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-020 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-020 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-020 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-021 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-021 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-021 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-022 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-022 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-022 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-023 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-023 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-023 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-024 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-024 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-024 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-025 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-025 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-025 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-026 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-026 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-026 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-027 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-027 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-027 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-028 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-028 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 400,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-028 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-029 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-029 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 400,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-029 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-030 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-030 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-030 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-035 · catalog before",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR16-035 · DUT",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/admin/import-products",
+      "status": 401,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR16-035 · catalog after",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/products",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: available catalog snapshot",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}

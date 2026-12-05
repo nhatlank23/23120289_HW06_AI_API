@@ -1,0 +1,129 @@
+{
+  "mode": "regression",
+  "sutSha": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "projectSha": "d29cc9a0c6a072421270cb21e98c0ce0cab4766a",
+  "startedAt": "2026-12-05T06:29:24.453Z",
+  "runs": [
+    {
+      "label": "fr-04",
+      "selected": [],
+      "exitCode": 1,
+      "requests": 71,
+      "assertions": {
+        "total": 92,
+        "pending": 0,
+        "failed": 5
+      },
+      "failures": [
+        {
+          "item": "FR04-001 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        },
+        {
+          "item": "FR04-004 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        },
+        {
+          "item": "FR04-005 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        },
+        {
+          "item": "FR04-006 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        },
+        {
+          "item": "FR04-007 · after main",
+          "kind": "AssertionError",
+          "assertion": "FR-04: invalid phone was not stored verbatim"
+        }
+      ],
+      "newmanExitCode": 1,
+      "preflightRequests": 1
+    },
+    {
+      "label": "fr-04-exploratory",
+      "selected": [],
+      "exitCode": 0,
+      "requests": 99,
+      "assertions": {
+        "total": 82,
+        "pending": 0,
+        "failed": 0
+      },
+      "failures": [],
+      "newmanExitCode": 0,
+      "preflightRequests": 1
+    },
+    {
+      "label": "fr-07",
+      "selected": [],
+      "exitCode": 1,
+      "requests": 191,
+      "assertions": {
+        "total": 136,
+        "pending": 0,
+        "failed": 3
+      },
+      "failures": [
+        {
+          "item": "FR07-003 · readback A",
+          "kind": "AssertionError",
+          "assertion": "FR-07 cart state"
+        },
+        {
+          "item": "FR07-004 · readback A",
+          "kind": "AssertionError",
+          "assertion": "FR-07 cart state"
+        },
+        {
+          "item": "FR07-006 · readback A",
+          "kind": "AssertionError",
+          "assertion": "FR-07 cart state"
+        }
+      ],
+      "newmanExitCode": 1,
+      "preflightRequests": 1
+    },
+    {
+      "label": "fr-16",
+      "selected": [],
+      "exitCode": 1,
+      "requests": 95,
+      "assertions": {
+        "total": 74,
+        "pending": 0,
+        "failed": 4
+      },
+      "failures": [
+        {
+          "item": "FR16-007 · catalog after",
+          "kind": "AssertionError",
+          "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+        },
+        {
+          "item": "FR16-008 · catalog after",
+          "kind": "AssertionError",
+          "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+        },
+        {
+          "item": "FR16-009 · catalog after",
+          "kind": "AssertionError",
+          "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+        },
+        {
+          "item": "FR16-010 · catalog after",
+          "kind": "AssertionError",
+          "assertion": "FR-16 invalid batch must leave full catalog unchanged"
+        }
+      ],
+      "newmanExitCode": 1,
+      "preflightRequests": 1
+    }
+  ],
+  "exitCode": 1,
+  "finishedAt": "2026-12-05T06:30:47.270Z"
+}

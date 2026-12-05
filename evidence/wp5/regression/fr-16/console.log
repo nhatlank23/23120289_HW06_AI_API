@@ -1,0 +1,1069 @@
+newman
+
+HW06 FR-16 Pre-Human Review
+
+□ SETUP
+└ SETUP · admin login
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/login [200 OK, 640B, 236ms]
+  √  fixture: ordinary seeded admin login
+
+└ SETUP · category fixture
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/categories [200 OK, 358B, 9ms]
+  √  fixture: category 1 in seed
+
+□ FR16-001
+└ FR16-001 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.24kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":5}'
+  └
+
+└ FR16-001 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 36ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-001 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.35kB, 7ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":5,"after":6,"extra":[{"n
+  │ ame":"FR16-001-01","price":1000,"category_id":1}]}'
+  └
+  √  FR-16 valid rows persist without modifying baseline
+
+□ FR16-002
+└ FR16-002 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.35kB, 16ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":6}'
+  └
+
+└ FR16-002 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 68ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":2,"errors":[]}'
+  └
+
+└ FR16-002 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.57kB, 13ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":6,"after":8,"extra":[{"n
+  │ ame":"FR16-002-A","price":2000,"category_id":1},{"name
+  │ ":"FR16-002-B","price":4000,"category_id":1}]}'
+  └
+  √  FR-16 valid rows persist without modifying baseline
+
+□ FR16-003
+└ FR16-003 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.57kB, 38ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":8}'
+  └
+
+└ FR16-003 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 48ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-003 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.68kB, 18ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":8,"after":9,"extra":[{"n
+  │ ame":"FR16-003-01","price":1,"category_id":1}]}'
+  └
+  √  FR-16 valid rows persist without modifying baseline
+
+□ FR16-004
+└ FR16-004 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.68kB, 14ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":9}'
+  └
+
+└ FR16-004 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 20ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-004 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.79kB, 19ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":9,"after":10,"extra":[{"
+  │ name":"FR16-004-01","price":3500,"category_id":1}]}'
+  └
+  √  FR-16 valid rows persist without modifying baseline
+
+□ FR16-005
+└ FR16-005 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.79kB, 28ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":10}'
+  └
+
+└ FR16-005 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 54ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-005 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.92kB, 25ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":10,"after":11,"extra":[{
+  │ "name":"FR16-005-Sổ tay Tiếng Việt","price":3700,"cate
+  │ gory_id":1}]}'
+  └
+  √  FR-16 valid rows persist without modifying baseline
+
+□ FR16-006
+└ FR16-006 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.92kB, 10ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":11}'
+  └
+
+└ FR16-006 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 26ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":0,"errors":["Hàng 2: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-006 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.92kB, 28ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":11,"after":11,"extra":[]
+  │ }'
+  └
+  √  FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-007
+└ FR16-007 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.92kB, 26ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":11}'
+  └
+
+└ FR16-007 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 26ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-007 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.03kB, 14ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":11,"after":12,"extra":[{
+  │ "name":"FR16-007-01","price":0,"category_id":1}]}'
+  └
+  1. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-008
+└ FR16-008 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.03kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":12}'
+  └
+
+└ FR16-008 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 19ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-008 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.14kB, 3ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":12,"after":13,"extra":[{
+  │ "name":"FR16-008-01","price":-1,"category_id":1}]}'
+  └
+  2. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-009
+└ FR16-009 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.14kB, 5ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":13}'
+  └
+
+└ FR16-009 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 25ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":["Hàng 3: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-009 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.26kB, 9ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":13,"after":14,"extra":[{
+  │ "name":"FR16-009-01","price":3300,"category_id":1}]}'
+  └
+  3. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-010
+└ FR16-010 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.26kB, 8ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":14}'
+  └
+
+└ FR16-010 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 23ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":["Hàng 2: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-010 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.37kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":14,"after":15,"extra":[{
+  │ "name":"FR16-010-01","price":3700,"category_id":1}]}'
+  └
+  4. FR-16 invalid batch must leave full catalog unchanged
+
+□ FR16-011
+└ FR16-011 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.37kB, 5ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":15}'
+  └
+
+└ FR16-011 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 19ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-011 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 10ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":15,"after":16,"extra":[{
+  │ "name":"FR16-011-01","price":0.01,"category_id":1}]}'
+  └
+
+□ FR16-012
+└ FR16-012 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":16}'
+  └
+
+└ FR16-012 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 5ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":0,"errors":["Hàng 2: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-012 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 5ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":16,"after":16,"extra":[]
+  │ }'
+  └
+
+□ FR16-013
+└ FR16-013 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 20ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":16}'
+  └
+
+└ FR16-013 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 394B, 11ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":0,"errors":["Hàng 2: Thi
+  │ ếu tên sản phẩm"]}'
+  └
+
+└ FR16-013 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":16,"after":16,"extra":[]
+  │ }'
+  └
+
+□ FR16-014
+└ FR16-014 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.48kB, 4ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":16}'
+  └
+
+└ FR16-014 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 37ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-014 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.59kB, 12ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":16,"after":17,"extra":[{
+  │ "name":"   ","price":1500,"category_id":1}]}'
+  └
+
+□ FR16-015
+└ FR16-015 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.59kB, 16ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":17}'
+  └
+
+└ FR16-015 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 21ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-015 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.69kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":17,"after":18,"extra":[{
+  │ "name":"16","price":1500,"category_id":1}]}'
+  └
+
+□ FR16-016
+└ FR16-016 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.69kB, 4ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":18}'
+  └
+
+└ FR16-016 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 42ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-016 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.8kB, 10ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":18,"after":19,"extra":[{
+  │ "name":"FR16-016-01","price":null,"category_id":1}]}'
+  └
+
+□ FR16-017
+└ FR16-017 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.8kB, 12ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":19}'
+  └
+
+└ FR16-017 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 26ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-017 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.92kB, 26ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":19,"after":20,"extra":[{
+  │ "name":"FR16-017-01","price":null,"category_id":1}]}'
+  └
+
+□ FR16-018
+└ FR16-018 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 2.92kB, 11ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":20}'
+  └
+
+└ FR16-018 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 11ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-018 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.03kB, 19ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":20,"after":21,"extra":[{
+  │ "name":"FR16-018-01","price":1700,"category_id":1}]}'
+  └
+
+□ FR16-019
+└ FR16-019 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.03kB, 30ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":21}'
+  └
+
+└ FR16-019 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 25ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-019 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.15kB, 9ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":21,"after":22,"extra":[{
+  │ "name":"FR16-019-01","price":"sample","category_id":1}
+  │ ]}'
+  └
+
+□ FR16-020
+└ FR16-020 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.15kB, 14ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":22}'
+  └
+
+└ FR16-020 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 12ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-020 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.26kB, 4ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":22,"after":23,"extra":[{
+  │ "name":"FR16-020-01","price":1,"category_id":1}]}'
+  └
+
+□ FR16-021
+└ FR16-021 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.26kB, 14ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":23}'
+  └
+
+└ FR16-021 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 29ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-021 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.37kB, 13ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":23,"after":24,"extra":[{
+  │ "name":"FR16-021-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-022
+└ FR16-022 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.37kB, 10ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":24}'
+  └
+
+└ FR16-022 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 32ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-022 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.49kB, 10ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":24,"after":25,"extra":[{
+  │ "name":"FR16-022-01","price":1000,"category_id":99999}
+  │ ]}'
+  └
+
+□ FR16-023
+└ FR16-023 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.49kB, 19ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":25}'
+  └
+
+└ FR16-023 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 40ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-023 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.6kB, 9ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":25,"after":26,"extra":[{
+  │ "name":"FR16-023-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-024
+└ FR16-024 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.6kB, 18ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":26}'
+  └
+
+└ FR16-024 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 44ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-024 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.69kB, 17ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":26,"after":27,"extra":[{
+  │ "name":"FR16-024-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-025
+└ FR16-025 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.69kB, 22ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":27}'
+  └
+
+└ FR16-025 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 21ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-025 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.78kB, 26ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":27,"after":28,"extra":[{
+  │ "name":"FR16-025-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-026
+└ FR16-026 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.78kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":28}'
+  └
+
+└ FR16-026 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 51ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-026 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.89kB, 5ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":28,"after":29,"extra":[{
+  │ "name":"FR16-026-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-027
+└ FR16-027 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.89kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":29}'
+  └
+
+└ FR16-027 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 39ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":1,"errors":[]}'
+  └
+
+└ FR16-027 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 5ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":29,"after":30,"extra":[{
+  │ "name":"FR16-027-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-028
+└ FR16-028 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 15ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":30}'
+  └
+
+└ FR16-028 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [400 Bad Request, 323B, 14ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":400,"keys":["error"]}'
+  └
+
+└ FR16-028 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 12ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":30,"after":30,"extra":[]
+  │ }'
+  └
+
+□ FR16-029
+└ FR16-029 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 13ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":30}'
+  └
+
+└ FR16-029 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [400 Bad Request, 323B, 26ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":400,"keys":["error"]}'
+  └
+
+└ FR16-029 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 13ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":30,"after":30,"extra":[]
+  │ }'
+  └
+
+□ FR16-030
+└ FR16-030 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.01kB, 18ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":30}'
+  └
+
+└ FR16-030 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [200 OK, 357B, 68ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":200,"keys":["message","i
+  │ nserted","errors"],"inserted":2,"errors":[]}'
+  └
+
+└ FR16-030 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.23kB, 27ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":30,"after":32,"extra":[{
+  │ "name":"FR16-030-01","price":1000,"category_id":1},{"n
+  │ ame":"FR16-030-01","price":1000,"category_id":1}]}'
+  └
+
+□ FR16-035
+└ FR16-035 · catalog before
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.23kB, 18ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_BEFORE {"count":32}'
+  └
+
+└ FR16-035 · DUT
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  POST http://127.0.0.1:3000/api/admin/import-products [401 Unauthorized, 301B, 17ms]
+  ┌
+  │ 'HW06_IMPORT_RESULT {"status":401,"keys":["error"]}'
+  └
+
+└ FR16-035 · catalog after
+  ┌
+  │ 'X-Student-Id: 23120289'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 4.23kB, 6ms]
+  √  fixture: available catalog snapshot
+  ┌
+  │ 'HW06_CATALOG_DELTA {"before":32,"after":32,"extra":[]
+  │ }'
+  └
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                95 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                95 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                95 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                74 │                4 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 10.8s                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 161.96kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 21ms [min: 3ms, max: 236ms, s.d.: 25ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                         [39m
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 1.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                          
+                     expected [ { id: 1, …(5) }, …(11) ] to deeply equal [ { id: 1, …(5) }, …(10) ] 
+                     at assertion:1 in test-script                                                  
+                     inside "FR16-007 / FR16-007 · catalog after"                                   
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 2.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                          
+                     expected [ { id: 1, …(5) }, …(12) ] to deeply equal [ { id: 1, …(5) }, …(11) ] 
+                     at assertion:1 in test-script                                                  
+                     inside "FR16-008 / FR16-008 · catalog after"                                   
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 3.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                          
+                     expected [ { id: 1, …(5) }, …(13) ] to deeply equal [ { id: 1, …(5) }, …(12) ] 
+                     at assertion:1 in test-script                                                  
+                     inside "FR16-009 / FR16-009 · catalog after"                                   
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 4.  AssertionError  FR-16 invalid batch must leave full catalog unchanged                          
+                     expected [ { id: 1, …(5) }, …(14) ] to deeply equal [ { id: 1, …(5) }, …(13) ] 
+                     at assertion:1 in test-script                                                  
+                     inside "FR16-010 / FR16-010 · catalog after"                                   

@@ -1,0 +1,1126 @@
+{
+  "generatedBy": "Sanitized projection of real Newman results",
+  "newmanExitCode": 1,
+  "startedAt": "2026-12-05T06:29:26.632Z",
+  "finishedAt": "2026-12-05T06:29:42.228Z",
+  "preflightRequests": 1,
+  "requests": 71,
+  "assertions": {
+    "total": 92,
+    "pending": 0,
+    "failed": 5
+  },
+  "failures": [
+    {
+      "item": "FR04-001 · after main",
+      "kind": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim"
+    },
+    {
+      "item": "FR04-004 · after main",
+      "kind": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim"
+    },
+    {
+      "item": "FR04-005 · after main",
+      "kind": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim"
+    },
+    {
+      "item": "FR04-006 · after main",
+      "kind": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim"
+    },
+    {
+      "item": "FR04-007 · after main",
+      "kind": "AssertionError",
+      "assertion": "FR-04: invalid phone was not stored verbatim"
+    }
+  ],
+  "executions": [
+    {
+      "name": "SETUP · register A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · initialize A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · register B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/register",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: registration B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · login B",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · initialize B",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: initialize B",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "SETUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: independent principals",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-001 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-001 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-001 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-001 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-002 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-002 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-003 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-003 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-003 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-003 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-004 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-004 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-004 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-004 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-005 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-005 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-005 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-005 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-006 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-006 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-006 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-006 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-007 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-007 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-007 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-007 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: invalid phone was not stored verbatim",
+          "failed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-028 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-028 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-028 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-028 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-028 · re-login A",
+      "method": "POST",
+      "url": "http://127.0.0.1:3000/api/login",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: login A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-028 · after re-login",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after re-login identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after re-login profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-029 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-029 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-029 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-029 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-030 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-030 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-030 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-030 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-031 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-031 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-031 · DUT first",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-031 · after first",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after first identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after first profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-031 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-031 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-032 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-032 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-032 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-032 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-032 · DUT repeat",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-032 · after repeat",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after repeat identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after repeat profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-033 · reset A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: reset A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-033 · baseline A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-033 · baseline B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: baseline B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: baseline B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-033 · DUT main",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": []
+    },
+    {
+      "name": "FR04-033 · after main",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "FR04-033 · after main B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "verification: after main B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "FR-04: after main B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · restore A",
+      "method": "PUT",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: cleanup restore A",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · verify A",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify A identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify A profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "CLEANUP · verify B",
+      "method": "GET",
+      "url": "http://127.0.0.1:3000/api/users/me",
+      "status": 200,
+      "studentId": "23120289",
+      "assertions": [
+        {
+          "name": "fixture: verify B identity and readable profile",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "fixture: verify B profile state",
+          "failed": false,
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}
