@@ -1,17 +1,15 @@
-# [BUG-FR04-001] PUT /api/users/me lưu số điện thoại ngoài miền hợp lệ
+# Nháp bình luận cho Issue #59 — Bổ sung bằng chứng FR-04
 
-**Môi trường:** EShop local `http://127.0.0.1:3000`, Windows, Node.js 22.18.0, SQLite riêng, Newman 6.2.3. SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`.
+Đích: [KTPM2026/HW06#59](https://github.com/KTPM2026/HW06/issues/59). Trạng thái local: **duplicate cùng hành vi, chờ duyệt bình luận**. Dòng đích/trạng thái dành cho review nội bộ.
 
-**Yêu cầu:** SRS FR-04 quy định số điện thoại bắt đầu bằng 0 và gồm 10–11 chữ số. API spec §2.2 định nghĩa cập nhật hồ sơ với PUT /api/users/me.
+## Nội dung đề xuất
 
-**Severity đề xuất:** Medium, vì ảnh hưởng tính toàn vẹn số liên hệ trong hồ sơ. **Priority đề xuất:** High, vì cùng lỗi vi phạm quy tắc rõ và lặp lại qua nhiều phân hoạch.
+Em tái hiện lỗi trên SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`, chạy EShop local `http://127.0.0.1:3000` với Newman 6.2.3 và SQLite riêng. Các request có `X-Student-Id: 23120289`.
 
-**Tái hiện:** Dùng fixture có Bearer JWT hợp lệ trên instance local, đọc baseline có phone `0987654321`. Gửi PUT /api/users/me với `name: Nguyễn Minh An`, `shipping_address: 12 Đường Mẫu, Quận 3`, `phone: 091234567` và header bài tập `X-Student-Id: 23120289`. Sau đó GET /api/users/me bằng credential của cùng fixture và đọc phone. Có thể chạy năm biến thể qua `node scripts/run-fr04-local.cjs FR04-001 FR04-004 FR04-005 FR04-006 FR04-007`.
+Với hồ sơ demo đang có phone hợp lệ, gửi `PUT /api/users/me`, sau đó `GET /api/users/me` bằng phiên của cùng tài khoản để kiểm tra giá trị lưu. Ngoài mẫu đã nêu trong issue, em tái hiện với độ dài 9 và 12 chữ số, thiếu tiền tố 0, chứa chữ cái và chứa dấu phân cách. PUT quan sát HTTP 200 và GET trả về nguyên giá trị ngoài miền cho cả năm ca. Kết quả lặp lại trên một SQLite mới.
 
-**Expected:** Không lưu nguyên phone ngoài miền. Tài liệu hiện chưa quy định mã HTTP hoặc rollback với trường khác.
+Theo SRS FR-04, giá trị ngoài miền không được lưu nguyên dạng. API spec §2.2 chưa xác định mã lỗi hay response schema cho PUT. Ca liên quan: FR04-001, FR04-004, FR04-005, FR04-006, FR04-007.
 
-**Actual:** PUT quan sát HTTP 200 và GET đọc lại `091234567`. Các biến thể 12 chữ số, sai prefix, chứa chữ cái và dấu phân cách cho kết quả tương tự. Tái hiện trên SQLite mới.
+## Bằng chứng để đính kèm sau phê duyệt
 
-**Related cases:** FR04-001, FR04-004, FR04-005, FR04-006, FR04-007.
-
-**Evidence đính kèm khi đăng:** `evidence/wp2.5/BUG-FR04-001-newman-reproduction.png`. Báo cáo chi tiết có tại `bugs/BUG-FR04-001.md` và Newman reproduction JSON tại `evidence/wp2.4/reproduction/newman-sanitized.json` trong checkout bài tập đã duyệt.
+[Ảnh log thật FR04-001](../evidence/wp2.5/BUG-FR04-001-newman-reproduction.png) · [JSON đã lọc](../evidence/wp2.4/reproduction/newman-sanitized.json) · [Bug report](BUG-FR04-001.md). Chèn ảnh qua giao diện GitHub và chỉ dẫn link evidence đã duyệt trước khi gửi bình luận.
