@@ -1,0 +1,52 @@
+name: HW06 API testing
+on:
+  push:
+    paths:
+      - '.github/workflows/api-testing.yml'
+      - 'ci/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Newman suite
+        type: choice
+        options: [regression, demo-pass, demo-fail]
+        default: regression
+permissions:
+  contents: read
+jobs:
+  newman:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI_REPORT_DIR: evidence/ci-current
+      SUITE_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.18.0'
+          cache: npm
+      - name: Verify and fetch pinned SUT
+        run: node scripts/prepare-ci-sut.cjs
+      - name: Install project and backend dependencies
+        run: |
+          npm ci
+          npm ci --prefix sut/eshop-sut/backend
+      - name: Initialize fixture and run Newman
+        run: node scripts/run-ci.cjs "$SUITE_MODE"
+      - name: Upload filtered Newman evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/ci-current/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Clean disposable runtime
+        if: always()
+        run: rm -rf -- evidence/raw

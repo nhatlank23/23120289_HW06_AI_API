@@ -23,7 +23,14 @@ async function waitForSeed(server, file) {
   for (let elapsed = 0; elapsed < 10000; elapsed += 100) {
     if (server.exitCode !== null || server.signalCode !== null) throw Error('Local SUT exited');
     const log = fs.readFileSync(file, 'utf8');
-    if (log.includes('Server is running') && log.includes('seeded')) return;
+    if (log.includes('Server is running') && log.includes('seeded')) {
+      try {
+        const response = await fetch('http://127.0.0.1:3000/api/products', {
+          headers: { 'X-Student-Id': '23120289' }, signal: AbortSignal.timeout(1000)
+        });
+        if (response.ok && Array.isArray(await response.json())) return;
+      } catch {}
+    }
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   throw Error('Local SUT did not report seed completion');
